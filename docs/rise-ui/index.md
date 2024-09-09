@@ -1,6 +1,6 @@
 ---
 title: Rise UI
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 Rise UI description

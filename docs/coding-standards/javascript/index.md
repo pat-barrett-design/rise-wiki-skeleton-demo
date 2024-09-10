@@ -1,6 +1,5 @@
 ---
 title: Javascript
-parent: Coding Standards
 ---
 
 # Javascript Coding Standards

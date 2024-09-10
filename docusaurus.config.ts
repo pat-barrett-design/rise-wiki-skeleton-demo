@@ -3,8 +3,8 @@ import type { Config } from "@docusaurus/types";
 import { themes as prismThemes } from "prism-react-renderer";
 
 const config: Config = {
-  title: "My Site",
-  tagline: "Dinosaurs are cool",
+  title: "Rise Wiki",
+  tagline: "Rise Wiki",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
@@ -58,46 +58,75 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
     navbar: {
       title: "Rise Wiki",
       logo: {
         alt: "Rise Logo",
         src: "img/logo.svg",
       },
+      items: [
+        {
+          type: "doc",
+          position: "left",
+          docId: "terminology/index",
+          label: "Terminology",
+        },
+        {
+          type: "dropdown",
+          label: "Coding Standards",
+          position: "left",
+          to: "coding-standards",
+          items: [
+            {
+              type: "doc",
+              label: "Javascript",
+              docId: "coding-standards/javascript/index",
+            },
+          ],
+        },
+        {
+          type: "dropdown",
+          label: "Docs",
+          position: "left",
+          items: [
+            {
+              type: "doc",
+              docId: "rise-ui/index",
+              label: "Rise UI",
+            },
+            {
+              type: "doc",
+              docId: "rise-adapter/index",
+              label: "Rise Adapter",
+            },
+            {
+              type: "doc",
+              docId: "rise-gateway/index",
+              label: "Rise Gateway",
+            },
+          ],
+        },
+        {
+          href: "https://rise-storybook.qa.qed.ctct.io/",
+          position: "right",
+          label: "UX Storybook",
+        },
+      ],
     },
     footer: {
       style: "dark",
       links: [
         {
-          title: "Docs",
-          items: [
-            {
-              label: "Coding Standards",
-              to: "/coding-standards",
-            },
-            {
-              label: "Rise UI",
-              to: "/rise-ui",
-            },
-          ],
+          href: "https://github.roving.com/rise/rise-ui",
+          label: "Rise UI",
         },
         {
-          title: "Repos",
-          items: [
-            {
-              href: "https://github.roving.com/rise/rise-ui",
-              label: "Rise UI",
-            },
-            {
-              href: "https://github.roving.com/rise/rise-gateway",
-              label: "Rise Gateway",
-            },
-            {
-              href: "https://github.roving.com/rise/rise-adapter",
-              label: "Rise Adapter",
-            },
-          ],
+          href: "https://github.roving.com/rise/rise-gateway",
+          label: "Rise Gateway",
+        },
+        {
+          href: "https://github.roving.com/rise/rise-adapter",
+          label: "Rise Adapter",
         },
       ],
     },

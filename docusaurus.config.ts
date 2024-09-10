@@ -35,7 +35,10 @@ const config: Config = {
       {
         docs: {
           routeBasePath: "/",
+          editUrl: "https://github.roving.com/rise/rise-wiki",
           sidebarPath: "./sidebars.ts",
+          showLastUpdateAuthor: true,
+          showLastUpdateTime: true,
         },
         blog: false,
         theme: {

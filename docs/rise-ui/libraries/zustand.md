@@ -2,8 +2,6 @@
 title: Zustand
 ---
 
-# Zustand
-
 ## Description
 
 Zustand is our state management system. We use this to store state between related components.

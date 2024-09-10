@@ -2,4 +2,6 @@
 title: Libraries
 ---
 
-Below is a list of different libraries we use throughout our feature packages.
+We use a select few libraries throughout our feature packages. Here you can see when and how to best use these libraries.
+
+### Adding new libraries

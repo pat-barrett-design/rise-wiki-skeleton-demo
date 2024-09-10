@@ -5,8 +5,6 @@ pagination_next: null
 pagination_prev: null
 ---
 
-# Coding Standards
-
 Below is a list of general coding standards for all Rise code bases.
 
 ### Keep it simple, stupid (KISS)

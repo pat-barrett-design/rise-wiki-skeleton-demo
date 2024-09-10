@@ -5,6 +5,4 @@ pagination_next: null
 pagination_prev: null
 ---
 
-# Rise UI
-
 Rise UI is the Rise front-end [Nx Monorepo](https://nx.dev/). We use [Next.js](https://nextjs.org/) as our React framework to allow both server and client side rendering. The repo is entirely written in [Typescript](https://www.typescriptlang.org/).

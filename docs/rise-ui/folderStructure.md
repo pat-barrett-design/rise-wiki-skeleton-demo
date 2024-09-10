@@ -3,8 +3,6 @@ title: "Folder Structure"
 sidebar_position: 1
 ---
 
-# Folder Structure
-
 ## Nx
 
 Nx is our build system

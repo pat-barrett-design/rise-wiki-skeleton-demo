@@ -2,8 +2,6 @@
 title: "@ctct/data-query"
 ---
 
-# @ctct/data-query
-
 ## Description
 
 This is a package that contains every api call we need to make in the front-end wrapped in [React Query](https://tanstack.com/query/latest/docs/framework/react/overview) hooks.

@@ -3,8 +3,6 @@ title: "Naming Conventions"
 sidebar_position: 2
 ---
 
-# Naming Conventions
-
 ### Files
 
 - `.tsx` file names should be in **title case** except in certain circumstances (hooks and files under the `app` folder for NextJS)

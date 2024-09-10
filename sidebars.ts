@@ -48,7 +48,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: "link",
-          label: "Repo",
+          label: "Code Base",
           href: "https://github.roving.com/rise/rise-ui",
         },
         {
@@ -67,7 +67,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: "link",
-          label: "Repo",
+          label: "Code Base",
           href: "https://github.roving.com/rise/rise-adapter",
         },
         {
@@ -86,7 +86,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: "link",
-          label: "Repo",
+          label: "Code Base",
           href: "https://github.roving.com/rise/rise-gateway",
         },
         {

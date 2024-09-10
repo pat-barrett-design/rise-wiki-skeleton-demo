@@ -82,8 +82,8 @@ const config: Config = {
           items: [
             {
               type: "doc",
-              label: "Javascript",
-              docId: "coding-standards/javascript/index",
+              label: "Typescript",
+              docId: "coding-standards/typescript/index",
             },
           ],
         },

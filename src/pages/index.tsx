@@ -26,7 +26,7 @@ export default function Home(): JSX.Element {
       <main>
         <section className={styles.features}>
           <div className="container">
-            <div className="row">This is the rise wiki</div>
+            <div className="row">This is the Rise wiki</div>
           </div>
         </section>
       </main>

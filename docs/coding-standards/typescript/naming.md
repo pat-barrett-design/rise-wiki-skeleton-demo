@@ -30,9 +30,16 @@ const handleOnClick = () => {
 <Button onClick={handleOnClick}>Click me</Button>;
 ```
 
+- Function names should be in **camel case**
+
 ### Variables and Props
 
 - Boolean variables/props should start with `should`, `has`, or `is`
+- Variable and prop names should be in **camel case**
+
+### Constants
+
+- Constant names should be in **screaming snake case**
 
 ### URLs
 

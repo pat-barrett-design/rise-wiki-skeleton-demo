@@ -1,10 +1,10 @@
 ---
-title: Javascript
+title: Typescript
 ---
 
-# Javascript Coding Standards
+# Typescript Coding Standards
 
-These are some general rules across all rise `.ts` and `.tsx` files
+These are some general rules across all Rise `.ts` and `.tsx` files
 
 ### Typing
 
@@ -32,7 +32,7 @@ const myFunction = ({ myProp }: { myProp: string }) => {};
 
 ### Importing and Exporting
 
-Use named exports instead of `default` export
+Use named barrel exports instead of `default` export
 
 ```tsx
 export { MyComponent };

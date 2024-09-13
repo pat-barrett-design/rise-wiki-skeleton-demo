@@ -19,6 +19,8 @@ sidebar_position: 2
 
 ### Functions
 
+- Function names should be in **camel case**
+- All hook functions must have the `use` prefix
 - Any function that is being passed to a native event handler should have the `handle` prefix
 
 ```tsx
@@ -27,8 +29,6 @@ const handleOnClick = () => {
 };
 <Button onClick={handleOnClick}>Click me</Button>;
 ```
-
-- Function names should be in **camel case**
 
 ### Variables and Props
 
@@ -41,8 +41,8 @@ const handleOnClick = () => {
 
 ### URLs
 
-- All URL paths should be in **snake case**
-- All URL query parameters should be in **snake case**
+- All URL paths should be in **kebab case**
+- All URL query parameters should be in **kebab case**
 
 ### JSON
 

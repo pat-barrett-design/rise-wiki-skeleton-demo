@@ -1,10 +1,11 @@
 ---
-title: Zustand
+title: State Management
+sidebar_position: 2
 ---
 
 ## Description
 
-Zustand is our state management system. We use this to store state between related components.
+[Zustand](https://zustand.docs.pmnd.rs/getting-started/introduction) is our state management system. We use this to store state between related components.
 
 ## Usage Guidelines
 

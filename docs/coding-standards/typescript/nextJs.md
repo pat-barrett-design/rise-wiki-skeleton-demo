@@ -5,7 +5,7 @@ sidebar_position: 1
 
 # Next.js Practices
 
-These are rules due to the nature of Next.js and server side rendering
+These are rules due to the nature of [Next.js](https://nextjs.org/) and server side rendering
 
 ### Client side rendering
 

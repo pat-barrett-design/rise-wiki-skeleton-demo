@@ -20,7 +20,7 @@ libs/                      <---- contains logic and code
 
   shared/                  <---- shared features
     @ctct/                 <---- grouping folder
-      data-query/          <---- data-query package
+      data-query/          <---- data-query library
       ...
 ```
 
@@ -28,7 +28,7 @@ libs/                      <---- contains logic and code
 
 Next.js is our web development framework
 
-![How Route Segments Map to URL Segments](https://nextjs.org/_next/image?url=%2Fdocs%2Flight%2Froute-segments-to-path-segments.png&w=3840&q=75)
+![How route segments map to URL segments](https://nextjs.org/_next/image?url=%2Fdocs%2Flight%2Froute-segments-to-path-segments.png&w=3840&q=75)
 
 ### Our app structure
 
@@ -61,20 +61,25 @@ newFeature/
 
 **components**
 
-> Contains any additional components your feature will need to render the main page component
+Contains any additional components your feature will need to render the main page component
 
 **utils**
 
-> Contains any utility functions, constants, and `logger.ts`
+:::note
+
+We are using **utils** instead of **helpers** for this folder name
+
+:::
+Contains any utility functions, constants, and `logger.ts`
 
 **store**
 
-> Contains store information **only when needed** to learn more about how we are using stores click here
+Contains store information **only when needed** to learn more about how we are using stores click [here](./state-management)
 
 **types**
 
-> Contains any types you need to share between files in your feature
+Contains any types you need to share between files in your feature
 
 **NewFeaturePage.tsx**
 
-> The main page component of your feature. If your feature is only a reusable component then you won't have this.
+The main page component of your feature. If your feature is only a reusable component then you won't have this

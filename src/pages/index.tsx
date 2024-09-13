@@ -13,7 +13,6 @@ function HomepageHeader() {
         <Heading as="h1" className="hero__title">
           {siteConfig.title}
         </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
       </div>
     </header>
   );
@@ -26,7 +25,7 @@ export default function Home(): JSX.Element {
       <main>
         <section className={styles.features}>
           <div className="container">
-            <div className="row">This is the Rise wiki</div>
+            <div className="row">A WIP Rise Wiki</div>
           </div>
         </section>
       </main>

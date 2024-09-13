@@ -1,0 +1,53 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+
+@font-face {
+  font-family: "CTSans-Regular";
+  src: url("../../static/fonts/CTSans/CTSans-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "CTSans-Bold";
+  src: url("../../static/fonts/CTSans/CTSans-Bold.woff2") format("woff2");
+}
+
+:root {
+  --ifm-color-primary: #1856ed;
+  --ifm-color-primary-dark: #114bda;
+  --ifm-color-primary-darker: #1047ce;
+  --ifm-color-primary-darkest: #0d3ba9;
+  --ifm-color-primary-light: #3068ef;
+  --ifm-color-primary-lighter: #376def;
+  --ifm-color-primary-lightest: #376def;
+  --ifm-font-family-base: "CTSans-Regular";
+  --ifm-heading-font-family: "CTSans-Bold";
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme="dark"] {
+  --ifm-color-primary: #a6bef8;
+  --ifm-color-primary-dark: #80a2f5;
+  --ifm-color-primary-darker: #6c94f3;
+  --ifm-color-primary-darkest: #4a7bf1;
+  --ifm-color-primary-light: #ffffff;
+  --ifm-color-primary-lighter: #e0e8fd;
+  --ifm-color-primary-lightest: #ffffff;
+  --ifm-font-family-base: "CTSans-Regular";
+  --ifm-heading-font-family: "CTSans-Bold";
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+.hidden {
+  display: none !important;
+}
+
+mark {
+  background-color: #ffc26b;
+}

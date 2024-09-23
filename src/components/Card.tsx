@@ -1,0 +1,41 @@
+import { cn } from '@utils/cn';
+import { Slot } from '@radix-ui/react-slot';
+
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  header?: React.ReactNode;
+}
+
+const Card = ({ header, className, children, ...props }: CardProps) => {
+  return (
+    <div className={cn('border rounded-md border-gray-300 shadow', className)} {...props}>
+      {children}
+    </div>
+  );
+};
+
+const CardHeader = ({
+  asChild = false,
+  className,
+  children,
+  ...props
+}: { asChild?: boolean } & React.HTMLAttributes<HTMLDivElement>) => {
+  const Comp = asChild ? Slot : 'div';
+
+  return (
+    <Comp
+      className={cn(
+        'rounded-t-md px-4 py-3 bg-gray-100 border-b border-gray-300 text-gray-600 font-semibold',
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </Comp>
+  );
+};
+
+const CardContent = ({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn('rounded-b-md', className)}>{children}</div>
+);
+
+export { Card, CardContent, CardHeader };

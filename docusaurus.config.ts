@@ -76,6 +76,12 @@ const config: Config = {
         {
           type: 'doc',
           position: 'left',
+          docId: 'rise-design-system/getting-started/overview',
+          label: 'Design System',
+        },
+        {
+          type: 'doc',
+          position: 'left',
           docId: 'terminology/index',
           label: 'Terminology',
         },
@@ -97,11 +103,6 @@ const config: Config = {
           label: 'Docs',
           position: 'left',
           items: [
-            {
-              type: 'doc',
-              docId: 'rise-design-system/index',
-              label: 'Rise Design System',
-            },
             {
               type: 'doc',
               docId: 'rise-ui/index',

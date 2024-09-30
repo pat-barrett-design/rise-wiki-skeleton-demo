@@ -1,4 +1,4 @@
 ---
 title: 'Rise UI Troubleshooting'
-sidebar_position: 1
+sidebar_position: 2
 ---

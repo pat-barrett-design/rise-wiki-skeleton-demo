@@ -1,0 +1,183 @@
+---
+title: Badge
+---
+
+An emblem or tag to indicate status or group affiliation.
+
+## Examples
+
+<StorybookDemo storyId="components-badge--filled-group" header="Title" iframeHeight="60px" />
+
+## Anatomy
+
+<Anatomy>![Badge Anatomy](/img/anatomy/badge.svg)</Anatomy>
+
+<NumberedList
+  items={[
+    '**Container:** Wraps the content.',
+    '**Leading Icon (optional):** This could be an avatar, picture of a country or a general icon.',
+    '**Text (optional):** Attribute that communicates the meaning of the data. *Ex: Active*',
+  ]}
+/>
+
+## Usage Guidelines
+
+export const dos = [
+  'Advise the user that they should be aware of, or address something related to their current context.',
+  'Educate the user about new or unused feature, or information related to their current context.',
+  'In combination with form validation to help users remedy errors.',
+];
+
+export const donts = [
+  "If you are immediately confirming a user's action to the user, remaining in the same view, use a toast instead.",
+];
+
+<Guidelines dos={dos} donts={donts} />
+
+## Variants
+
+<BulletedList
+  items={[
+    '**Gray:** Data that has a neutral meaning.',
+    '**Brand:** Data that it&apos;s informative and also has a neutral meaning.',
+    '**Error:** Indicates a problem and has a negative meaning.',
+    '**Warning:** Indicates that something requires action and has a slightly negative meaning.',
+    '**Success:** Indicates that something is in a good state and has a positive meaning.',
+    '**Purple:** Indicates that something is &quot;premium&quot; or it&apos;s part of a superior plan.',
+  ]}
+/>
+
+## Sizes
+
+<BulletedList
+  items={[
+    '**Small:** A small badge is ideal in condensed parts of the UI where space is limited.',
+    '**Medium (default):** Use the medium size where content has breathing room. ',
+    '**Large:** A large badge is used in headers or titles where there is ample space or the label needs additional prominence.',
+  ]}
+/>
+
+## Behavior
+
+<BulletedList
+  items={[
+    'Non interactive by default.',
+    'Should link to the main item it is a context of and live next to it.',
+  ]}
+/>
+
+## Content
+
+<BulletedList
+  items={[
+    'Information can be represented by an icon, text, or both together.',
+    'Avoid long text strings.',
+    'Text can be emphasized with bold weight, but use sparingly.',
+  ]}
+/>
+
+## Accessibility
+
+<BulletedList items={['When only using an icon, provide a tooltip with a brief explanation.']} />
+
+## Miscellaneous
+
+Other terms commonly and previously use to reference a badge: Tag.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'filled' | 'outlined'",
+    defaultValue: 'filled',
+    description: 'The type of badge to render.',
+  },
+  {
+    name: 'shape',
+    type: "'pill' | 'box'",
+    defaultValue: 'pill',
+    description: 'The shape of the badge.',
+  },
+  {
+    name: 'size',
+    type: "'sm' | 'md' | 'lg'",
+    defaultValue: 'md',
+    description: 'The size of the badge.',
+  },
+  {
+    name: 'color',
+    type: "'primary' | 'neutral' | 'success' | 'error' | 'warning' | 'accent' | 'translucent'",
+    defaultValue: 'primary',
+    description: 'The color of the badge.',
+  },
+  {
+    name: 'hasIconOnly',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicate of the content consists of only an icon.',
+  },
+  {
+    name: 'asChild',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Indicate if the component should be rendered using the child component instead of the default element.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+For more information about how to use these CSS variables, refer to our Theming documentation.
+
+export const cssVarsData = [
+  {
+    name: '--badge-bg',
+    globalVars: [
+      '--badge-bg-primary',
+      '--badge-bg-neutral',
+      '--badge-bg-success',
+      '--badge-bg-error',
+      '--badge-bg-warning',
+      '--badge-bg-accent',
+      '--badge-bg-translucent',
+    ],
+    description: 'The background color of the badge.',
+  },
+  {
+    name: '--badge-border',
+    globalVars: [
+      '--badge-border-primary',
+      '--badge-border-neutral',
+      '--badge-border-success',
+      '--badge-border-error',
+      '--badge-border-warning',
+      '--badge-border-accent',
+      '--badge-border-translucent',
+    ],
+    description: 'The border color of the badge.',
+  },
+  {
+    name: '--badge-text',
+    globalVars: [
+      '--badge-text-primary',
+      '--badge-text-neutral',
+      '--badge-text-success',
+      '--badge-text-error',
+      '--badge-text-warning',
+      '--badge-text-accent',
+      '--badge-text-translucent',
+    ],
+    description: 'The text color of the badge.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
+## Related
+
+<BulletedList items={['[Button](../button)', '[Tag](../tag)']} />

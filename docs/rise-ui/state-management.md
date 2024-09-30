@@ -1,6 +1,6 @@
 ---
 title: State Management
-sidebar_position: 4
+sidebar_position: 3
 ---
 
 ## Description
@@ -26,8 +26,8 @@ We should only be using a store in **very** specific circumstances.
 1. Import zustand and immer middleware
 
 ```tsx
-import { create } from "zustand";
-import { immer } from "zustand/middleware/immer";
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
 ```
 
 2. Determine what your store should look like and create an interface
@@ -93,6 +93,6 @@ const mySavedData = useMySavedData();
 const { setMySavedData } = useMyStoreActions();
 
 if (!mySavedData) {
-  setMySavedData("new data!");
+  setMySavedData('new data!');
 }
 ```

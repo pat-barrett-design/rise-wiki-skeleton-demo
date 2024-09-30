@@ -123,27 +123,27 @@ const config: Config = {
           type: 'dropdown',
           label: 'Troubleshooting Guides',
           position: 'left',
-          to: 'troubleshooting-guides',
+          to: 'troubleshooting',
           items: [
             {
               type: 'doc',
               label: 'Troubleshooting Overview',
-              docId: 'troubleshooting-guides/overview',
+              docId: 'troubleshooting/overview',
             },
             {
               type: 'doc',
               label: 'Rise UI',
-              docId: 'troubleshooting-guides/rise-ui',
+              docId: 'troubleshooting/rise-ui',
             },
             {
               type: 'doc',
               label: 'Rise Adapter',
-              docId: 'troubleshooting-guides/rise-adapter',
+              docId: 'troubleshooting/rise-adapter',
             },
             {
               type: 'doc',
               label: 'Rise Gateway',
-              docId: 'troubleshooting-guides/rise-gateway',
+              docId: 'troubleshooting/rise-gateway',
             },
           ],
         },

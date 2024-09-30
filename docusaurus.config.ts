@@ -120,6 +120,29 @@ const config: Config = {
           ],
         },
         {
+          type: 'dropdown',
+          label: 'Troubleshooting Guides',
+          position: 'left',
+          to: 'troubleshooting-guides',
+          items: [
+            {
+              type: 'doc',
+              label: 'Rise UI',
+              docId: 'troubleshooting-guides/rise-ui-troubleshooting',
+            },
+            {
+              type: 'doc',
+              label: 'Rise Adapter',
+              docId: 'troubleshooting-guides/rise-adapter-troubleshooting',
+            },
+            {
+              type: 'doc',
+              label: 'Rise Gateway',
+              docId: 'troubleshooting-guides/rise-gateway-troubleshooting',
+            },
+          ],
+        },
+        {
           href: 'https://rise-storybook.qa.qed.ctct.io/',
           position: 'right',
           label: 'UX Storybook',

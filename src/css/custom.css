@@ -77,3 +77,13 @@ article header h1 {
 em {
   @apply text-zinc-500;
 }
+
+.footer__links a {
+  @apply space-x-3;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer__links svg {
+  display: inline-block;
+}

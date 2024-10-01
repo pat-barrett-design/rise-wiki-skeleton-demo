@@ -6,8 +6,10 @@ interface StorybookDemoProps extends React.HTMLAttributes<HTMLDivElement> {
   iframeHeight?: string;
 }
 
+const STORYBOOK_URL = 'https://rise-storybook.qa.qed.ctct.io/iframe.html?viewMode=story&id=';
+
 const StorybookDemo = ({ storyId, header, iframeHeight, ...props }: StorybookDemoProps) => {
-  const url = `http://localhost:6006/iframe.html?viewMode=story&id=${storyId}`;
+  const url = `${STORYBOOK_URL}${storyId}`;
   return (
     <Card>
       <CardHeader>{header}</CardHeader>

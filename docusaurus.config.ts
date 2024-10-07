@@ -128,11 +128,6 @@ const config: Config = {
           items: [
             {
               type: 'doc',
-              label: 'Troubleshooting Overview',
-              docId: 'troubleshooting/overview',
-            },
-            {
-              type: 'doc',
               label: 'Rise UI',
               docId: 'troubleshooting/rise-ui',
             },

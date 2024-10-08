@@ -1,13 +1,21 @@
-import Markdown from 'react-markdown';
 import { cn } from '@utils/cn';
+import Markdown from 'react-markdown';
 
-interface ListProps extends React.HTMLAttributes<HTMLUListElement | HTMLOListElement> {
+interface ListProps
+  extends React.HTMLAttributes<HTMLUListElement | HTMLOListElement> {
   as?: 'ul' | 'ol';
   icon?: React.ReactNode;
   items: React.ReactNode[];
 }
 
-const List = ({ as = 'ul', icon, items, className, children, ...props }: ListProps) => {
+const List = ({
+  as = 'ul',
+  icon,
+  items,
+  className,
+  children,
+  ...props
+}: ListProps) => {
   const Comp = as;
   const isNumbered = as === 'ol';
 

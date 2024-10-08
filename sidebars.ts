@@ -14,7 +14,8 @@ const sidebars: SidebarsConfig = {
   riseDesignSystemSidebar: [
     {
       type: 'html',
-      value: '<img src="/pages/rise/rise-wiki/img/ctctdesign.svg" alt="CTCT Design" />',
+      value:
+        '<img src="/pages/rise/rise-wiki/img/ctctdesign.svg" alt="CTCT Design" />',
       defaultStyle: true,
     },
     {

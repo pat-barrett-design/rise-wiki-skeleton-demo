@@ -1,8 +1,16 @@
-import * as React from 'react';
-import * as Popover from '@radix-ui/react-popover';
 import { Code } from '@components/Code';
 import { IconInfoCircle } from '@components/Icons';
-import { Table, THead, THeadRow, THeadCell, TBody, TBodyRow, TBodyCell } from '@components/Table';
+import {
+  TBody,
+  TBodyCell,
+  TBodyRow,
+  THead,
+  THeadCell,
+  THeadRow,
+  Table,
+} from '@components/Table';
+import * as Popover from '@radix-ui/react-popover';
+import type * as React from 'react';
 
 type CssVarDef = {
   name?: string;
@@ -15,11 +23,12 @@ interface CssVarsTableProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const MoreInfo = (
-  props: React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>
+  props: React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>,
 ): React.ReactElement => (
   <Popover.Root {...props}>
     <Popover.Trigger asChild>
       <button
+        type="button"
         className="static left-2 w-5 h-5 ml-1 rounded-full inline-flex items-center justify-center"
         aria-label="See more info"
       >
@@ -48,12 +57,16 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
         <THeadRow>
           <THeadCell>
             <div className="flex items-center">
-              Local <MoreInfo>Use for localized one-off customization.</MoreInfo>
+              Local{' '}
+              <MoreInfo>Use for localized one-off customization.</MoreInfo>
             </div>
           </THeadCell>
           <THeadCell>
             <div className="flex items-center">
-              Global <MoreInfo>Use for global customization across all instances.</MoreInfo>
+              Global{' '}
+              <MoreInfo>
+                Use for global customization across all instances.
+              </MoreInfo>
             </div>
           </THeadCell>
           <THeadCell className=" w-full">Description</THeadCell>
@@ -63,18 +76,17 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
         {data.map((cssVar) => {
           const { name, globalVars, description } = cssVar;
           return (
-            <TBodyRow>
+            <TBodyRow key={name}>
               <TBodyCell>
                 <Code kind="propName">{name}</Code>
               </TBodyCell>
               <TBodyCell className="whitespace-nowrap">
                 <ul>
-                  {globalVars &&
-                    globalVars.map((themeVar) => (
-                      <li>
-                        <Code kind="propName">{themeVar}</Code>
-                      </li>
-                    ))}
+                  {globalVars?.map((themeVar) => (
+                    <li key={themeVar}>
+                      <Code kind="propName">{themeVar}</Code>
+                    </li>
+                  ))}
                 </ul>
               </TBodyCell>
               <TBodyCell>{description}</TBodyCell>

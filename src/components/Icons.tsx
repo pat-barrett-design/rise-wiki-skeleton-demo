@@ -1,8 +1,15 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 function TablerCircleCheck(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>circle check</title>
       <g
         fill="none"
         stroke="currentColor"
@@ -10,8 +17,8 @@ function TablerCircleCheck(props: SVGProps<SVGSVGElement>) {
         strokeLinejoin="round"
         strokeWidth="2"
       >
-        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"></path>
-        <path d="m9 12l2 2l4-4"></path>
+        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0" />
+        <path d="m9 12l2 2l4-4" />
       </g>
     </svg>
   );
@@ -19,7 +26,14 @@ function TablerCircleCheck(props: SVGProps<SVGSVGElement>) {
 
 function TablerCircleMinus(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>circle minus</title>
       <path
         fill="none"
         stroke="currentColor"
@@ -27,14 +41,21 @@ function TablerCircleMinus(props: SVGProps<SVGSVGElement>) {
         strokeLinejoin="round"
         strokeWidth="2"
         d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0m6 0h6"
-      ></path>
+      />
     </svg>
   );
 }
 
 function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>info circle</title>
       <g
         fill="none"
         stroke="currentColor"
@@ -42,8 +63,8 @@ function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
         strokeLinejoin="round"
         strokeWidth="2"
       >
-        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m9-3h.01"></path>
-        <path d="M11 12h1v4h1"></path>
+        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0m9-3h.01" />
+        <path d="M11 12h1v4h1" />
       </g>
     </svg>
   );

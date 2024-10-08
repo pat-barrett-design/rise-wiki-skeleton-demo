@@ -9,8 +9,8 @@ function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
-      <div className='container'>
-        <Heading as='h1' className='hero__title'>
+      <div className="container">
+        <Heading as="h1" className="hero__title">
           {siteConfig.title}
         </Heading>
       </div>
@@ -24,8 +24,8 @@ export default function Home(): JSX.Element {
       <HomepageHeader />
       <main>
         <section className={styles.features}>
-          <div className='container'>
-            <div className='row'>A WIP Rise Wiki</div>
+          <div className="container">
+            <div className="row">A WIP Rise Wiki</div>
           </div>
         </section>
       </main>

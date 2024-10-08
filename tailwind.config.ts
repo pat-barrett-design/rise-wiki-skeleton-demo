@@ -1,4 +1,4 @@
-import { type Config } from 'tailwindcss';
+import type { Config } from 'tailwindcss';
 
 /** @type {import('tailwindcss').Config} */
 const twConfig: Config = {

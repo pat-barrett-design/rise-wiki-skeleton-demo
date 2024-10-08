@@ -9,7 +9,15 @@ import { List } from '@components/List';
 import { NumberedList } from '@components/NumberedList';
 import { PropsTable } from '@components/PropsTable';
 import { StorybookDemo } from '@components/StorybookDemo';
-import { Table, THead, THeadRow, THeadCell, TBody, TBodyRow, TBodyCell } from '@components/Table';
+import {
+  TBody,
+  TBodyCell,
+  TBodyRow,
+  THead,
+  THeadCell,
+  THeadRow,
+  Table,
+} from '@components/Table';
 
 export default {
   ...MDXComponents,

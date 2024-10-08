@@ -1,6 +1,14 @@
-import * as React from 'react';
 import { Code } from '@components/Code';
-import { Table, THead, THeadRow, THeadCell, TBody, TBodyRow, TBodyCell } from '@components/Table';
+import {
+  TBody,
+  TBodyCell,
+  TBodyRow,
+  THead,
+  THeadCell,
+  THeadRow,
+  Table,
+} from '@components/Table';
+import type * as React from 'react';
 
 type PropDef = {
   name?: string;
@@ -15,7 +23,9 @@ interface PropsTableProps extends React.HTMLAttributes<HTMLDivElement> {
   data: PropDef[];
 }
 
-const RequiredMark = <span className="relative -top-1 left-0.5 text-rose-600">*</span>;
+const RequiredMark = (
+  <span className="relative -top-1 left-0.5 text-rose-600">*</span>
+);
 
 const PropsTable = ({ data, ...props }: PropsTableProps) => {
   return (
@@ -30,24 +40,21 @@ const PropsTable = ({ data, ...props }: PropsTableProps) => {
       </THead>
       <TBody>
         {data.map((prop) => {
-          const { name, type, typeSimple, defaultValue, required, description } = prop;
-          const formattedTypes = type.replace(/\|/g, '|');
-          const typeCell = typeSimple ? (
-            <Code>{typeSimple}</Code>
-          ) : (
-            <Code dangerouslySetInnerHTML={{ __html: formattedTypes }} />
-          );
-
+          const { name, type, defaultValue, required, description } = prop;
           return (
-            <TBodyRow>
+            <TBodyRow key={name}>
               <TBodyCell>
                 <Code kind="propName">
                   {name}
                   {required ? RequiredMark : null}
                 </Code>
               </TBodyCell>
-              <TBodyCell>{typeCell}</TBodyCell>
-              <TBodyCell>{defaultValue ? <Code>{defaultValue}</Code> : '-'}</TBodyCell>
+              <TBodyCell>
+                <Code>{type}</Code>
+              </TBodyCell>
+              <TBodyCell>
+                {defaultValue ? <Code>{defaultValue}</Code> : '-'}
+              </TBodyCell>
               <TBodyCell>{description}</TBodyCell>
             </TBodyRow>
           );

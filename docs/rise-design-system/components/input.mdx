@@ -1,0 +1,23 @@
+---
+title: Input
+---
+
+<Summary>A field for a user to enter data.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'sm' | 'md'",
+    defaultValue: 'sm',
+    description: 'The height of the input.',
+  },
+  getCommonProp('hasError'),
+];
+
+<PropsTable data={propsData} />

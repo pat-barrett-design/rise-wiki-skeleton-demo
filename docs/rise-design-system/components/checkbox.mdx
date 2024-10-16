@@ -1,0 +1,53 @@
+---
+title: Checkbox
+---
+
+<Summary>
+  A checkbox that allows a user to select or deselect an option.
+</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'checked',
+    type: "boolean | 'indeterminate'",
+    description: 'Indicate if the checkbox is checked.',
+  },
+  {
+    name: 'defaultChecked',
+    type: "boolean | 'indeterminate'",
+    description: 'Indicate if the checkbox is checked by default.',
+  },
+  {
+    name: 'onCheckedChange',
+    type: 'function',
+    typeMore: "(checked: boolean | 'indeterminate') => void",
+    description:
+      'Callback function when the checked state of the checkbox changes.',
+  },
+  getCommonProp('disabled'),
+  getCommonProp('required'),
+  {
+    name: 'name',
+    type: 'string',
+    description: 'The name of the checkbox.',
+  },
+  {
+    name: 'value',
+    type: 'string',
+    defaultValue: 'on',
+    description: 'The value of the checkbox when submitted.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={propsData} />
+
+## Related
+
+<BulletedList items={['[Field](./field)']} />

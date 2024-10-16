@@ -1,0 +1,103 @@
+---
+title: GridGallery
+---
+
+<Summary>Displays a group of items in a grid layout.</Summary>
+
+## API
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="GridGalleryItem"
+    description="The container for a single item in the grid gallery."
+  />
+  <Subcomponent
+    name="GridGalleryItemContent"
+    description="The content of a single item in the grid gallery."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="GridGalleryItemCaption"
+    description="The caption of a single item in the grid gallery."
+    level={2}
+  />
+  <Subcomponent
+    name="GridGalleryIndicator"
+    description="The indicator that shows an item is selected. Allows you to customize the icon beyond what comes out of the box, then pass it to `GridGalleryItemContent` via its `indicatorIcon` prop."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">GridGalleryItemContent</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable
+  data={[
+    {
+      name: 'selectionState',
+      type: "'unselectable' | 'selectable' | 'selected'",
+      defaultValue: 'unselectable',
+      description: 'Indicate the visual state of the gallery item, if any.',
+    },
+    {
+      name: 'indicatorPosition',
+      type: "'top' | 'center'",
+      defaultValue: 'top',
+      description: 'Position of the selected indicator.',
+    },
+    {
+      name: 'indicatorIcon',
+      type: 'ReactNode',
+      description:
+        'Optionally pass in a custom indicator for when an item is selected.',
+    },
+    getCommonProp('style'),
+  ]}
+/>
+
+<CssVarsTable
+  data={[
+    {
+      name: '--item-border',
+      globalVars: ['--gridgallery-border-normal'],
+      description: 'The border color of the gallery item.',
+    },
+    {
+      name: '--item-hover',
+      globalVars: ['--gridgallery-border-interactive'],
+      description: 'The border color of the gallery item when hovered.',
+    },
+    {
+      name: '--item-selected',
+      globalVars: ['--gridgallery-border-selected'],
+      description: 'The border color of the gallery item when it is selected.',
+    },
+    {
+      name: '--item-icon',
+      globalVars: ['--gridgallery-icon-foreground'],
+      description: 'The color of the checkmark icon when an item is selected.',
+    },
+    {
+      name: '--item-icon-bg',
+      globalVars: ['--gridgallery-icon-background'],
+      description:
+        'The background color of the checkmark icon when an item is selected.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">GridGalleryIndicator</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'indicatorPosition',
+      type: "'top' | 'center'",
+      description: 'Position of the selected indicator.',
+    },
+  ]}
+/>

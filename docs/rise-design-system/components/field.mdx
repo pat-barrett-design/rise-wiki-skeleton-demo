@@ -1,0 +1,92 @@
+---
+title: Field
+---
+
+<Summary>A container that pairs a label with an input field.</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'state',
+    type: "'available' | 'disabled' | 'error'",
+    defaultValue: 'available',
+    description:
+      'The states of the label and input. Specifying here will override contextual `state`, if any.',
+  },
+  {
+    name: 'kind',
+    type: "'inline' | 'stacked'",
+    defaultValue: 'stacked',
+    description:
+      'The layout of the label and input in relation to one another.',
+  },
+  {
+    name: 'id',
+    type: 'string',
+    description:
+      'Optional unique identifier for the form input; if unspecified, a random ID will be generated. This is used to associate the child field with its label.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent name="Label" description="The label for the input." hasProps />
+  <Subcomponent
+    name="HintText"
+    description="Helper text related to the input."
+    hasProps
+  />
+  <Subcomponent
+    name="OptionDescription"
+    description="Additional to text to describe a checkbox or radio option."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">Label</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'color',
+      type: "'dark' | 'disabled'",
+      defaultValue: 'dark',
+      description:
+        'The color of the label. Specifying a color here will manually override the color set by the contextual `state`, if any.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">HintText</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'color',
+      type: "'normal' | 'disabled' | 'error'",
+      defaultValue: 'normal',
+      description:
+        'The color of the helper text. Specifying a color here will manually override the color set by the contextual `state`, if any.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">OptionDescription</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'color',
+      type: "'normal' | 'disabled'",
+      defaultValue: 'normal',
+      description:
+        'The color of the descriptive text. Specifying a color here will manually override the color set by the contextual `state`, if any.',
+    },
+  ]}
+/>

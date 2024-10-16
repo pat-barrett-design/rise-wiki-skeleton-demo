@@ -1,0 +1,30 @@
+---
+title: DraggableList
+---
+
+<Summary>
+  A list that allows users to reorder items by dragging and dropping.
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'items',
+    type: 'array',
+    typeMore:
+      'Array<{ key: string; hasHandle?: boolean; content: ReactElement; isDisabled?: boolean; index: number; isDraggable?: boolean;}>',
+    required: true,
+    description: 'The list of items to render.',
+  },
+  {
+    name: 'onChange',
+    type: 'function',
+    typeMore: '(items: Item[]) => void',
+    description: 'Callback function used when the order of items is changed.',
+  },
+];
+
+<PropsTable data={propsData} />

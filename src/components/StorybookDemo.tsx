@@ -1,9 +1,55 @@
 import { Card, CardContent, CardHeader } from '@components/Card';
+import * as Collapsible from '@radix-ui/react-collapsible';
+import { type SVGProps, useState } from 'react';
 
-interface StorybookDemoProps extends React.HTMLAttributes<HTMLDivElement> {
+interface StorybookDemoProps extends React.ComponentPropsWithoutRef<'iframe'> {
   storyId?: string;
-  header?: string | React.ReactNode;
+  header?: React.ReactNode;
   iframeHeight?: string;
+}
+
+function PlusIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>plus</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M12 5v14m-7-7h14"
+      />
+    </svg>
+  );
+}
+
+function MinusIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>minus</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M5 12h14"
+      />
+    </svg>
+  );
 }
 
 const STORYBOOK_URL =
@@ -16,18 +62,37 @@ const StorybookDemo = ({
   ...props
 }: StorybookDemoProps) => {
   const url = `${STORYBOOK_URL}${storyId}`;
+  const [open, setOpen] = useState(true);
+  const tooltip = open ? 'collapse' : 'expand';
+  const headerStyles = `flex items-center justify-between ${
+    !open && 'rounded-b-md'
+  }`;
+  const iconStyles = 'w-4 h-4 text-slate-600 group-hover:text-sky-500';
+  const Icon = open ? MinusIcon : PlusIcon;
+
   return (
-    <Card>
-      <CardHeader>{header}</CardHeader>
-      <CardContent className="px-1">
-        <iframe
-          src={url}
-          className="w-full"
-          style={{ height: iframeHeight }}
-          {...props}
-        />
-      </CardContent>
-    </Card>
+    <Collapsible.Root open={open} onOpenChange={setOpen} asChild>
+      <Card>
+        <Collapsible.Trigger asChild>
+          <button type="button" className="w-full group" title={tooltip}>
+            <CardHeader className={headerStyles}>
+              {header}
+              <Icon className={iconStyles} />
+            </CardHeader>
+          </button>
+        </Collapsible.Trigger>
+        <Collapsible.Content>
+          <CardContent className="px-1">
+            <iframe
+              src={url}
+              className="w-full"
+              style={{ height: iframeHeight }}
+              {...props}
+            />
+          </CardContent>
+        </Collapsible.Content>
+      </Card>
+    </Collapsible.Root>
   );
 };
 

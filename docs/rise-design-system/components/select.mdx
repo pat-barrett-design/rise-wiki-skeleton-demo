@@ -1,0 +1,151 @@
+---
+title: Select
+---
+
+<Summary>An input that allows a user to choose from a list of options.</Summary>
+
+## API
+
+The root Select component does not have any unique props.
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="SelectTrigger"
+    description="The element that toggles the dropdown's open state."
+    hasProps
+  />
+  <Subcomponent
+    name="SelectValue"
+    description="The currently selected option."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="SelectContent"
+    description="The container for the list of options."
+    hasProps
+  />
+  <Subcomponent
+    name="SelectGroup"
+    description="Optionally group a series of options with one another."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="SelectLabel"
+    description="The label for a group of options."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="SelectItem"
+    description="An option in the list of items."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="SelectSeparator"
+    description="A visual element to separate different sections in the list."
+    level={2}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">SelectTrigger</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable
+  data={[
+    {
+      name: 'variant',
+      type: "'sm' | 'md'",
+      defaultValue: 'sm',
+      description: 'The size of the trigger button.',
+    },
+    getCommonProp('hasError'),
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">SelectValue</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'placeholder',
+      type: 'ReactNode',
+      description: 'The text to display when no option is selected.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">SelectContent</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'side',
+      type: "'top' | 'right' | 'bottom' | 'left'",
+      defaultValue: 'bottom',
+      description:
+        'The preferred side of the trigger to render against when open. Will be reversed when collisions occur and `avoidCollisions` is true.',
+    },
+    getCommonProp('sideOffset'),
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      defaultValue: 'start',
+      description:
+        'The preferred alignment of the tooltip relative to its trigger. May change when collisions occur.',
+    },
+    getCommonProp('alignOffset'),
+    getCommonProp('ariaLabel'),
+    getCommonProp('onCloseAutoFocus'),
+    getCommonProp('onEscapeKeyDown'),
+    getCommonProp('onPointerDownOutside'),
+    getCommonProp('avoidCollisions'),
+    getCommonProp('collisionBoundary'),
+    getCommonProp('collisionPadding'),
+    getCommonProp('arrowPadding'),
+    getCommonProp('sticky'),
+    getCommonProp('hideWhenDetached'),
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">SelectGroup</Code>
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">SelectLabel</Code>
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">SelectItem</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'value',
+      type: 'string',
+      required: true,
+      description: 'The value of the option.',
+    },
+    getCommonProp('disabled'),
+    {
+      name: 'textValue',
+      type: 'string',
+      description:
+        'Optional text used for typeahead purposes. By default the typeahead behavior will use the `.textContent` of the `Select.ItemText` part. Use this when the content is complex, or you have non-textual content inside.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">SelectSeparator</Code>
+
+<PropsTable data={[getCommonProp('asChild')]} />

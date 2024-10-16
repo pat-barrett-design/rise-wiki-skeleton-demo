@@ -1,0 +1,29 @@
+---
+title: Separator
+---
+
+<Summary>A visual divider to separate content.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'orientation',
+    type: "'horizontal' | 'vertical'",
+    defaultValue: 'horizontal',
+    description: 'The orientation of the separator.',
+  },
+  {
+    name: 'decorative',
+    type: 'boolean',
+    description:
+      'Whether or not the component is purely decorative. When `true`, accessibility-related attributes are updated so that that the rendered element is removed from the accessibility tree.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={propsData} />

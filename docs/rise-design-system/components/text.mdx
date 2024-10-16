@@ -1,0 +1,48 @@
+---
+title: Text
+---
+
+<Summary>A component to render text in accessibility-safe colors.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'color',
+    type: "'accent' | 'dark' | 'disabled' | 'error' | 'interactive' | 'light' | 'normal' | 'success' | 'warning'",
+    defaultValue: 'normal',
+    description: 'The color of the text.',
+  },
+  getCommonProp('asChild'),
+  getCommonProp('style'),
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+For more information about how to use these CSS variables, refer to our Theming documentation.
+
+export const cssVarsData = [
+  {
+    name: '--text-color',
+    globalVars: [
+      '--text-color-accent',
+      '--text-color-dark',
+      '--text-color-disabled',
+      '--text-color-error',
+      '--text-color-interactive',
+      '--text-color-light',
+      '--text-color-normal',
+      '--text-color-success',
+      '--text-color-warning',
+    ],
+    description: 'The color of the text.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

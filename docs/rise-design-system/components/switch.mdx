@@ -1,0 +1,35 @@
+---
+title: Switch
+---
+
+<Summary>A component that allows users to toggle between two states.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'checked',
+    type: 'boolean',
+    description:
+      'The conrtolled state of the switch. Use in conjunction with `onCheckedChange`.',
+  },
+  {
+    name: 'defaultChecked',
+    type: 'boolean',
+    description:
+      'The state of the switch when initially rendered. Use when you do not need to control its state.',
+  },
+  {
+    name: 'onCheckedChange',
+    type: 'function',
+    typeMore: '(checked: boolean) => void',
+    description: 'Event handler when the switch state changes.',
+  },
+  getCommonProp('required'),
+];
+
+<PropsTable data={propsData} />

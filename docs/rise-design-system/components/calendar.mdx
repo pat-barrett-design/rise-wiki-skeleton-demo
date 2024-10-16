@@ -1,0 +1,105 @@
+---
+title: Calendar
+---
+
+<Summary>
+  A customized calendar component that allows a user to select a date or a range
+  of dates.
+</Summary>
+
+## Examples
+
+<StorybookDemo
+  storyId="components-calendar--example"
+  header="Title"
+  iframeHeight={430}
+/>
+
+## API
+
+The Calendar component is a customized wrapper around the [react-day-picker](https://daypicker.dev/v8) library.
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'markedDays',
+    type: 'Date[]',
+    description: 'An array of Dates to be marked on the calendar.',
+  },
+  {
+    name: 'mode',
+    type: "'single' | 'multiple' | 'range'",
+    defaultValue: 'single',
+    description: 'The type of date selections allowed.',
+  },
+  {
+    name: 'selected',
+    type: 'union',
+    typeMore: "'Date' | 'Date[]' | '{ from: Date; to: Date; }'",
+    description: 'The selected date(s) on the calendar.',
+  },
+  getCommonProp('required'),
+  {
+    name: 'onSelect',
+    type: 'function',
+    typeMore: '(date: Date | Date[]) => void',
+    description: 'Callback function when a date is selected.',
+  },
+  {
+    name: 'month',
+    type: 'Date',
+    defaultValue: 'new Date()',
+    description: 'The month to display on the calendar.',
+  },
+  {
+    name: 'onMonthChange',
+    type: 'function',
+    typeMore: '(date: Date) => void',
+    description: 'Callback function when the month changes.',
+  },
+  {
+    name: 'footer',
+    type: 'ReactNode',
+    description:
+      'Optional footer content of the calendar. Typically used with `CalendarFooter`.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="CalendarFooter"
+    description="Contains an input field and button for today's date."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">CalendarFooter</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'inputValue',
+      type: 'string',
+      description: 'The value of the input field.',
+    },
+    {
+      name: 'onInputChange',
+      type: 'function',
+      typeMore: '(value: string) => void',
+      description: 'Callback function when the input value changes.',
+    },
+    {
+      name: 'onTodayClick',
+      type: 'function',
+      typeMore: '() => void',
+      description: 'Callback function when the "Today" button is clicked.',
+    },
+  ]}
+/>

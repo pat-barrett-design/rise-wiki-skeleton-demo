@@ -1,0 +1,77 @@
+---
+title: Avatar
+---
+
+<Summary>
+  The avatar component is used to display a user's profile picture or initials.
+</Summary>
+
+## Examples
+
+<StorybookDemo
+  storyId="components-avatar--example"
+  header="Example"
+  iframeHeight={80}
+/>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable
+  data={[
+    {
+      name: 'size',
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      defaultValue: 'md',
+      description: 'The size of the avatar.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="AvatarImage"
+    description="Image to display in the avatar."
+    hasProps
+  />
+  <Subcomponent
+    name="AvatarFallback"
+    description="Fallback to display in the avatar when the image fails to load."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">AvatarImage</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'onLoadingStatusChange',
+      type: 'function',
+      typeMore: "(status: 'idle' | 'loading' 'loaded' | 'error') => void",
+      description:
+        'A callback providing information about the loading status of the image. This is useful in case you want to control more precisely what to render as the image is loading.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">AvatarFallback</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'delayMs',
+      type: 'number',
+      description:
+        'The delay in milliseconds before the fallback is shown. Useful to avoid a flash during loading and reserve the fallback for users with slower connections.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>

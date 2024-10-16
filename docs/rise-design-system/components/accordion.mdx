@@ -1,0 +1,106 @@
+---
+title: Accordion
+---
+
+<Summary>
+  The accordion component is used to display a list of items that can be
+  expanded or collapsed.
+</Summary>
+
+## Examples
+
+<StorybookDemo storyId="components-accordion--basic" header="Title" iframeHeight={250} />
+
+## API
+
+### Props
+
+import { Code } from '@components/Code';
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'flushed' | 'spaced'",
+    defaultValue: 'spaced',
+    description: 'The type of accordion to render.',
+  },
+  {
+    name: 'type',
+    type: "'single' | 'multiple'",
+    defaultValue: 'single',
+    description: 'Specify how many items can be opened at once.',
+  },
+  {
+    name: 'value',
+    type: 'string',
+    description:
+      'The controlled value of the expanded item when `type` is `single`. Must be used with `onValueChange`.',
+  },
+  {
+    name: 'defaultValue',
+    type: 'string',
+    description:
+      'Use when `type` is `single` and you do not need to control the state of the items.',
+  },
+  {
+    name: 'onValueChange',
+    type: 'function',
+    typeMore: '(value: string) => void',
+    description:
+      'Callback function used when the value of the expanded item changes and `type` is `single`.',
+  },
+  {
+    name: 'collapsible',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Allow items to be collapsed when `type` is `single`.',
+  },
+  getCommonProp('disabled'),
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="AccordionItem"
+    description="Item to display in the accordion."
+    hasProps
+  />
+  <Subcomponent
+    name="AccordionTrigger"
+    description="Trigger to open or close the item."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="AccordionContent"
+    description="Content to display when the item is open."
+    level={2}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">AccordionItem</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'value',
+      type: 'string',
+      description: 'The value of the item.',
+    },
+    getCommonProp('disabled'),
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">AccordionTrigger</Code>
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">AccordionContent</Code>
+
+<PropsTable data={[getCommonProp('asChild')]} />

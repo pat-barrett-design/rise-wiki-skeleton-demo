@@ -1,0 +1,44 @@
+---
+title: FilePicker
+---
+
+<Summary>A component that allows users to upload files.</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'allowedFileExtensions',
+    type: 'string[]',
+    description: 'An array of file extensions that are allowed to be uploaded.',
+  },
+  {
+    name: 'requirementsText',
+    type: 'string',
+    description:
+      'Custom text of file requirements. Overrides `allowedFileExtensions` if specified.',
+  },
+  {
+    name: 'onFileChange',
+    type: 'function',
+    typeMore: '(file: FileList | null) => void',
+    description: 'Callback function that provides selected file(s).',
+  },
+  {
+    name: 'onDragOver',
+    type: 'function',
+    typeMore: '() => void',
+    description:
+      'Callback function that is triggered when a file is dragged over the component.',
+  },
+  {
+    name: 'asChild',
+    type: 'boolean',
+    description:
+      'Use the FilePicker component as a wrapper around child component, without default icons and buttons.',
+  },
+];
+
+<PropsTable data={propsData} />

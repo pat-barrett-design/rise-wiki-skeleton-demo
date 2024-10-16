@@ -1,0 +1,87 @@
+---
+title: Carousel
+---
+
+<Summary>A slideshow for cycling through a series of content.</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'shouldFade',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicate if the carousel should fade between slides.',
+  },
+  {
+    name: 'shouldLoop',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Indicate if the carousel should loop back to the first slide after the last slide.',
+  },
+  {
+    name: 'shouldScale',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicate if the carousel should scale between slides.',
+  },
+  {
+    name: 'isSelectable',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Determines if carousel items can be selected.',
+  },
+  {
+    name: 'isMultiSelect',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Determines if multiple carousel items can be selected at once.',
+  },
+  {
+    name: 'initialSelected',
+    type: 'Set<number>',
+    defaultValue: 'new Set()',
+    description: 'The initial set of selected item indices in the carousel.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="CarouselHeader"
+    description="The header area of the carousel."
+  />
+  <Subcomponent
+    name="CarouselTitle"
+    description="The title of the carousel."
+    level={2}
+  />
+  <Subcomponent
+    name="CarouselContent"
+    description="The content of the carousel."
+  />
+  <Subcomponent
+    name="CarouselItem"
+    description="An item in the carousel."
+    level={2}
+  />
+  <Subcomponent
+    name="CarouselPrev"
+    description="The button to navigate to the previous item in the carousel."
+  />
+  <Subcomponent
+    name="CarouselNext"
+    description="The button to navigate to the next item in the carousel."
+  />
+  <Subcomponent
+    name="CarouselDots"
+    description="Carousel navigation dots."
+  />
+</List>

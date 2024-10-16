@@ -2,7 +2,7 @@
 title: Badge
 ---
 
-An emblem or tag to indicate status or group affiliation.
+<Summary>An emblem or tag to indicate status or group affiliation.</Summary>
 
 ## Examples
 
@@ -14,7 +14,7 @@ An emblem or tag to indicate status or group affiliation.
 
 ## Anatomy
 
-<Anatomy>![Badge Anatomy](/img/anatomy/badge.svg)</Anatomy>
+<Exhibit>![Badge Anatomy](/img/anatomy/badge.svg)</Exhibit>
 
 <NumberedList
   items={[
@@ -96,6 +96,8 @@ Other terms commonly and previously use to reference a badge: Tag.
 
 ### Props
 
+import { getCommonProp } from '@utils/getCommonProp';
+
 export const propsData = [
   {
     name: 'variant',
@@ -127,13 +129,8 @@ export const propsData = [
     defaultValue: 'false',
     description: 'Indicate of the content consists of only an icon.',
   },
-  {
-    name: 'asChild',
-    type: 'boolean',
-    defaultValue: 'false',
-    description:
-      'Indicate if the component should be rendered using the child component instead of the default element.',
-  },
+  getCommonProp('asChild'),
+  getCommonProp('style'),
 ];
 
 <PropsTable data={propsData} />
@@ -188,4 +185,4 @@ export const cssVarsData = [
 
 ## Related
 
-<BulletedList items={['[Button](../button)', '[Tag](../tag)']} />
+<BulletedList items={['[Button](./button)']} />

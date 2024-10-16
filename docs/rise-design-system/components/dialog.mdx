@@ -1,0 +1,126 @@
+---
+title: Dialog
+---
+
+<Summary>
+  A window overlaid on either the primary window or another dialog window,
+  rendering the content underneath inert.
+</Summary>
+
+## API
+
+### Props
+
+import { Code } from '@components/Code';
+
+export const propsData = [
+  {
+    name: 'defaultOpen',
+    type: 'boolean',
+    description:
+      'Initial open state of the dialog. Use when you do not need to control its open state.',
+  },
+  {
+    name: 'open',
+    type: 'boolean',
+    description:
+      'Whether the dialog is open or not. Must be used in conjunction with `onOpenChange`.',
+  },
+  {
+    name: 'onOpenChange',
+    type: 'function',
+    typeMore: '(open: boolean) => void',
+    description: 'Callback function when the dialog open state is changed.',
+  },
+  {
+    name: 'modal',
+    type: 'boolean',
+    defaultValue: 'true',
+    description:
+      'When `true`, interaction with outside elements will be disabled.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="DialogTrigger"
+    description="The button that opens the dialog."
+    hasProps
+  />
+  <Subcomponent
+    name="DialogContent"
+    description="The content of the dialog."
+    hasProps
+  />
+  <Subcomponent
+    name="DialogHeader"
+    description="The heading area of the dialog."
+    level={2}
+  />
+  <Subcomponent
+    name="DialogTitle"
+    description="The main title of the dialog."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="DialogDescription"
+    description="Optional description of the dialog."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="DialogFooter"
+    description="Contains the button actions of the dialog."
+    level={2}
+  />
+</List>
+
+#### <Code kind="name">DialogTrigger</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const dialogTriggerProps = [getCommonProp('asChild')];
+
+<PropsTable data={dialogTriggerProps} />
+
+#### <Code kind="name">DialogContent</Code>
+
+export const dialogContentProps = [
+  getCommonProp('asChild'),
+  {
+    name: 'onOpenAutoFocus',
+    type: 'function',
+    typeMore: '(event: Event) => void',
+    description:
+      'Event handler called when focus moves into the component after opening. It can be prevented by calling `event.preventDefault()`.',
+  },
+  getCommonProp('onCloseAutoFocus'),
+  getCommonProp('onEscapeKeyDown'),
+  getCommonProp('onPointerDownOutside'),
+  {
+    name: 'onInteractOutside',
+    type: 'function',
+    typeMore: '(event: React.FocusEvent | MouseEvent | TouchEvent) => void',
+    description:
+      'Event handler called when an interaction (pointer or focus event) happens outside the bounds of the component. It can be prevented by calling `event.preventDefault()`.',
+  },
+];
+
+<PropsTable data={dialogContentProps} />
+
+#### <Code kind="name">DialogTitle</Code>
+
+export const dialogTitleProps = [getCommonProp('asChild')];
+
+<PropsTable data={dialogTitleProps} />
+
+#### <Code kind="name">DialogDescription</Code>
+
+export const dialogDescriptionProps = [getCommonProp('asChild')];
+
+<PropsTable data={dialogDescriptionProps} />

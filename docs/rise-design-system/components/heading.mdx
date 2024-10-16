@@ -1,0 +1,29 @@
+---
+title: Heading
+---
+
+<Summary>
+  A polymorphic typography component that allows for the rendering of different
+  heading levels.
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'level',
+    type: "'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'",
+    defaultValue: 'h3',
+    description: 'The style of heading to be rendered.',
+  },
+  {
+    name: 'color',
+    type: "'dark' | 'normal' | 'light' | 'disabled'",
+    defaultValue: 'dark',
+    description: 'The shade of the heading text.',
+  },
+];
+
+<PropsTable data={propsData} />

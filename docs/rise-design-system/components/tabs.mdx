@@ -1,0 +1,134 @@
+---
+title: Tabs
+---
+
+<Summary>
+  A component that organizes content into separate panels, allowing users to
+  switch between them.
+</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'defaultValue',
+    type: 'string',
+    description:
+      'The direction which tabs are laid out. This affects both visual rendering and arrow key navigation.',
+  },
+  {
+    name: 'value',
+    type: 'string',
+    description: 'The value for the selected tab, if controlled.',
+  },
+  {
+    name: 'onValueChange',
+    type: 'function',
+    typeMore: '(value: string) => void',
+    description: 'Event handler called when the value changes.',
+  },
+  {
+    name: 'variant',
+    type: "'underscore' | 'enclosed'",
+    defaultValue: 'underscore',
+    description: 'The style of tabs to render.',
+  },
+  {
+    name: 'alignment',
+    type: "'start' | 'center' | 'end'",
+    defaultValue: 'center',
+    description: 'The positioning of tabs on the horizontal plane.',
+  },
+  {
+    name: 'tabFlex',
+    type: "'shrink' | 'grow'",
+    defaultValue: 'shrink',
+    description: 'How tabs should handle excess space.',
+  },
+  {
+    name: 'orientation',
+    type: "'horizontal' | 'vertical'",
+    defaultValue: 'horizontal',
+    description:
+      'The direction which tabs are laid out. This affects both visual rendering and arrow key navigation.',
+  },
+  {
+    name: 'activationMode',
+    type: "'automatic' | 'manual'",
+    defaultValue: 'automatic',
+    description:
+      'When `automatic`, tabs are activated when receiving focus. When `manual`, tabs are activated when clicked.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="TabsList"
+    description="The container for the list of tabs."
+    hasProps
+  />
+  <Subcomponent
+    name="TabsTrigger"
+    description="The trigger for a particular tab."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="TabsContent"
+    description="The content of a tab."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">TabsList</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'loop',
+      type: 'boolean',
+      defaultValue: 'true',
+      description:
+        'When `true`, keyboard navigation will loop from last tab to first, and vice versa.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">TabsTrigger</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'value',
+      type: 'string',
+      required: true,
+      description: 'A unique value that associates the content with a trigger.',
+    },
+    getCommonProp('disabled'),
+    getCommonProp('asChild'),
+  ]}
+/>
+
+#### <Code kind="name">TabsContent</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'value',
+      type: 'string',
+      required: true,
+      description: 'A unique value that associates the content with a trigger.',
+    },
+    getCommonProp('asChild'),
+  ]}
+/>

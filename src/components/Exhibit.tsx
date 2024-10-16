@@ -1,22 +1,17 @@
 import { Card, CardContent, CardHeader } from '@components/Card';
 import { cn } from '@utils/cn';
 
-interface AnatomyProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ExhibitProps extends React.ComponentPropsWithoutRef<'div'> {
   heading?: string;
 }
 
-const Anatomy = ({
-  heading = 'Mobile and Desktop',
-  className,
-  children,
-  ...props
-}: AnatomyProps) => (
+const Exhibit = ({ heading, className, children, ...props }: ExhibitProps) => (
   <Card className={cn('[&+ol]:mt-6', className)} {...props}>
-    <CardHeader>{heading}</CardHeader>
+    {heading && <CardHeader>{heading}</CardHeader>}
     <CardContent className="flex justify-around px-6 py-3">
       {children}
     </CardContent>
   </Card>
 );
 
-export { Anatomy };
+export { Exhibit };

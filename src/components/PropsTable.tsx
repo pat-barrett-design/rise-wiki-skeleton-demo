@@ -1,4 +1,5 @@
 import { Code } from '@components/Code';
+import { MoreInfo } from '@components/MoreInfo';
 import {
   TBody,
   TBodyCell,
@@ -8,23 +9,28 @@ import {
   THeadRow,
   Table,
 } from '@components/Table';
-import type * as React from 'react';
+import { checkForMd } from '@utils/checkForMd';
 
 type PropDef = {
-  name?: string;
-  type?: string;
-  typeSimple?: string;
+  name: string;
+  type: string;
+  typeMore?: string;
   defaultValue?: string | boolean;
   required?: boolean;
-  description?: string | React.ReactNode;
+  description?: React.ReactNode;
 };
 
-interface PropsTableProps extends React.HTMLAttributes<HTMLDivElement> {
+interface PropsTableProps extends React.ComponentPropsWithoutRef<'div'> {
   data: PropDef[];
 }
 
 const RequiredMark = (
-  <span className="relative -top-1 left-0.5 text-rose-600">*</span>
+  <span
+    className="relative -top-1 left-0.5 text-rose-600 cursor-help"
+    title="required"
+  >
+    *
+  </span>
 );
 
 const PropsTable = ({ data, ...props }: PropsTableProps) => {
@@ -32,30 +38,47 @@ const PropsTable = ({ data, ...props }: PropsTableProps) => {
     <Table {...props}>
       <THead>
         <THeadRow>
-          <THeadCell>Name</THeadCell>
+          <THeadCell>Prop</THeadCell>
           <THeadCell>Type</THeadCell>
           <THeadCell>Default</THeadCell>
-          <THeadCell>Description</THeadCell>
+          <THeadCell className="lg:w-[360px]">Description</THeadCell>
         </THeadRow>
       </THead>
       <TBody>
         {data.map((prop) => {
-          const { name, type, defaultValue, required, description } = prop;
+          const { name, type, typeMore, defaultValue, required, description } =
+            prop;
+
+          const DefaultValue = defaultValue ? (
+            <Code>{checkForMd(defaultValue)}</Code>
+          ) : (
+            '-'
+          );
+
+          const TypeMore = typeMore && (
+            <MoreInfo>
+              <Code>{checkForMd(typeMore)}</Code>
+            </MoreInfo>
+          );
+
           return (
             <TBodyRow key={name}>
               <TBodyCell>
-                <Code kind="propName">
+                <Code kind="name" className="text-xs">
                   {name}
-                  {required ? RequiredMark : null}
+                  {required && RequiredMark}
                 </Code>
               </TBodyCell>
               <TBodyCell>
-                <Code>{type}</Code>
+                <div className="flex items-center">
+                  <Code>{type}</Code>
+                  {TypeMore}
+                </div>
               </TBodyCell>
-              <TBodyCell>
-                {defaultValue ? <Code>{defaultValue}</Code> : '-'}
+              <TBodyCell>{DefaultValue}</TBodyCell>
+              <TBodyCell className="[&_code]:m-px [&_code]:text-xs [&_code]:py-0.5">
+                {checkForMd(description)}
               </TBodyCell>
-              <TBodyCell>{description}</TBodyCell>
             </TBodyRow>
           );
         })}

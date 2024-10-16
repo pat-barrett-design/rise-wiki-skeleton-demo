@@ -1,0 +1,65 @@
+---
+title: Combobox
+---
+
+<Summary>
+  Autocomplete input and command palette with a list of suggestions.
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'items',
+    type: 'array',
+    typeMore: 'Array<{ label: string; value: string }>',
+    required: true,
+    description: 'The list of items to display in the combobox.',
+  },
+  {
+    name: 'isOpen',
+    type: 'boolean',
+    description: 'Indicate if the combobox is open.',
+  },
+  {
+    name: 'buttonText',
+    type: 'string',
+    defaultValue: '"Search items..."',
+    description: 'The text to display on the combobox trigger.',
+  },
+  {
+    name: 'placeholderText',
+    type: 'string',
+    defaultValue: '"Type a command or search..."',
+    description:
+      'The text to display in the search input when the combobox is open.',
+  },
+  {
+    name: 'value',
+    type: 'string',
+    description: 'The value of the currently selected item.',
+  },
+  {
+    name: 'onChange',
+    type: 'function',
+    typeMore: '(value: string) => void',
+    description:
+      'Callback function used when the value of the combobox changes.',
+  },
+  {
+    name: 'onClick',
+    type: 'function',
+    typeMore: '() => void',
+    description: 'Callback function used when the combobox trigger is clicked.',
+  },
+  {
+    name: 'renderItem',
+    type: 'function',
+    typeMore: '(item: { label: string; value: string }) => ReactNode',
+    description: 'Custom render function for each item in the list.',
+  },
+];
+
+<PropsTable data={propsData} />

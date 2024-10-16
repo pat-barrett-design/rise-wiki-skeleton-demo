@@ -1,0 +1,78 @@
+---
+title: Fieldset
+---
+
+<Summary>A container to group related form elements.</Summary>
+
+## API
+
+### Props
+
+<PropsTable
+  data={[
+    {
+      name: 'state',
+      type: "'available' | 'disabled' | 'error'",
+      defaultValue: 'available',
+      description: 'The state of the fields within the fieldset.',
+    },
+  ]}
+/>
+
+### Subcomponents
+
+<List>
+  <Subcomponent name="Legend" description="Title of form section." hasProps />
+  <Subcomponent
+    name="FieldsetDescription"
+    description="Optional description or instructions relating to the fieldset."
+    hasProps
+  />
+  <Subcomponent
+    name="FieldGroup"
+    description="A collection of related fields within a group."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">Legend</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'color',
+      type: "'normal' | 'disabled'",
+      defaultValue: 'normal',
+      description:
+        'The color of the legend. Specifying a color here will manually override the color set by the contextual `state`, if any.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">FieldsetDescription</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'color',
+      type: "'normal' | 'disabled'",
+      defaultValue: 'normal',
+      description:
+        'The color of the description. Specifying a color here will manually override the color set by the contextual `state`, if any.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">FieldGroup</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'state',
+      type: "'available' | 'disabled' | 'error'",
+      defaultValue: 'available',
+      description:
+        'The state of the fields within the field group. Manually specifying here will override any contextual `state`.',
+    },
+  ]}
+/>

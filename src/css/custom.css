@@ -70,12 +70,34 @@ article header h1 {
   @apply font-semibold;
 }
 
+.markdown h3 {
+  @apply text-lg;
+  @apply font-semibold;
+}
+
+.markdown a {
+  @apply text-sky-600;
+  @apply underline;
+  @apply font-semibold;
+}
+
+.markdown a:hover {
+  @apply text-sky-500;
+  @apply font-semibold;
+}
+
 .markdown li > p {
   @apply mt-0;
 }
 
 em {
   @apply text-zinc-500;
+}
+
+.table-of-contents code {
+  font-family: inherit;
+  background: none;
+  border: 0;
 }
 
 .footer__links a {

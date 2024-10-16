@@ -1,0 +1,81 @@
+---
+title: RadioGroup
+---
+
+<Summary>A container for a group of related radio buttons.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'value',
+    type: 'string',
+    description:
+      'The value of the selected radio button. Use in conjunction with `onValueChange`.',
+  },
+  {
+    name: 'defaultValue',
+    type: 'string',
+    description:
+      'The value of the radio item that should be selected when initially rendered. Use when you do not need to control the state of the radio items.',
+  },
+  {
+    name: 'onValueChange',
+    type: 'function',
+    typeMore: '(value: string) => void',
+    description: 'Event handler when the selected value changes.',
+  },
+  {
+    name: 'name',
+    type: 'string',
+    description: 'The name of the radio group.',
+  },
+  {
+    name: 'state',
+    type: "'available' | 'disabled' | 'error'",
+    defaultValue: 'available',
+    description:
+      'The state of the radio group. Specifying here will override contextual `state`, if any.',
+  },
+  getCommonProp('required'),
+  {
+    name: 'loop',
+    type: 'boolean',
+    defaultValue: 'true',
+    description:
+      'When `true`, keyboard navigation will loop from last item to first, and vice versa.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="RadioGroupItem"
+    description="A radio button that allows a user to select a single option."
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">RadioGroupItem</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'value',
+      type: 'string',
+      required: 'true',
+      description: 'The value of the radio button.',
+    },
+    getCommonProp('required'),
+    getCommonProp('disabled'),
+    getCommonProp('asChild'),
+  ]}
+/>

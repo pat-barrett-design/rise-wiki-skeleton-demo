@@ -1,0 +1,84 @@
+---
+title: Sheet
+---
+
+<Summary>
+  A modal dialog to display content that complements the main content of the
+  screen.
+</Summary>
+
+## API
+
+### Props
+
+import { propsData } from './dialog.mdx';
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="SheetTrigger"
+    description="The button that opens the sheet."
+    hasProps
+  />
+  <Subcomponent
+    name="SheetContent"
+    description="The content of the sheet."
+    hasProps
+  />
+  <Subcomponent
+    name="SheetClose"
+    description="The button to close the sheet."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="SheetHeader"
+    description="The header of the sheet."
+    level={2}
+  />
+  <Subcomponent
+    name="SheetTitle"
+    description="The title of the sheet."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="SheetDescription"
+    description="The description of the sheet."
+    level={3}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">SheetTrigger</Code>
+
+import { dialogTriggerProps } from './dialog.mdx';
+
+<PropsTable data={dialogTriggerProps} />
+
+#### <Code kind="name">SheetContent</Code>
+
+import { dialogContentProps } from './dialog.mdx';
+
+<PropsTable data={dialogContentProps} />
+
+#### <Code kind="name">SheetClose</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">SheetTitle</Code>
+
+import { dialogTitleProps } from './dialog.mdx';
+
+<PropsTable data={dialogTitleProps} />
+
+#### <Code kind="name">SheetDescription</Code>
+
+import { dialogDescriptionProps } from './dialog.mdx';
+
+<PropsTable data={dialogDescriptionProps} />

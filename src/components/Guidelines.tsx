@@ -1,13 +1,12 @@
 import { List } from '@components/List';
-import type { ReactNode } from 'react';
 import { IconCircleCheck, IconCircleMinus } from './Icons';
 
-interface GuidelinesProps extends React.HTMLAttributes<HTMLDivElement> {
-  dos?: ReactNode[];
-  donts?: ReactNode[];
+interface GuidelinesProps extends React.ComponentPropsWithoutRef<'div'> {
+  dos?: React.ReactNode[];
+  donts?: React.ReactNode[];
 }
 
-const Title = ({ ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+const Title = ({ ...props }: React.ComponentPropsWithoutRef<'h1'>) => (
   <h3 className="text-lg font-semibold mb-2" {...props} />
 );
 

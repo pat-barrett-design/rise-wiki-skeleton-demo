@@ -1,0 +1,72 @@
+---
+title: DataTable
+---
+
+<Summary>
+  A data table built on top of [TanStack
+  Table](https://tanstack.com/table/latest).
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'columns',
+    type: 'array',
+    typeMore: 'ColumnDef<TData, TValue>[]',
+    required: true,
+    description: 'Array of column definitions to use for the table.',
+  },
+  {
+    name: 'data',
+    type: 'array',
+    typeMore: 'TData[]',
+    required: true,
+    description: 'Array of data to display in the table.',
+  },
+  {
+    name: 'tableTitle',
+    type: 'ReactNode',
+    description: 'Optional title to display above the table.',
+  },
+  {
+    name: 'sorting',
+    type: 'array',
+    typeMore: 'Array<{ desc: boolean; id: string }>',
+    description: 'The sorting state for each column.',
+  },
+  {
+    name: 'onSortingChange',
+    type: 'function',
+    typeMore: '(updater: DataTableUpdater<DataTableSort>) => void',
+    description: 'Callback function to update the sorting state.',
+  },
+  {
+    name: 'enableRowSelection',
+    type: 'boolean',
+    typeMore: 'boolean | ((row: Row<TData>) => boolean)',
+    defaultValue: 'false',
+    description: 'Indicates if table rows are selectable.',
+  },
+  {
+    name: 'rowSelection',
+    type: 'RowSelectionState',
+    typeMore: 'Record<string, boolean>',
+    description: 'The selection state for each row.',
+  },
+  {
+    name: 'onRowSelectionChange',
+    type: 'function',
+    typeMore: '(updater: DataTableUpdater<RowSelectionState>) => void',
+    description: 'Callback function to update the row selection state.',
+  },
+  {
+    name: 'hasResizableColumns',
+    type: 'boolean',
+    description: 'Add draggable bars in column headers to resize columns.',
+  },
+];
+
+<PropsTable data={propsData} />

@@ -1,0 +1,59 @@
+---
+title: WistiaVideo
+---
+
+<Summary>A Wistia video player wrapper.</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'vidoeId',
+    type: 'string',
+    required: true,
+    description: 'The Wistia hash ID.',
+  },
+  {
+    name: 'playerOptions',
+    type: 'object',
+    typeMore: (
+      <pre>
+{`{
+  autoPlay?: boolean;
+  controlsVisibleOnLoad?: boolean;
+  endVideoBehavior?: 'default' | 'reset' | 'loop';
+  fakeFullscreen?: boolean;
+  fitStrategy?: 'contain' | 'cover' | 'fill' | 'none';
+  muted?: boolean;
+  playButton?: boolean;
+  playerColor?: string;
+  qualityControl?: boolean;
+  stillUrl?: string;
+  videoFoam?: boolean;
+  wmode?: 'transparent';
+  popover?: boolean;
+  popoverContent?: 'thumbnail' | 'html';
+}`}
+      </pre>
+    ),
+    defaultValue: (
+      <pre>
+{`{
+  playerColor: '#333333',
+  endVideoBehavior: 'reset',
+  fakeFullscreen: true,
+  playButton: true,
+  controlsVisibleOnLoad: false,
+  wmode: 'transparent',
+  videoFoam: true
+}`}
+      </pre>
+    ),
+    description: 'Options to pass to the Wistia player.',
+
+},
+];
+
+<PropsTable data={propsData} />

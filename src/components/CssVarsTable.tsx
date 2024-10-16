@@ -1,5 +1,5 @@
 import { Code } from '@components/Code';
-import { IconInfoCircle } from '@components/Icons';
+import { MoreInfo } from '@components/MoreInfo';
 import {
   TBody,
   TBodyCell,
@@ -9,46 +9,17 @@ import {
   THeadRow,
   Table,
 } from '@components/Table';
-import * as Popover from '@radix-ui/react-popover';
-import type * as React from 'react';
+import { checkForMd } from '@utils/checkForMd';
 
 type CssVarDef = {
   name?: string;
   globalVars: string[];
-  description?: string | React.ReactNode;
+  description?: React.ReactNode;
 };
 
-interface CssVarsTableProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CssVarsTableProps extends React.ComponentPropsWithoutRef<'div'> {
   data: CssVarDef[];
 }
-
-const MoreInfo = (
-  props: React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>,
-): React.ReactElement => (
-  <Popover.Root {...props}>
-    <Popover.Trigger asChild>
-      <button
-        type="button"
-        className="static left-2 w-5 h-5 ml-1 rounded-full inline-flex items-center justify-center"
-        aria-label="See more info"
-      >
-        <IconInfoCircle className="w-5 h-5 text-gray-500" />
-        <Popover.Content
-          side="right"
-          sideOffset={4}
-          className="rounded-md p-3 bg-white shadow-[0_0_5px_rgba(0,0,0,0.3)] font-normal"
-        >
-          <Popover.Arrow
-            width={12}
-            height={6}
-            className="drop-shadow-[0_0_5px_rgba(0,0,0,0.6)] [clip-path:inset(0_-10px_-10px_-10px)] fill-white"
-          />
-          {props.children}
-        </Popover.Content>
-      </button>
-    </Popover.Trigger>
-  </Popover.Root>
-);
 
 const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
   return (
@@ -69,7 +40,7 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
               </MoreInfo>
             </div>
           </THeadCell>
-          <THeadCell className=" w-full">Description</THeadCell>
+          <THeadCell className="w-full">Description</THeadCell>
         </THeadRow>
       </THead>
       <TBody>
@@ -78,18 +49,24 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
           return (
             <TBodyRow key={name}>
               <TBodyCell>
-                <Code kind="propName">{name}</Code>
+                <Code kind="name" className="text-xs">
+                  {name}
+                </Code>
               </TBodyCell>
               <TBodyCell className="whitespace-nowrap">
                 <ul>
                   {globalVars?.map((themeVar) => (
                     <li key={themeVar}>
-                      <Code kind="propName">{themeVar}</Code>
+                      <Code kind="name" className="text-xs">
+                        {themeVar}
+                      </Code>
                     </li>
                   ))}
                 </ul>
               </TBodyCell>
-              <TBodyCell>{description}</TBodyCell>
+              <TBodyCell className="[&_code]:m-px [&_code]:text-xs">
+                {checkForMd(description)}
+              </TBodyCell>
             </TBodyRow>
           );
         })}

@@ -1,0 +1,119 @@
+---
+title: Popover
+---
+
+<Summary>Displays a popover anchored to a target element.</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'defaultOpen',
+    type: 'boolean',
+    description:
+      'Initial open state of the popover. Use when you do not need to control its open state.',
+  },
+  {
+    name: 'open',
+    type: 'boolean',
+    description:
+      'The controlled open state of the popover. Use in conjunction with `onOpenChange`.',
+  },
+  {
+    name: 'onOpenChange',
+    type: 'function',
+    typeMore: '(open: boolean) => void',
+    description: 'Callback function when the popover open state is changed.',
+  },
+  {
+    name: 'modal',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'When `true`, interaction with outside elements will be disabled and only popover content will be visible to screen readers.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="PopoverTrigger"
+    description="The element that toggles the Popover's open state."
+    hasProps
+  />
+  <Subcomponent
+    name="PopoverContent"
+    description="The content of the popover when open."
+    hasProps
+  />
+  <Subcomponent
+    name="PopoverArrow"
+    description="An optional arrow element to render alongside the popover. Assists in visually linking the tooltip with its trigger."
+    level={2}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">PopoverTrigger</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">PopoverContent</Code>
+
+export const popoverContentProps = [
+  {
+    name: 'side',
+    type: "'top' | 'right' | 'bottom' | 'left'",
+    defaultValue: 'top',
+    description:
+      'The preferred side of the trigger to render against when open. Will be reversed when collisions occur and `avoidCollisions` is true.',
+  },
+  getCommonProp('sideOffset'),
+  {
+    name: 'align',
+    type: "'start' | 'center' | 'end'",
+    defaultValue: 'center',
+    description:
+      'The preferred alignment of the tooltip relative to its trigger. May change when collisions occur.',
+  },
+  getCommonProp('alignOffset'),
+  getCommonProp('ariaLabel'),
+  getCommonProp('onEscapeKeyDown'),
+  getCommonProp('onPointerDownOutside'),
+  getCommonProp('avoidCollisions'),
+  getCommonProp('collisionBoundary'),
+  getCommonProp('collisionPadding'),
+  getCommonProp('arrowPadding'),
+  getCommonProp('sticky'),
+  getCommonProp('hideWhenDetached'),
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={popoverContentProps} />
+
+#### <Code kind="name">PopoverArrow</Code>
+
+export const popoverArrowProps = [
+  {
+    name: 'width',
+    type: 'number',
+    defaultValue: '10',
+    description: 'The width of the arrow.',
+  },
+  {
+    name: 'height',
+    type: 'number',
+    defaultValue: '5',
+    description: 'The height of the arrow.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={popoverArrowProps} />

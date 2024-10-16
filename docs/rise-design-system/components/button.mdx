@@ -1,0 +1,198 @@
+---
+title: Button
+---
+
+<Summary>A clickable button element that initiates an action.</Summary>
+
+## Examples
+
+<StorybookDemo
+  storyId="components-button--example"
+  header="Title"
+  iframeHeight={80}
+/>
+
+## Anatomy
+
+<Exhibit>![Button Anatomy](/img/anatomy/button.svg)</Exhibit>
+
+<NumberedList
+  items={[
+    '**Icon:** Icon indicating or supporting the action.',
+    '**Label:** Text clarifying the action.',
+  ]}
+/>
+
+## Usage Guidelines
+
+<Guidelines
+  dos={['To represent/indicate an action to the user.']}
+  donts={['When it does not require an action.']}
+/>
+
+### Category
+
+Utilize categories to establish a hierarchy of actions and emphasis, guiding users through tasks effectively. Select a category based on the page's overall hierarchy and the specific contexts within it. Context definition relies on the displayed information hierarchy, user flow motivation, and available tasks.
+
+<BulletedList
+  items={[
+    'Primary: It helps provide the better emphasis to an action, it uses a solid background and it should be only one per context.',
+    'Secondary: Indicates a supplemental or “secondary” action the user needs to take.',
+    'Tertiary: Indicates an action not so important as primary or secondary, uses a light background and we can have one or more per context.',
+    'Destructive: Actions that are destructive or indicate a delete action to the user.',
+  ]}
+/>
+
+### Sizes
+
+<BulletedList
+  items={[
+    "Small: Used in mobile or spaces that can't afford the default size.",
+    'Medium: Is sufficient in most cases and provides the largest possible click target size.',
+    'Large: ??',
+  ]}
+/>
+
+### Icons
+
+<BulletedList
+  items={[
+    'Only use the icons defined in the Alpha DS.',
+    'Use the default icon size (24x24px).',
+  ]}
+/>
+
+### Alignment
+
+Buttons can be aligned right, or center depending on the context. Multiple alignments can be combined within a single screen, but not within an individual context.
+
+**Right alignment:** Used in the most general way. For flows that continue in a progressive direction and reading. A Z-pattern (top to bottom and left to right with a diagonal, scanning movement) is common for reading flow.
+
+<Exhibit>![Right Alignment](/img/components/button/align-right.svg)</Exhibit>
+
+**Center alignment:** Used in modals and overtaking kind of pages.
+
+<Exhibit>![Center Alignment](/img/components/button/align-center.svg)</Exhibit>
+
+### Order
+
+<BulletedList
+  items={[
+    'Affirmative actions are placed at the outer edge of a container. For left-aligned buttons, the affirmative action is on the far left, and for right-aligned buttons, it is on the far right.',
+    "An affirmative action advances the user's progress (e.g., Save or Delete), while a dismissive action reverts the user (e.g., Cancel). Depending on the context, an affirmative action may also be destructive.",
+  ]}
+/>
+
+<Exhibit>![Button Order](/img/components/button/order.svg)</Exhibit>
+
+### Actions
+
+<BulletedList
+  items={[
+    'Up to two actions at a time.',
+    'Primary action uses Alpha Link button - Primary.',
+    'Secondary action uses Alpha Link button - Secondary. ',
+  ]}
+/>
+
+### Placement
+
+<BulletedList items={['Top right of the page.']} />
+
+<Exhibit>![Button Placement](/img/components/button/placement.svg)</Exhibit>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'filled' | 'outline' | 'transparent' | 'link'",
+    defaultValue: 'filled',
+    description: 'The type of button to render.',
+  },
+  {
+    name: 'color',
+    type: "'primary' | 'secondary' | 'tertiary' | 'destructive'",
+    defaultValue: 'primary',
+    description: 'The color of the button.',
+  },
+  {
+    name: 'size',
+    type: "'sm' | 'md' | 'lg'",
+    defaultValue: 'md',
+    description: 'The size of the button.',
+  },
+  {
+    name: 'hasIconOnly',
+    type: 'boolean',
+    defaultValue: false,
+    description: 'Indicate of the content consists of only an icon.',
+  },
+  getCommonProp('asChild'),
+  getCommonProp('style'),
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+For more information about how to use these CSS variables, refer to our Theming documentation.
+
+export const cssVarsData = [
+  {
+    name: '--button-bg',
+    globalVars: [
+      '--badge-bg-primary',
+      '--badge-bg-secondary',
+      '--badge-bg-tertiary',
+      '--badge-bg-destructive',
+    ],
+    description: 'The background color of the button.',
+  },
+  {
+    name: '--button-bg-hover',
+    globalVars: [
+      '--badge-bg-hover-primary',
+      '--badge-bg-hover-secondary',
+      '--badge-bg-hover-tertiary',
+      '--badge-bg-hover-destructive',
+    ],
+    description: 'The background color of the button on hover.',
+  },
+  {
+    name: '--button-border',
+    globalVars: [
+      '--badge-border-primary',
+      '--badge-border-secondary',
+      '--badge-border-tertiary',
+      '--badge-border-destructive',
+    ],
+    description: 'The border color of the button.',
+  },
+  {
+    name: '--button-link-underline',
+    globalVars: [
+      '--badge-link-underline-primary',
+      '--badge-link-underline-secondary',
+      '--badge-link-underline-tertiary',
+      '--badge-link-underline-destructive',
+    ],
+    description: 'The underline color of the `link` button on hover.',
+  },
+  {
+    name: '--button-text',
+    globalVars: [
+      '--badge-text-primary',
+      '--badge-text-secondary',
+      '--badge-text-tertiary',
+      '--badge-text-destructive',
+    ],
+    description: 'The background color of the button.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

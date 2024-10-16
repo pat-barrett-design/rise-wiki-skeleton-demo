@@ -1,0 +1,122 @@
+---
+title: Pagination
+---
+
+<Summary>
+  A visual aid to help users navigate through a series of pages.
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'outline' | 'transparent'",
+    defaultValue: 'outline',
+    description: 'The style of the component.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="PaginationContent"
+    description="The container for pagination items."
+  />
+  <Subcomponent
+    name="PaginationItem"
+    description="An individual pagination item."
+    level={2}
+  />
+  <Subcomponent
+    name="PaginationPrevious"
+    description="Link to the previous page in the pagination series."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="PaginationNext"
+    description="Link to the next page in the pagination series."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="PaginationLink"
+    description="A link to a specific page in the pagination series."
+    level={3}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">PaginationPrevious</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'label',
+      type: 'string',
+      defaultValue: 'Previous',
+      description: 'The text for the previous page link.',
+    },
+    {
+      name: 'variant',
+      type: "'outline' | 'transparent'",
+      description: 'The style of the component.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      description: 'The size of the link.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">PaginationNext</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'label',
+      type: 'string',
+      defaultValue: 'Next',
+      description: 'The text for the next page link.',
+    },
+    {
+      name: 'variant',
+      type: "'outline' | 'transparent'",
+      description: 'The style of the component.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      description: 'The size of the link.',
+    },
+  ]}
+/>
+
+#### <Code kind="name">PaginationLink</Code>
+
+<PropsTable
+  data={[
+    {
+      name: 'isActive',
+      type: 'boolean',
+      description: 'Indicates if the link is the current page.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      description: 'The size of the link.',
+    },
+    {
+      name: 'variant',
+      type: "'outline' | 'transparent'",
+      description: 'The style of the component.',
+    },
+  ]}
+/>

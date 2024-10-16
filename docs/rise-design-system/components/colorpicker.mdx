@@ -1,0 +1,35 @@
+---
+title: ColorPicker
+---
+
+<Summary>
+  A component that allows users to select a color and set its transparency.
+</Summary>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'color',
+    type: 'string',
+    required: true,
+    description: 'The selected color, expressed in six-digit hex (`#rrggbb`).',
+  },
+  {
+    name: 'onColorChange',
+    type: 'function',
+    typeMore: '(selectedColor: string) => void',
+    required: true,
+    description:
+      'Callback function when the color value of the color picker changes.',
+  },
+  {
+    name: 'opacity',
+    type: 'number',
+    description: 'The transparency of the selected color.',
+  },
+];
+
+<PropsTable data={propsData} />

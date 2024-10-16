@@ -1,0 +1,262 @@
+---
+title: Alert
+---
+
+<Summary>A callout for user attention.</Summary>
+
+## Examples
+
+<StorybookDemo
+  storyId="components-alert--banner"
+  header="Global - Mobile"
+  iframeHeight={800}
+/>
+
+<StorybookDemo
+  storyId="components-alert--inline"
+  header="Global - Desktop"
+  iframeHeight={680}
+/>
+
+<StorybookDemo
+  storyId="components-alert--stacked"
+  header="In-page"
+  iframeHeight={810}
+/>
+
+## Anatomy
+
+<Exhibit heading="Mobile">
+  ![Mobile Alert Anatomy](/img/anatomy/alert-mobile.svg)
+</Exhibit>
+
+<Exhibit heading="Desktop">
+  ![Desktop Alert Anatomy](/img/anatomy/alert-desktop.svg)
+</Exhibit>
+
+<NumberedList
+  items={[
+    '**Container:** Wraps the content.',
+    '**Icon:** It could have any type of icon that best represents the idea. ',
+    '**Title:** Attribute that communicates the meaning of the data. ',
+    '**Message:** Attribute that communicates the meaning of the data based on the title. ',
+    '**Actions:** Single text action a user can take based on the content of the alert.',
+    '**Dismissible:** Use to dismiss/close the alert. ',
+  ]}
+/>
+
+## Usage Guidelines
+
+export const dos = [
+  'Advise the user that they should be aware of, or address something related to their current context.',
+  'Educate the user about new or unused feature, or information related to their current context.',
+  'In combination with form validation to help users remedy errors.',
+];
+
+export const donts = [
+  "If you are immediately confirming a user's action to the user, remaining in the same view, use a toast instead.",
+];
+
+<Guidelines dos={dos} donts={donts} />
+
+### Variants
+
+<BulletedList
+  items={[
+    '**Info:** Data that has a neutral meaning.',
+    '**Success:** Indicates that something is in a good state and has a positive meaning.',
+    '**Warning:** Indicates that something requires action and has a slightly negative meaning.',
+    '**Error:** Indicates a problem and has a negative meaning.',
+  ]}
+/>
+
+### Behavior
+
+<BulletedList
+  items={[
+    'A dismissed alert can reappear if an action or system event reproduces it.',
+  ]}
+/>
+
+### Content
+
+<BulletedList
+  items={[
+    'All content should be short, actionable and use a clear language.',
+    '**Title:** Be brief and keep it in a single line.',
+  ]}
+/>
+
+### Message
+
+<BulletedList
+  items={[
+    'Provide next steps or more information that could provide detail of the alert and what was explained in the title. ',
+    'Avoid paraphrasing the title. ',
+    'Two or one sentence if possible.',
+  ]}
+/>
+
+### Actions
+
+<BulletedList
+  items={[
+    'Up to two actions at a time.',
+    'Primary action uses Alpha Link button - Primary.',
+    'Secondary action uses Alpha Link button - Secondary. ',
+  ]}
+/>
+
+### Placement
+
+<Exhibit heading="Global">
+  ![Global Alert Placement](/img/components/alert/placement-global.svg)
+</Exhibit>
+
+<Exhibit heading="Page level">
+  ![Page Alert Placement](/img/components/alert/placement-page-level.svg)
+</Exhibit>
+
+<Exhibit heading="Both">
+  ![Both Alert Placement](/img/components/alert/placement-both.svg)
+</Exhibit>
+
+### Multiple alerts
+
+<BulletedList
+  items={[
+    'If multiple alerts are in the same location, arrange them in order of severity, from most to least severe.',
+    'Try to avoid using multiple alerts whenever possible. If they are necessary, make sure each alert is placed within the relevant context of its associated content..',
+  ]}
+/>
+
+### Accessibility
+
+<BulletedList
+  items={[
+    'An alert is separate from, but complimentary to validation error messages. In this way an alert announces that there are validation errors and links a user to each instance.',
+  ]}
+/>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'color',
+    type: "'dark' | 'error' | 'light' | 'success' | 'warning'",
+    defaultValue: 'light',
+    description: 'The kind of alert to convey.',
+  },
+  {
+    name: 'variant',
+    type: "'banner' | 'card'",
+    defaultValue: 'card',
+    description: 'The style of the alert.',
+  },
+  {
+    name: 'layout',
+    type: "'inline' | 'stacked'",
+    defaultValue: 'stacked',
+    description: 'Indicate how the alert content should be displayed.',
+  },
+  {
+    name: 'onClose',
+    type: 'function',
+    typeMore: '() => void',
+    description:
+      'Callback function used when the alert is dismissed. If supplied, a close button will be shown in the alert with this callback attached.',
+  },
+  getCommonProp('style'),
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+For more information about how to use these CSS variables, refer to our Theming documentation.
+
+export const cssVarsData = [
+  {
+    name: '--alert-bg',
+    globalVars: [
+      '--alert-bg-dark',
+      '--alert-bg-error',
+      '--alert-bg-light',
+      '--alert-bg-success',
+      '--alert-bg-warning',
+    ],
+    description: 'The background color of the alert.',
+  },
+  {
+    name: '--alert-border',
+    globalVars: [
+      '--alert-border-dark',
+      '--alert-border-error',
+      '--alert-border-light',
+      '--alert-border-success',
+      '--alert-border-warning',
+    ],
+    description: 'The border color of the alert.',
+  },
+  {
+    name: '--alert-icon',
+    globalVars: [
+      '--alert-icon-dark',
+      '--alert-icon-error',
+      '--alert-icon-light',
+      '--alert-icon-success',
+      '--alert-icon-warning',
+    ],
+    description: 'The color of the alert icon.',
+  },
+  {
+    name: '--alert-outline',
+    globalVars: [
+      '--alert-outline-dark',
+      '--alert-outline-error',
+      '--alert-outline-light',
+      '--alert-outline-success',
+      '--alert-outline-warning',
+    ],
+    description: 'The outline color of the alert icon.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="AlertIcon"
+    description="Icon to display in the alert."
+  />
+  <Subcomponent
+    name="AlertContent"
+    description="Main content area of the alert."
+  />
+  <Subcomponent
+    name="AlertBody"
+    description="The body of the alert content."
+    level={2}
+  />
+  <Subcomponent
+    name="AlertDescription"
+    description="The description of the alert."
+    level={3}
+  />
+  <Subcomponent
+    name="AlertTitle"
+    description="The heading of the alert."
+    level={3}
+  />
+  <Subcomponent
+    name="AlertAction"
+    description="Optional area for call(s) to action within the alert."
+    level={2}
+  />
+</List>

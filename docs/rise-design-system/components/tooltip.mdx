@@ -1,0 +1,117 @@
+---
+title: Tooltip
+---
+
+<Summary>
+  A popup that displays information related to an element when the element
+  receives keyboard focus or the mouse hovers over it.
+</Summary>
+
+## API
+
+### Provider
+
+Wrap your app with the <Code kind="name">TooltipProvider</Code> to provide global functionality for all tooltips. Configured props here will apply to all tooltips unless overridden locally.
+
+<PropsTable
+  data={[
+    {
+      name: 'delayDuration',
+      type: 'number',
+      defaultValue: '700',
+      description:
+        'The duration in milliseconds from when the mouse enters the trigger to when the tooltip opens.',
+    },
+    {
+      name: 'skipDelayDuration',
+      type: 'number',
+      defaultValue: '500',
+      description:
+        'How much time a user has to enter another trigger without incurring a delay again.',
+    },
+    {
+      name: 'disableHoverableContent',
+      type: 'boolean',
+      description:
+        'Prevents TooltipContent from remaining open when hovering. Disabling this has accessibility consequences.',
+    },
+  ]}
+/>
+
+### Props
+
+export const propsData = [
+  {
+    name: 'defaultOpen',
+    type: 'boolean',
+    description:
+      'Indicate if the tooltip should be open by default.  Use when you do not need to control its open state.',
+  },
+  {
+    name: 'open',
+    type: 'boolean',
+    description:
+      'Indicate if the tooltip should be open.  Use when you need to control its open state.',
+  },
+  {
+    name: 'onOpenChange',
+    type: 'function',
+    typeMore: '(open: boolean) => void',
+    description:
+      'Event handler called when the open state of the tooltip changes.',
+  },
+  {
+    name: 'delayDuration',
+    type: 'number',
+    defaultValue: '700',
+    description:
+      'The duration in milliseconds from when the mouse enters the trigger to when the tooltip opens. Specifying here will override the duration set in `TooltipProvider`, if present.',
+  },
+  {
+    name: 'disableHoverableContent',
+    type: 'boolean',
+    description:
+      'Prevents TooltipContent from remaining open when hovering. Disabling this has accessibility consequences. Inherits from `TooltipProvider`. Specifying here will override the `TooltipProvider`, if present.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="TooltipTrigger"
+    description="The element that toggles the Tooltip's open state."
+    hasProps
+  />
+  <Subcomponent
+    name="TooltipContent"
+    description="The content of the tooltip when open."
+    hasProps
+  />
+  <Subcomponent
+    name="TooltipArrow"
+    description="An optional arrow element to render alongside the tooltip. Assists in visually linking the tooltip with its trigger."
+    level={2}
+    hasProps
+  />
+</List>
+
+#### <Code kind="name">TooltipTrigger</Code>
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+<PropsTable data={[getCommonProp('asChild')]} />
+
+#### <Code kind="name">TooltipContent</Code>
+
+import { popoverContentProps } from './popover.mdx';
+
+<PropsTable data={popoverContentProps} />
+
+#### <Code kind="name">TooltipArrow</Code>
+
+import { popoverArrowProps } from './popover.mdx';
+
+<PropsTable data={popoverArrowProps} />

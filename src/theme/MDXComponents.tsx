@@ -1,14 +1,14 @@
 import MDXComponents from '@theme-original/MDXComponents';
 
-import { Anatomy } from '@components/Anatomy';
-import { BulletedList } from '@components/BulletedList';
 import { Code } from '@components/Code';
 import { CssVarsTable } from '@components/CssVarsTable';
+import { Exhibit } from '@components/Exhibit';
 import { Guidelines } from '@components/Guidelines';
-import { List } from '@components/List';
-import { NumberedList } from '@components/NumberedList';
+import { BulletedList, List, ListItem, NumberedList } from '@components/List';
 import { PropsTable } from '@components/PropsTable';
 import { StorybookDemo } from '@components/StorybookDemo';
+import { Subcomponent } from '@components/Subcomponent';
+import { Summary } from '@components/Summary';
 import {
   TBody,
   TBodyCell,
@@ -21,20 +21,23 @@ import {
 
 export default {
   ...MDXComponents,
-  Anatomy,
   BulletedList,
   Code,
   CssVarsTable,
+  Exhibit,
   Guidelines,
   List,
+  ListItem,
   NumberedList,
   PropsTable,
   StorybookDemo,
+  Subcomponent,
+  Summary,
   Table,
-  THead,
-  THeadRow,
-  THeadCell,
   TBody,
-  TBodyRow,
   TBodyCell,
+  TBodyRow,
+  THead,
+  THeadCell,
+  THeadRow,
 };

@@ -1,14 +1,18 @@
 import { Slot } from '@radix-ui/react-slot';
+import { checkForMd } from '@utils/checkForMd';
 import { cn } from '@utils/cn';
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CardProps extends React.ComponentPropsWithoutRef<'div'> {
   header?: React.ReactNode;
 }
 
 const Card = ({ header, className, children, ...props }: CardProps) => {
   return (
     <div
-      className={cn('border rounded-md border-gray-300 shadow', className)}
+      className={cn(
+        '[&+&]:mt-6 [&+p]:mt-6 border rounded-md border-gray-300 shadow',
+        className,
+      )}
       {...props}
     >
       {children}
@@ -21,7 +25,7 @@ const CardHeader = ({
   className,
   children,
   ...props
-}: { asChild?: boolean } & React.HTMLAttributes<HTMLDivElement>) => {
+}: { asChild?: boolean } & React.ComponentPropsWithoutRef<'div'>) => {
   const Comp = asChild ? Slot : 'div';
 
   return (
@@ -41,8 +45,10 @@ const CardContent = ({
   className,
   children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('rounded-b-md', className)}>{children}</div>
+}: React.ComponentPropsWithoutRef<'div'>) => (
+  <div className={cn('rounded-b-md', className)} {...props}>
+    {checkForMd(children)}
+  </div>
 );
 
 export { Card, CardContent, CardHeader };

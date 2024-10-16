@@ -1,0 +1,46 @@
+---
+title: ProgressBar
+---
+
+<Summary>A visual indicator of progress.</Summary>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'value',
+    type: 'number',
+    description: 'The current progress value.',
+  },
+  {
+    name: 'max',
+    type: 'number',
+    description: 'The maximum progress value.',
+  },
+  {
+    name: 'shouldShowValue',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicate if the progress value should be displayed.',
+  },
+  {
+    name: 'progressPosition',
+    type: "'below' | 'inline'",
+    defaultValue: 'below',
+    description: 'The position of the progress value in relation to the bar.',
+  },
+  {
+    name: 'getValueLabel',
+    type: 'function',
+    typeMore: '(value: number, max: number) => string',
+    description:
+      'A function to get the accessible label text representing the current value in a human-readable format. If not provided, the value label will be read as the numeric value as a percentage of the max value.',
+  },
+  getCommonProp('asChild'),
+];
+
+<PropsTable data={propsData} />

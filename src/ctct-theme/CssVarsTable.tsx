@@ -12,7 +12,7 @@ import {
 import { checkForMd } from '@utils/checkForMd';
 
 type CssVarDef = {
-  name?: string;
+  localVar?: string;
   globalVars: string[];
   description?: React.ReactNode;
 };
@@ -45,14 +45,14 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
       </THead>
       <TBody>
         {data.map((cssVar) => {
-          const { name, globalVars, description } = cssVar;
+          const { localVar, globalVars, description } = cssVar;
           return (
-            <TBodyRow key={name}>
+            <TBodyRow key={localVar}>
               <TBodyCell>
-                <Codename className="text-xs">{name}</Codename>
+                <Codename className="text-xs">{localVar}</Codename>
               </TBodyCell>
-              <TBodyCell className="whitespace-nowrap [&>ul]:m-0 [&>ul]:list-none [&>ul]:pl-0">
-                <ul>
+              <TBodyCell className="whitespace-nowrap">
+                <ul className="vars-list [&.vars-list]:m-0 [&.vars-list]:list-none [&.vars-list]:pl-0">
                   {globalVars?.map((themeVar) => (
                     <li key={themeVar}>
                       <Codename className="text-xs">{themeVar}</Codename>

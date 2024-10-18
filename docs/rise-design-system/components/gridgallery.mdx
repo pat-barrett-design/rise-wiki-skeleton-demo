@@ -68,27 +68,28 @@ import { getCommonProp } from '@utils/getCommonProp';
 <CssVarsTable
   data={[
     {
-      name: '--item-border',
+      localVar: '--item-border',
       globalVars: ['--gridgallery-border-normal'],
       description: 'The border color of the gallery item.',
     },
     {
-      name: '--item-hover',
+      localVar: '--item-hover',
       globalVars: ['--gridgallery-border-interactive'],
-      description: 'The border color of the gallery item when hovered.',
+      description:
+        'The border color of the gallery item when hovered and item can be selected.',
     },
     {
-      name: '--item-selected',
+      localVar: '--item-selected',
       globalVars: ['--gridgallery-border-selected'],
       description: 'The border color of the gallery item when it is selected.',
     },
     {
-      name: '--item-icon',
+      localVar: '--item-icon',
       globalVars: ['--gridgallery-icon-foreground'],
       description: 'The color of the checkmark icon when an item is selected.',
     },
     {
-      name: '--item-icon-bg',
+      localVar: '--item-icon-bg',
       globalVars: ['--gridgallery-icon-background'],
       description:
         'The background color of the checkmark icon when an item is selected.',

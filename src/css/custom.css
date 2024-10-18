@@ -30,6 +30,7 @@
   --ifm-navbar-link-hover-color: theme('colors.sky.300');
   --ifm-navbar-search-input-placeholder-color: theme('colors.gray.400');
   --ifm-pagination-nav-color-hover: theme('colors.sky.800');
+  --ifm-toc-border-color: theme('colors.slate.200');
   --ifm-color-primary: theme('colors.sky.600');
   --ifm-color-primary-dark: #114bda;
   --ifm-color-primary-darker: #1047ce;
@@ -53,6 +54,7 @@
   --ifm-navbar-search-input-background-color: theme('colors.gray.500');
   --ifm-navbar-search-input-placeholder-color: theme('colors.gray.300');
   --ifm-pagination-nav-color-hover: theme('colors.sky.100');
+  --ifm-toc-border-color: theme('colors.neutral.700');
   --ifm-color-primary: theme('colors.sky.300');
   --ifm-color-primary-dark: #80a2f5;
   --ifm-color-primary-darker: #6c94f3;
@@ -71,6 +73,13 @@
 
 mark {
   background-color: #ffc26b;
+}
+
+.hero {
+  @apply dark:bg-sky-800;
+}
+.hero__title {
+  @apply text-white;
 }
 
 .theme-doc-sidebar-menu {

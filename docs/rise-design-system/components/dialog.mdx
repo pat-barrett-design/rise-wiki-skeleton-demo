@@ -2,6 +2,8 @@
 title: Dialog
 ---
 
+<SourceLink name="Dialog" />
+
 <Summary>
   A window overlaid on either the primary window or another dialog window,
   rendering the content underneath inert.
@@ -11,7 +13,7 @@ title: Dialog
 
 ### Props
 
-import { Code } from '@components/Code';
+import { Codename } from '@ctct-theme/Codename';
 
 export const propsData = [
   {
@@ -80,7 +82,7 @@ export const propsData = [
   />
 </List>
 
-#### <Code kind="name">DialogTrigger</Code>
+#### <Codename>DialogTrigger</Codename>
 
 import { getCommonProp } from '@utils/getCommonProp';
 
@@ -88,7 +90,7 @@ export const dialogTriggerProps = [getCommonProp('asChild')];
 
 <PropsTable data={dialogTriggerProps} />
 
-#### <Code kind="name">DialogContent</Code>
+#### <Codename>DialogContent</Codename>
 
 export const dialogContentProps = [
   getCommonProp('asChild'),
@@ -113,14 +115,15 @@ export const dialogContentProps = [
 
 <PropsTable data={dialogContentProps} />
 
-#### <Code kind="name">DialogTitle</Code>
+#### <Codename>DialogTitle</Codename>
 
 export const dialogTitleProps = [getCommonProp('asChild')];
 
 <PropsTable data={dialogTitleProps} />
 
-#### <Code kind="name">DialogDescription</Code>
+#### <Codename>DialogDescription</Codename>
 
 export const dialogDescriptionProps = [getCommonProp('asChild')];
 
 <PropsTable data={dialogDescriptionProps} />
+@site/ctct-theme/Codename

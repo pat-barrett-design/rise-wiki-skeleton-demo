@@ -1,4 +1,4 @@
-import { Card, CardHeader } from '@components/Card';
+import { Card, CardHeader } from '@ctct-theme/Card';
 import { cn } from '@utils/cn';
 
 const Table = ({
@@ -68,7 +68,10 @@ const TBodyRow = ({
   children,
   ...props
 }: React.ComponentPropsWithoutRef<'tr'>) => (
-  <tr className={cn('border-gray-300 group', className)} {...props}>
+  <tr
+    className={cn('border-gray-300 dark:border-neutral-600 group', className)}
+    {...props}
+  >
     {children}
   </tr>
 );
@@ -80,7 +83,7 @@ const TBodyCell = ({
 }: React.ComponentPropsWithoutRef<'td'>) => (
   <td
     className={cn(
-      'bg-white group-hover:bg-gray-50 border-none px-4 py-3',
+      'bg-white dark:bg-neutral-800 group-hover:bg-gray-50 dark:group-hover:bg-neutral-700 border-none px-4 py-3',
       className,
     )}
     {...props}

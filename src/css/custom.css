@@ -21,7 +21,16 @@
 }
 
 :root {
-  --ifm-color-primary: #1856ed;
+  --ifm-link-hover-color: theme('colors.sky.800');
+  --ifm-menu-color: theme('colors.slate.600');
+  --ifm-menu-color-active: theme('colors.sky.600');
+  --ifm-menu-color-background-active: theme('colors.sky.100');
+  --ifm-menu-color-background-hover: theme('colors.sky.100');
+  --ifm-navbar-link-color: theme('colors.white');
+  --ifm-navbar-link-hover-color: theme('colors.sky.300');
+  --ifm-navbar-search-input-placeholder-color: theme('colors.gray.400');
+  --ifm-pagination-nav-color-hover: theme('colors.sky.800');
+  --ifm-color-primary: theme('colors.sky.600');
   --ifm-color-primary-dark: #114bda;
   --ifm-color-primary-darker: #1047ce;
   --ifm-color-primary-darkest: #0d3ba9;
@@ -36,7 +45,15 @@
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #a6bef8;
+  --ifm-link-hover-color: theme('colors.sky.100');
+  --ifm-menu-color: theme('colors.slate.200');
+  --ifm-menu-color-active: theme('colors.sky.300');
+  --ifm-menu-color-background-active: theme('colors.sky.900');
+  --ifm-menu-color-background-hover: theme('colors.sky.900');
+  --ifm-navbar-search-input-background-color: theme('colors.gray.500');
+  --ifm-navbar-search-input-placeholder-color: theme('colors.gray.300');
+  --ifm-pagination-nav-color-hover: theme('colors.sky.100');
+  --ifm-color-primary: theme('colors.sky.300');
   --ifm-color-primary-dark: #80a2f5;
   --ifm-color-primary-darker: #6c94f3;
   --ifm-color-primary-darkest: #4a7bf1;
@@ -56,13 +73,34 @@ mark {
   background-color: #ffc26b;
 }
 
-article header h1 {
-  @apply text-3xl;
-  @apply font-semibold;
+.theme-doc-sidebar-menu {
+  @apply mr-3;
+}
+
+.theme-doc-footer,
+.pagination-nav {
+  @apply px-4;
+}
+
+[aria-label='Docs sidebar'] {
+  @apply border-r;
+  @apply bg-slate-50 border-slate-200;
+  @apply dark:bg-zinc-800 dark:border-neutral-700;
+}
+
+.menu__link {
+  @apply rounded-md;
+  @apply py-2;
+}
+
+header > h1 {
+  @apply text-4xl font-semibold;
+  @apply mt-14;
 }
 
 .markdown {
   @apply text-zinc-700;
+  @apply dark:text-zinc-100;
 }
 
 .markdown h2 {
@@ -76,14 +114,29 @@ article header h1 {
 }
 
 .markdown a {
-  @apply text-sky-600;
-  @apply underline;
-  @apply font-semibold;
+  @apply text-sky-600 hover:text-sky-800 underline font-semibold;
+  @apply dark:text-sky-300 hover:dark:text-sky-100;
 }
 
-.markdown a:hover {
-  @apply text-sky-500;
-  @apply font-semibold;
+.pagination-nav__link {
+  @apply text-sky-600;
+  @apply dark:text-sky-300;
+}
+
+.markdown ul {
+  @apply ml-4 pl-1 list-disc;
+}
+
+.markdown ol {
+  @apply ml-4 pl-1 list-decimal;
+}
+
+code {
+  @apply m-px px-1.5 py-0.5 text-[80%];
+  @apply border rounded-md;
+  @apply bg-sky-50 text-gray-700 border-sky-200;
+  @apply dark:bg-sky-900 dark:text-white dark:border-sky-700;
+  @apply font-mono [&_pre]:p-0 [&_pre]:bg-transparent;
 }
 
 .markdown li > p {
@@ -98,6 +151,39 @@ em {
   font-family: inherit;
   background: none;
   border: 0;
+  padding: 0;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link:hover code,
+.table-of-contents__link--active,
+.table-of-contents__link--active code {
+  @apply text-sky-600;
+  @apply dark:text-sky-300;
+}
+
+.navbar,
+.footer {
+  @apply bg-gray-700 border-gray-500;
+  @apply dark:bg-zinc-700 dark:border-zinc-600;
+}
+
+.navbar {
+  @apply border-b;
+}
+
+.footer {
+  @apply border-t;
+}
+
+.navbar .clean-btn {
+  @apply text-white hover:text-black;
+  @apply hover:dark:bg-zinc-500 hover:dark:text-black;
+}
+
+.navbar__storybook svg {
+  @apply text-white hover:text-sky-300;
+  @apply w-6 h-6;
 }
 
 .footer__links a {
@@ -108,4 +194,26 @@ em {
 
 .footer__links svg {
   display: inline-block;
+}
+
+.breadcrumbs {
+  @apply flex flex-wrap items-center;
+}
+
+.breadcrumbs__item {
+  @apply flex flex-row flex-nowrap;
+}
+
+.breadcrumbs__item:not(:last-child):after {
+  @apply flex self-center;
+}
+
+.theme-edit-this-page {
+  @apply inline-flex items-center gap-x-1;
+  @apply text-sky-600;
+  @apply dark:text-sky-300;
+}
+
+.theme-admonition {
+  @apply text-[90%];
 }

@@ -1,5 +1,5 @@
-import { Code } from '@components/Code';
-import { MoreInfo } from '@components/MoreInfo';
+import { Codename } from '@ctct-theme/Codename';
+import { MoreInfo } from '@ctct-theme/MoreInfo';
 import {
   TBody,
   TBodyCell,
@@ -8,7 +8,7 @@ import {
   THeadCell,
   THeadRow,
   Table,
-} from '@components/Table';
+} from '@ctct-theme/Table';
 import { checkForMd } from '@utils/checkForMd';
 
 type PropDef = {
@@ -26,7 +26,7 @@ interface PropsTableProps extends React.ComponentPropsWithoutRef<'div'> {
 
 const RequiredMark = (
   <span
-    className="relative -top-1 left-0.5 text-rose-600 cursor-help"
+    className="relative -top-1 left-0.5 text-rose-600 dark:text-rose-500 cursor-help"
     title="required"
   >
     *
@@ -38,7 +38,7 @@ const PropsTable = ({ data, ...props }: PropsTableProps) => {
     <Table {...props}>
       <THead>
         <THeadRow>
-          <THeadCell>Prop</THeadCell>
+          <THeadCell className="lg:w-52">Prop</THeadCell>
           <THeadCell>Type</THeadCell>
           <THeadCell>Default</THeadCell>
           <THeadCell className="lg:w-[360px]">Description</THeadCell>
@@ -49,36 +49,36 @@ const PropsTable = ({ data, ...props }: PropsTableProps) => {
           const { name, type, typeMore, defaultValue, required, description } =
             prop;
 
+          const codeBlockStyles = 'inline-block px-2 py-1 text-xs';
+
           const DefaultValue = defaultValue ? (
-            <Code>{checkForMd(defaultValue)}</Code>
+            <code className={codeBlockStyles}>{checkForMd(defaultValue)}</code>
           ) : (
             '-'
           );
 
           const TypeMore = typeMore && (
             <MoreInfo>
-              <Code>{checkForMd(typeMore)}</Code>
+              <code className={codeBlockStyles}>{checkForMd(typeMore)}</code>
             </MoreInfo>
           );
 
           return (
             <TBodyRow key={name}>
               <TBodyCell>
-                <Code kind="name" className="text-xs">
+                <Codename className="text-xs">
                   {name}
                   {required && RequiredMark}
-                </Code>
+                </Codename>
               </TBodyCell>
               <TBodyCell>
                 <div className="flex items-center">
-                  <Code>{type}</Code>
+                  <code className={codeBlockStyles}>{type}</code>
                   {TypeMore}
                 </div>
               </TBodyCell>
               <TBodyCell>{DefaultValue}</TBodyCell>
-              <TBodyCell className="[&_code]:m-px [&_code]:text-xs [&_code]:py-0.5">
-                {checkForMd(description)}
-              </TBodyCell>
+              <TBodyCell>{checkForMd(description)}</TBodyCell>
             </TBodyRow>
           );
         })}

@@ -1,5 +1,5 @@
 ---
-title: "Next.js"
+title: 'Next.js'
 sidebar_position: 1
 ---
 
@@ -42,7 +42,7 @@ When moving between pages in **client components** the `<Link>` component from `
 ```tsx
 const handleOnClick = () => {
   const isSuccess = submitForm();
-  if (isSuccess) router.push("/my-success-page");
+  if (isSuccess) router.push('/my-success-page');
 };
 <Button onClick={handleOnClick}>Submit form</Button>;
 ```
@@ -53,6 +53,6 @@ When moving between pages in **server components** always use `redirect`
 
 ```tsx
 if (!features.canSeePage) {
-  redirect("/not-found");
+  redirect('/not-found');
 }
 ```

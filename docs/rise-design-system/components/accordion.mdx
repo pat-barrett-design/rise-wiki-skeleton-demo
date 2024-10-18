@@ -2,6 +2,8 @@
 title: Accordion
 ---
 
+<SourceLink name="Accordion" />
+
 <Summary>
   The accordion component is used to display a list of items that can be
   expanded or collapsed.
@@ -9,13 +11,17 @@ title: Accordion
 
 ## Examples
 
-<StorybookDemo storyId="components-accordion--basic" header="Title" iframeHeight={250} />
+<StorybookDemo
+  storyId="components-accordion--basic"
+  header="Title"
+  iframeHeight={250}
+/>
 
 ## API
 
 ### Props
 
-import { Code } from '@components/Code';
+import { Codename } from '@ctct-theme/Codename';
 import { getCommonProp } from '@utils/getCommonProp';
 
 export const propsData = [
@@ -83,7 +89,7 @@ export const propsData = [
   />
 </List>
 
-#### <Code kind="name">AccordionItem</Code>
+#### <Codename>AccordionItem</Codename>
 
 <PropsTable
   data={[
@@ -97,10 +103,11 @@ export const propsData = [
   ]}
 />
 
-#### <Code kind="name">AccordionTrigger</Code>
+#### <Codename>AccordionTrigger</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
 
-#### <Code kind="name">AccordionContent</Code>
+#### <Codename>AccordionContent</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
+@site/ctct-theme/Codename

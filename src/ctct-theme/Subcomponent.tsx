@@ -1,5 +1,5 @@
-import { Code } from '@components/Code';
-import { ListItem } from '@components/List';
+import { Codename } from '@ctct-theme/Codename';
+import { ListItem } from '@ctct-theme/List';
 import { checkForMd } from '@utils/checkForMd';
 import { cn } from '@utils/cn';
 import { type VariantProps, cva } from 'class-variance-authority';
@@ -71,11 +71,8 @@ const Subcomponent = ({
   level,
 }: SubcomponentProps) => {
   const link = `#${name.toLowerCase()}`;
-  const Name = (
-    <Code kind="name" className={hasProps && 'group-hover:text-sky-500'}>
-      {name}
-    </Code>
-  );
+  const hoverStyles = 'group-hover:text-sky-800 group-hover:dark:text-sky-100';
+  const Name = <Codename className={hasProps && hoverStyles}>{name}</Codename>;
   const WithLink = (
     <a
       href={link}
@@ -83,7 +80,9 @@ const Subcomponent = ({
       title="go to props"
     >
       {Name}
-      <FileLinkIcon className="ml-1 mb-px text-sky-600 group-hover:text-sky-500" />
+      <FileLinkIcon
+        className={`ml-1 mb-px text-sky-600 dark:text-sky-300 ${hoverStyles}`}
+      />
     </a>
   );
 

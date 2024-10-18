@@ -1,4 +1,4 @@
-import { List } from '@components/List';
+import { List } from '@ctct-theme/List';
 import { IconCircleCheck, IconCircleMinus } from './Icons';
 
 interface GuidelinesProps extends React.ComponentPropsWithoutRef<'div'> {
@@ -16,14 +16,18 @@ const Guidelines = ({ dos, donts, ...props }: GuidelinesProps) => {
       <div className="w-1/2">
         <Title>When to use</Title>
         <List
-          icon={<IconCircleCheck className="h-6 w-6 text-green-600" />}
+          icon={
+            <IconCircleCheck className="h-6 w-6 text-green-600 dark:text-green-400" />
+          }
           items={dos}
         />
       </div>
       <div className="w-1/2">
         <Title>When not to use</Title>
         <List
-          icon={<IconCircleMinus className="h-6 w-6 text-red-500" />}
+          icon={
+            <IconCircleMinus className="h-6 w-6 text-red-500 dark:text-red-400" />
+          }
           items={donts}
         />
       </div>

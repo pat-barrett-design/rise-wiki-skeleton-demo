@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader } from '@components/Card';
+import { Card, CardContent, CardHeader } from '@ctct-theme/Card';
 import * as Collapsible from '@radix-ui/react-collapsible';
 import { type SVGProps, useState } from 'react';
 
@@ -67,7 +67,8 @@ const StorybookDemo = ({
   const headerStyles = `flex items-center justify-between ${
     !open && 'rounded-b-md'
   }`;
-  const iconStyles = 'w-4 h-4 text-slate-600 group-hover:text-sky-500';
+  const iconStyles =
+    'w-4 h-4 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-300 group-hover:dark:text-neutral-300';
   const Icon = open ? MinusIcon : PlusIcon;
 
   return (
@@ -82,7 +83,7 @@ const StorybookDemo = ({
           </button>
         </Collapsible.Trigger>
         <Collapsible.Content>
-          <CardContent className="px-1">
+          <CardContent className="px-1 bg-white">
             <iframe
               src={url}
               className="w-full"

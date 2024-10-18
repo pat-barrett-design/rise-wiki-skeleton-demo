@@ -5,7 +5,7 @@ function aliasPlugin(context, options) {
       return {
         resolve: {
           alias: {
-            '@components': '/src/components',
+            '@ctct-theme': '/src/ctct-theme',
             '@utils': '/src/utils',
           },
         },

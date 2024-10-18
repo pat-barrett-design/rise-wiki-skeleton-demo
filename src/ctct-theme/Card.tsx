@@ -10,7 +10,7 @@ const Card = ({ header, className, children, ...props }: CardProps) => {
   return (
     <div
       className={cn(
-        '[&+&]:mt-6 [&+p]:mt-6 border rounded-md border-gray-300 shadow',
+        '[&+&]:mt-6 [&+p]:mt-6 [&+.theme-admonition]:mt-6 border rounded-md border-gray-300 dark:border-neutral-600',
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ const CardHeader = ({
   return (
     <Comp
       className={cn(
-        'rounded-t-md px-4 py-3 bg-gray-100 border-b border-gray-300 text-gray-600 font-semibold',
+        'rounded-t-md px-4 py-3 bg-gray-100 dark:bg-zinc-700 border-b border-gray-300 dark:border-neutral-600 text-gray-600 dark:text-white font-semibold',
         className,
       )}
       {...props}

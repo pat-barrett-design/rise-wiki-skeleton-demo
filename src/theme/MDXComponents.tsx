@@ -1,14 +1,15 @@
 import MDXComponents from '@theme-original/MDXComponents';
 
-import { Code } from '@components/Code';
-import { CssVarsTable } from '@components/CssVarsTable';
-import { Exhibit } from '@components/Exhibit';
-import { Guidelines } from '@components/Guidelines';
-import { BulletedList, List, ListItem, NumberedList } from '@components/List';
-import { PropsTable } from '@components/PropsTable';
-import { StorybookDemo } from '@components/StorybookDemo';
-import { Subcomponent } from '@components/Subcomponent';
-import { Summary } from '@components/Summary';
+import { Codename } from '@ctct-theme/Codename';
+import { CssVarsTable } from '@ctct-theme/CssVarsTable';
+import { Exhibit } from '@ctct-theme/Exhibit';
+import { Guidelines } from '@ctct-theme/Guidelines';
+import { BulletedList, List, ListItem, NumberedList } from '@ctct-theme/List';
+import { PropsTable } from '@ctct-theme/PropsTable';
+import { SourceLink } from '@ctct-theme/SourceLink';
+import { StorybookDemo } from '@ctct-theme/StorybookDemo';
+import { Subcomponent } from '@ctct-theme/Subcomponent';
+import { Summary } from '@ctct-theme/Summary';
 import {
   TBody,
   TBodyCell,
@@ -17,12 +18,12 @@ import {
   THeadCell,
   THeadRow,
   Table,
-} from '@components/Table';
+} from '@ctct-theme/Table';
 
 export default {
   ...MDXComponents,
   BulletedList,
-  Code,
+  Codename,
   CssVarsTable,
   Exhibit,
   Guidelines,
@@ -30,6 +31,7 @@ export default {
   ListItem,
   NumberedList,
   PropsTable,
+  SourceLink,
   StorybookDemo,
   Subcomponent,
   Summary,

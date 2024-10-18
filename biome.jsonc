@@ -22,6 +22,10 @@
     "enabled": true,
     "rules": {
       "recommended": true,
+      "correctness": {
+        // avoid errors on tailwind `theme` function in css
+        "noUnknownFunction": "off"
+      },
       "suspicious": {
         "noArrayIndexKey": "off"
       }

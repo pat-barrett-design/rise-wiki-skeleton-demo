@@ -70,7 +70,12 @@ const List = ({
 
   return (
     <Slot {...props}>
-      <Comp className={cn('flex flex-col gap-y-1', className)}>
+      <Comp
+        className={cn(
+          'ctct-list flex flex-col gap-y-1 [&.ctct-list]:ml-0 [&.ctct-list]:list-none',
+          className,
+        )}
+      >
         {items ? ListContent(items) : children}
       </Comp>
     </Slot>
@@ -89,7 +94,7 @@ const NumberBullet = ({
   const styles = `
     inline-flex items-center justify-center 
     h-5 w-5 rounded-full 
-    bg-[#65abff] ring-2 ring-sky-200 
+    bg-[#65abff] dark:bg-sky-700 ring-2 ring-sky-200 dark:ring-sky-500
     text-white text-xs font-semibold
   `;
 

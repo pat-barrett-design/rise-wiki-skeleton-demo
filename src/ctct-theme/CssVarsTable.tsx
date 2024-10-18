@@ -1,5 +1,5 @@
-import { Code } from '@components/Code';
-import { MoreInfo } from '@components/MoreInfo';
+import { Codename } from '@ctct-theme/Codename';
+import { MoreInfo } from '@ctct-theme/MoreInfo';
 import {
   TBody,
   TBodyCell,
@@ -8,7 +8,7 @@ import {
   THeadCell,
   THeadRow,
   Table,
-} from '@components/Table';
+} from '@ctct-theme/Table';
 import { checkForMd } from '@utils/checkForMd';
 
 type CssVarDef = {
@@ -49,17 +49,13 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
           return (
             <TBodyRow key={name}>
               <TBodyCell>
-                <Code kind="name" className="text-xs">
-                  {name}
-                </Code>
+                <Codename className="text-xs">{name}</Codename>
               </TBodyCell>
-              <TBodyCell className="whitespace-nowrap">
+              <TBodyCell className="whitespace-nowrap [&>ul]:m-0 [&>ul]:list-none [&>ul]:pl-0">
                 <ul>
                   {globalVars?.map((themeVar) => (
                     <li key={themeVar}>
-                      <Code kind="name" className="text-xs">
-                        {themeVar}
-                      </Code>
+                      <Codename className="text-xs">{themeVar}</Codename>
                     </li>
                   ))}
                 </ul>

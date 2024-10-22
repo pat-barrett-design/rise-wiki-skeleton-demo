@@ -186,8 +186,8 @@ em {
 }
 
 .navbar .clean-btn {
-  @apply text-white hover:text-black;
-  @apply hover:dark:bg-zinc-500 hover:dark:text-black;
+  @apply text-white hover:text-sky-300;
+  @apply hover:bg-transparent;
 }
 
 .navbar__storybook svg {

@@ -7,7 +7,7 @@ const Summary = ({
 }: React.ComponentPropsWithoutRef<'div'>) => (
   <div
     className={cn(
-      '-mx-5 px-5 text-lg text-gray-500 dark:text-gray-300',
+      '-mx-5 mb-10 px-5 text-lg text-gray-500 dark:text-gray-300',
       className,
     )}
     {...props}

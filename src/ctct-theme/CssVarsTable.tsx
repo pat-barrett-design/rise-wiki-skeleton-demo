@@ -21,8 +21,12 @@ interface CssVarsTableProps extends React.ComponentPropsWithoutRef<'div'> {
   data: CssVarDef[];
 }
 
-const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
-  return (
+const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => (
+  <>
+    <p>
+      For more information about how to use these CSS variables, refer to our
+      Theming documentation.
+    </p>
     <Table {...props}>
       <THead>
         <THeadRow>
@@ -68,7 +72,7 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => {
         })}
       </TBody>
     </Table>
-  );
-};
+  </>
+);
 
 export { CssVarsTable };

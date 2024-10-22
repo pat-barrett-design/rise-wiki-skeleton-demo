@@ -21,19 +21,41 @@ export const propsData = [
   {
     name: 'max',
     type: 'number',
+    defaultValue: '100',
     description: 'The maximum progress value.',
   },
   {
     name: 'shouldShowValue',
     type: 'boolean',
-    defaultValue: 'false',
+    defaultValue: '',
     description: 'Indicate if the progress value should be displayed.',
+  },
+  {
+    name: 'shouldShowIcon',
+    type: 'boolean',
+    defaultValue: '',
+    description: 'Indicate if the progress icon should be displayed.',
   },
   {
     name: 'progressPosition',
     type: "'below' | 'inline'",
     defaultValue: 'below',
-    description: 'The position of the progress value in relation to the bar.',
+    description:
+      'The position of the progress value in relation to the bar. Only relevant when the value and/or icon are displayed.',
+  },
+  {
+    name: 'unit',
+    type: 'string',
+    defaultValue: '%',
+    description:
+      'The unit of measurement used for progress. Added as a suffix to the end of the `value` if `shouldShowValue` is `true`.',
+  },
+  {
+    name: 'charSize',
+    type: 'string',
+    defaultValue: '4.5ch',
+    description:
+      'The max number of characters possible for the displayed value, expressed in `ch` units. Applicable when `progressPosition` is `inline`.',
   },
   {
     name: 'getValueLabel',
@@ -43,6 +65,44 @@ export const propsData = [
       'A function to get the accessible label text representing the current value in a human-readable format. If not provided, the value label will be read as the numeric value as a percentage of the max value.',
   },
   getCommonProp('asChild'),
+  getCommonProp('style'),
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bar-bg',
+    globalVars: ['--progressbar-bg-neutral'],
+    description:
+      'The color of the progress bar for the portion that has not been completed.',
+  },
+  {
+    localVar: '--bar-inprogress',
+    globalVars: ['--progressbar-bg-interactive'],
+    description:
+      'The color of the progress bar that represents the portion that has been completed.',
+  },
+  {
+    localVar: '--bar-complete',
+    globalVars: ['--progressbar-bg-success'],
+    description:
+      'The color of the progress bar when the `value` is equal to the `max`.',
+  },
+  {
+    localVar: '--icon-inprogress',
+    globalVars: ['--progressbar-icon-neutral'],
+    description:
+      'The color of the icon when the `value` is less than the `max`.',
+  },
+  {
+    localVar: '--icon-complete',
+    globalVars: ['--progressbar-icon-success'],
+    description:
+      'The color of the icon when the `value` is equal to the `max`.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

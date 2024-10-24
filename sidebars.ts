@@ -22,8 +22,9 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Getting Started',
       link: {
-        type: 'doc',
-        id: 'rise-design-system/getting-started/overview',
+        type: 'generated-index',
+        title: 'Getting Started',
+        slug: 'rise-design-system/getting-started',
       },
       items: [
         {

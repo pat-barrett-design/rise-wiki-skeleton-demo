@@ -146,6 +146,7 @@ code {
   @apply bg-sky-50 text-gray-700 border-sky-200;
   @apply dark:bg-sky-900 dark:text-white dark:border-sky-700;
   @apply font-mono [&_pre]:p-0 [&_pre]:bg-transparent;
+  vertical-align: unset;
 }
 
 .markdown li > p {
@@ -153,7 +154,9 @@ code {
 }
 
 em {
+  @apply tracking-wide;
   @apply text-zinc-500;
+  @apply dark:text-zinc-300;
 }
 
 .table-of-contents code {
@@ -225,4 +228,8 @@ em {
 
 .theme-admonition {
   @apply text-[90%];
+}
+
+.theme-admonition em {
+  color: inherit;
 }

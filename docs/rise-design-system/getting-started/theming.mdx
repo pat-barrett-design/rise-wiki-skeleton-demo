@@ -1,0 +1,120 @@
+---
+title: Theming
+---
+
+<Summary>
+  Learn how to customize our components with your own theme using [CSS
+  Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
+</Summary>
+
+## Available Components
+
+:::warning
+Component theming is a work in progress. Only a subset of components are themeable at this time.
+:::
+
+The list of themeable components includes:
+
+<BulletedList
+  items={[
+    '[Alert](../components/alert)',
+    '[Badge](../components/badge)',
+    '[Button](../components/button)',
+    '[GridGallery](../components/gridgallery)',
+    '[ProgressBar](../components/progressbar)',
+  ]}
+/>
+
+## How it Works
+
+We use CSS variables in our components to simplify the process by which our
+users can implement their own brand or theme. This makes it possible to change
+the theme dynamically at runtime, without the need to touch the components or
+use a CSS preprocessor.
+
+Our components are set up to leverage [CSS variable
+fallbacks](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties#custom_property_fallback_values)
+to provide a multi-layer approach to theming. Each themeable component defines
+variables that first look for a global, user-defined variable, with a default
+fallback if that variable is not defined.
+
+Let's take a look at how a CSS variable from our [Badge](../components/badge)
+component is defined:
+
+```css
+--badge-bg: var(--badge-bg-success, var(--color-green-50));
+```
+
+Reading from left-to-right, we're defining a variable `--badge-bg` that will
+first look for a global variable `--badge-bg-success`. If that variable is not
+defined, it will fall back to `--color-green-50`.
+
+Based on the above, you can see that customizations can occur at three levels.
+In order of increasing scope, they are:
+
+<NumberedList
+  items={[
+    'Locally on one instance of a component: `--badge-bg`',
+    'Globally across all instances of _one_ component: `--badge-bg-success`',
+    'Globally across _all_ components: `--color-green-50`',
+  ]}
+/>
+
+### On a Single Instance
+
+To apply a theme to a single instance of a component, use the `style` prop to
+pass in a style object with the desired CSS variable(s). This will override the
+default theme for that instance only.
+
+:::tip
+If you're using TypeScript, your editor should provide code completion suggestions for the CSS variables available on each component.
+:::
+
+```tsx
+<Badge style={{ '--badge-bg': 'coral' }}>My coral-colored badge</Badge>
+```
+
+### On All Instances
+
+To apply a theme to all instances of a component, provide a definition for the
+applicable component CSS variable in your global CSS.
+
+Remember how we used CSS fallbacks above? By defining the component variable,
+the default fallback will not be used.
+
+This will override the default theme for all instances of a component.
+
+:::info
+Global CSS variables are typically set in the `:root` selector.
+:::
+
+```css
+/* Set the success badge background color to coral */
+:root {
+  --badge-bg-success: coral;
+}
+```
+
+### On All Components
+
+If you want to change a variable across all components, redefine the global variable in the `:root` selector.
+
+:::danger
+This will affect _any_ components that reference this variable.
+:::
+
+```css
+/* Redefine color-green-50 to another value */
+:root {
+  --color-green-50: #00f;
+}
+```
+
+## System Variables
+
+### Component Variables
+
+Each themeable component has its own set of CSS variables that can be
+customized. They can be found in the API section of the component's
+documentation page. For example, take a look at [Badge CSS
+Variables](../components/badge.mdx#css-variables).

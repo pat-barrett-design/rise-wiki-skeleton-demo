@@ -124,8 +124,8 @@ export const propsData = [
   },
   {
     name: 'size',
-    type: "'sm' | 'md' | 'lg'",
-    defaultValue: 'md',
+    type: "'sm' | 'lg'",
+    defaultValue: 'lg',
     description: 'The size of the button.',
   },
   {
@@ -178,6 +178,11 @@ export const cssVarsData = [
     description: 'The border color of the button.',
   },
   {
+    localVar: '--button-height',
+    globalVars: ['--button-height-sm', '--button-height-lg'],
+    description: 'The minimum height of the button.',
+  },
+  {
     localVar: '--button-link-underline',
     globalVars: [
       '--badge-underline-primary',
@@ -195,7 +200,7 @@ export const cssVarsData = [
       '--badge-text-tertiary',
       '--badge-text-destructive',
     ],
-    description: 'The background color of the button.',
+    description: 'The text color of the button.',
   },
 ];
 

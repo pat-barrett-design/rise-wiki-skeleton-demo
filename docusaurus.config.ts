@@ -106,17 +106,22 @@ const config: Config = {
           items: [
             {
               type: 'doc',
-              docId: 'rise-ui/index',
+              docId: 'docs/development/index',
+              label: 'Local Development',
+            },
+            {
+              type: 'doc',
+              docId: 'docs/rise-ui/index',
               label: 'Rise UI',
             },
             {
               type: 'doc',
-              docId: 'rise-adapter/index',
+              docId: 'docs/rise-adapter/index',
               label: 'Rise Adapter',
             },
             {
               type: 'doc',
-              docId: 'rise-gateway/index',
+              docId: 'docs/rise-gateway/index',
               label: 'Rise Gateway',
             },
           ],

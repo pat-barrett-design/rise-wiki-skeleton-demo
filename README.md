@@ -2,6 +2,10 @@
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
+### Node
+
+We use node v20.13.1.
+
 ### Installation
 
 ```
@@ -29,3 +33,19 @@ This command generates static content into the `build` directory and can be serv
 ```
 $ npm run serve
 ```
+
+### Linting
+
+```
+$ npm run lint:fix
+```
+
+Linting is done via [biome](https://biomejs.dev/).
+
+### Conventional Commits
+
+Commit messages must adhere to the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) format.
+
+### Pre-commit Hook
+
+We use [husky](https://typicode.github.io/husky/) to automatically lint (but not fix) staged files before writing a commit.

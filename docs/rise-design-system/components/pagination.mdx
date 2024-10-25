@@ -23,6 +23,44 @@ export const propsData = [
 
 <PropsTable data={propsData} />
 
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--pagination-bg-normal'],
+    description: 'The background color of pagination components.',
+  },
+  {
+    localVar: '--bg-hover',
+    globalVars: ['--pagination-bg-hover'],
+    description: 'The background color of pagination components when hovered.',
+  },
+  {
+    localVar: '--bg-active',
+    globalVars: ['--pagination-bg-active'],
+    description: 'The background color of the active pagination item.',
+  },
+  {
+    localVar: '--outline',
+    globalVars: ['--pagination-border'],
+    description:
+      'The border color of pagination components when `variant` is `outline`.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--pagination-text'],
+    description: 'The text color of pagination components.',
+  },
+  {
+    localVar: '--text-active',
+    globalVars: ['--pagination-text-active'],
+    description: 'The text color of the active pagination item.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 ### Subcomponents
 
 <List>
@@ -53,53 +91,43 @@ export const propsData = [
     level={3}
     hasProps
   />
+  <Subcomponent
+    name="PaginationEllipsis"
+    description="Display ellipsis to indicate more pages are hidden from view."
+    level={3}
+  />
+  <Subcomponent
+    name="PaginationText"
+    description="Text to display in the pagination area."
+    level={2}
+  />
 </List>
+
+export const childVariantProp = {
+  name: 'variant',
+  type: "'outline' | 'transparent'",
+  defaultValue: 'outline',
+  description:
+    'The style of the component. Overrides the `variant` set in the parent `Pagination` component.',
+};
+
+export const prevNextProps = [
+  {
+    name: 'label',
+    type: 'string',
+    defaultValue: 'Previous',
+    description: 'The text for the previous page link.',
+  },
+  childVariantProp,
+];
 
 #### <Codename>PaginationPrevious</Codename>
 
-<PropsTable
-  data={[
-    {
-      name: 'label',
-      type: 'string',
-      defaultValue: 'Previous',
-      description: 'The text for the previous page link.',
-    },
-    {
-      name: 'variant',
-      type: "'outline' | 'transparent'",
-      description: 'The style of the component.',
-    },
-    {
-      name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      description: 'The size of the link.',
-    },
-  ]}
-/>
+<PropsTable data={prevNextProps} />
 
 #### <Codename>PaginationNext</Codename>
 
-<PropsTable
-  data={[
-    {
-      name: 'label',
-      type: 'string',
-      defaultValue: 'Next',
-      description: 'The text for the next page link.',
-    },
-    {
-      name: 'variant',
-      type: "'outline' | 'transparent'",
-      description: 'The style of the component.',
-    },
-    {
-      name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      description: 'The size of the link.',
-    },
-  ]}
-/>
+<PropsTable data={prevNextProps} />
 
 #### <Codename>PaginationLink</Codename>
 
@@ -110,15 +138,6 @@ export const propsData = [
       type: 'boolean',
       description: 'Indicates if the link is the current page.',
     },
-    {
-      name: 'size',
-      type: "'sm' | 'md' | 'lg'",
-      description: 'The size of the link.',
-    },
-    {
-      name: 'variant',
-      type: "'outline' | 'transparent'",
-      description: 'The style of the component.',
-    },
+    childVariantProp,
   ]}
 />

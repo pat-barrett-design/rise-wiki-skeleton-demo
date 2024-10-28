@@ -42,7 +42,7 @@ const handleOnClick = () => {
 ### URLs
 
 - All URL paths should be in **kebab case**
-- All URL query parameters should be in **kebab case**
+- All URL query parameters should be in **camel case**
 
 ### JSON
 

@@ -16,8 +16,21 @@ export const propsData = [
   {
     name: 'items',
     type: 'array',
-    typeMore:
-      'Array<{ key: string; hasHandle?: boolean; content: ReactElement; isDisabled?: boolean; index: number; isDraggable?: boolean;}>',
+    typeMore: (
+      <pre>
+        {`[
+  { 
+    key: string; 
+    hasHandle?: boolean; 
+    content: ReactElement; 
+    isDisabled?: boolean; 
+    index: number; 
+    isDraggable?: boolean;
+  }
+],
+`}
+      </pre>
+    ),
     required: true,
     description: 'The list of items to render.',
   },

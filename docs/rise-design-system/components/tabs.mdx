@@ -70,6 +70,45 @@ export const propsData = [
 
 <PropsTable data={propsData} />
 
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--border',
+    globalVars: ['--tabs-border-inactive', '--tabs-enclosed-border'],
+    description: 'The border color of the tabs.',
+  },
+  {
+    localVar: '--border-active',
+    globalVars: ['--tabs-border-active'],
+    description:
+      'The border color of the active tab. Applicable only to the `underscore` variant.',
+  },
+  {
+    localVar: '--bg',
+    globalVars: ['--tabs-bg', '--tabs-enclosed-bg-inactive'],
+    description: 'The background color of the tabs.',
+  },
+  {
+    localVar: '--bg-active',
+    globalVars: ['--tabs-enclosed-bg-active'],
+    description:
+      'The background color of the active tab. Applicable only to the `enclosed` variant.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--tabs-text-inactive', '--tabs-enclosed-text-inactive'],
+    description: 'The text color of the inactive tab.',
+  },
+  {
+    localVar: '--text-active',
+    globalVars: ['--tabs-text-active', '--tabs-enclosed-text-active'],
+    description: 'The text color of the active tab.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 ### Subcomponents
 
 <List>

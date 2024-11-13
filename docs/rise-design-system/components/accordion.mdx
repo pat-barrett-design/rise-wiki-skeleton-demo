@@ -67,6 +67,34 @@ export const propsData = [
 
 <PropsTable data={propsData} />
 
+### CSS Variables
+
+export const cssVarData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--accordion-bg'],
+    description: 'The background color of the accordion trigger.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--accordion-border-inactive'],
+    description: 'The border color of an inactive accordion item.',
+  },
+  {
+    localVar: '--border-active',
+    globalVars: ['--accordion-border-active'],
+    description: 'The border color of the currently open accordion item.',
+  },
+  {
+    localVar: '--outline',
+    globalVars: ['--accordion-outline'],
+    description:
+      'The outline color of the accordion trigger when it has keyboard focus.',
+  },
+];
+
+<CssVarsTable data={cssVarData} />
+
 ### Subcomponents
 
 <List>

@@ -97,6 +97,11 @@ const config: Config = {
               label: 'Typescript',
               docId: 'coding-standards/typescript/index',
             },
+            {
+              type: 'doc',
+              label: 'Java',
+              docId: 'coding-standards/java/index',
+            },
           ],
         },
         {

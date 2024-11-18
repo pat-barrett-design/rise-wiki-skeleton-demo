@@ -13,8 +13,8 @@ Below is a list of general coding standards for all Rise code bases.
 
 **Simple means:**
 
-- Engineer for problems we do not have (you can always refactor later).
-- Use easy to understand code over unnecessarily obfuscated code.
+- Do not engineer for problems we do not have right now (you can always refactor later).
+- Use easy to understand code, over unnecessarily obfuscated code.
 - Try and express ideas with as few edge cases and conditionals as possible.
 
 ### Naming matters
@@ -48,7 +48,7 @@ Below is a list of general coding standards for all Rise code bases.
 
 ### Comment purposefully and strategically
 
-> We want to write code that is self explanatory but sometimes that isn't possible. Meaningful comments enhance code readability, help onboard new team members, and simply collaboration.
+> We want to write code that is self-explanatory but sometimes that isn't possible. Meaningful comments enhance code readability, help onboard new team members, and simply collaboration.
 
 **Rules to follow:**
 

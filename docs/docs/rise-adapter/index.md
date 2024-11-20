@@ -5,4 +5,4 @@ pagination_next: null
 pagination_prev: null
 ---
 
-Rise Adapter description
+Rise Adapter is the Rise backend. We use [Quarkus](https://quarkus.io/) as our Java framework to simplify development.

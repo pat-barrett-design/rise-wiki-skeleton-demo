@@ -27,81 +27,41 @@ title: Button
 
 ## Usage Guidelines
 
-<Guidelines
-  dos={['To represent/indicate an action to the user.']}
-  donts={['When it does not require an action.']}
-/>
+### Variants
 
-### Category
-
-Utilize categories to establish a hierarchy of actions and emphasis, guiding users through tasks effectively. Select a category based on the page's overall hierarchy and the specific contexts within it. Context definition relies on the displayed information hierarchy, user flow motivation, and available tasks.
+Use variants to establish a clear hierarchy and convey the meaning of actions, guiding users effectively through tasks. Choose variants based on the action’s priority and functionality, and apply them consistently across products to ensure users easily recognize and understand key actions.
 
 <BulletedList
   items={[
-    'Primary: It helps provide the better emphasis to an action, it uses a solid background and it should be only one per context.',
-    'Secondary: Indicates a supplemental or “secondary” action the user needs to take.',
-    'Tertiary: Indicates an action not so important as primary or secondary, uses a light background and we can have one or more per context.',
-    'Destructive: Actions that are destructive or indicate a delete action to the user.',
+    '**Primary:** Represents the most important action on a page. Limited to one per page and reserved for positive actions that drive the primary goal.',
+    '**Secondary:** Used for supplemental actions that support the primary task but are not the main focus.',
+    '**Tertiary:** Indicates less critical actions that are optional for users. These can appear multiple times on a page or experience. ',
+    '**Destructive Primary:** Represents actions that remove data or undo progress. Use only for destructive actions—not for error states that require corrective, positive actions. ',
+    '**Destructive Secondary:** Denotes a destructive action lower in hierarchy than the primary danger action. ',
+    '**Featured:** Highlights actions involving premium or exclusive features, especially when an upgrade is needed. Always include the featured diamond icon with this variant.',
   ]}
 />
 
-### Sizes
-
-<BulletedList
-  items={[
-    "Small: Used in mobile or spaces that can't afford the default size.",
-    'Medium: Is sufficient in most cases and provides the largest possible click target size.',
-    'Large: ??',
-  ]}
-/>
 
 ### Icons
 
 <BulletedList
   items={[
-    'Only use the icons defined in the Alpha DS.',
+    'Only use the icons defined in the Rise Design System - Dev Ready Icon folder.',
     'Use the default icon size (24x24px).',
   ]}
 />
-
-### Alignment
-
-Buttons can be aligned right, or center depending on the context. Multiple alignments can be combined within a single screen, but not within an individual context.
-
-**Right alignment:** Used in the most general way. For flows that continue in a progressive direction and reading. A Z-pattern (top to bottom and left to right with a diagonal, scanning movement) is common for reading flow.
-
-<Exhibit>![Right Alignment](/img/components/button/align-right.svg)</Exhibit>
-
-**Center alignment:** Used in modals and overtaking kind of pages.
-
-<Exhibit>![Center Alignment](/img/components/button/align-center.svg)</Exhibit>
 
 ### Order
 
 <BulletedList
   items={[
-    'Affirmative actions are placed at the outer edge of a container. For left-aligned buttons, the affirmative action is on the far left, and for right-aligned buttons, it is on the far right.',
-    "An affirmative action advances the user's progress (e.g., Save or Delete), while a dismissive action reverts the user (e.g., Cancel). Depending on the context, an affirmative action may also be destructive.",
+    'When buttons are grouped, hierarchy flows from highest priority on the right to lowest on the left, or from top to bottom.',
+    "An affirmative action advances the user’s progress (e.g., Save or Delete) and should occupy the primary position. A dismissive action, which reverts the user’s progress (e.g., Cancel), should be placed to the left or below the affirmative action. In some contexts, an affirmative action may also be destructive.",
   ]}
 />
 
 <Exhibit>![Button Order](/img/components/button/order.svg)</Exhibit>
-
-### Actions
-
-<BulletedList
-  items={[
-    'Up to two actions at a time.',
-    'Primary action uses Alpha Link button - Primary.',
-    'Secondary action uses Alpha Link button - Secondary. ',
-  ]}
-/>
-
-### Placement
-
-<BulletedList items={['Top right of the page.']} />
-
-<Exhibit>![Button Placement](/img/components/button/placement.svg)</Exhibit>
 
 ## API
 

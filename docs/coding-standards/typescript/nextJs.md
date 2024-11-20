@@ -47,6 +47,10 @@ const handleOnClick = () => {
 <Button onClick={handleOnClick}>Submit form</Button>;
 ```
 
+**Cases to use `<a>`**
+
+1. If you are using special href syntax `tel:`, `mailto:`, `sms:`
+
 #### Server Components
 
 When moving between pages in **server components** always use `redirect`

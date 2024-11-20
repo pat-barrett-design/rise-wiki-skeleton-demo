@@ -21,13 +21,19 @@ sidebar_position: 2
 
 - Function names should be in **camel case**
 - All hook functions must have the `use` prefix
-- Any function that is being passed to a native event handler should have the `handle` prefix
 
+### Handlers and Callbacks
+- Prefer using references to functions in handlers/callbacks over arrow functions. Special exceptions for a `set` from `useState` and `trackAction` from our tracking utils.
+- Any function that is being passed to an event handler should have the `handle` prefix
 ```tsx
 const handleOnClick = () => {
   console.log("I was clicked");
 };
 <Button onClick={handleOnClick}>Click me</Button>;
+```
+- Any prop that is a callback should have the `on` prefix
+```tsx
+const MyComponent = ({onClick} : {onClick: () => void})
 ```
 
 ### Variables and Props

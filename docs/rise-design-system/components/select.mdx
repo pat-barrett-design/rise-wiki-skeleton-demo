@@ -72,6 +72,35 @@ import { getCommonProp } from '@utils/getCommonProp';
   ]}
 />
 
+##### CSS Variables
+
+:::warning
+Some of the CSS variables for <Codename className="text-sm">SelectTrigger</Codename> are based on the [Input](./input) component. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+:::
+
+import {
+  cssVarsInputBase,
+  cssVarsInputFocus,
+  cssVarsInputError,
+  cssVarsInputText,
+  cssVarsInputHeight,
+} from './input.mdx';
+
+export const cssVarsData = [
+  ...cssVarsInputBase,
+  ...cssVarsInputFocus,
+  ...cssVarsInputError,
+  ...cssVarsInputText,
+  ...cssVarsInputHeight,
+  {
+    localVar: '--icon',
+    globalVars: ['--select-icon-default'],
+    description: 'The color of the icon in the trigger button.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 #### <Codename>SelectValue</Codename>
 
 <PropsTable

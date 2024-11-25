@@ -23,3 +23,85 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+:::danger
+Changing the global variables for <Codename className="text-sm">Input</Codename> will affect all components that use the same global variables. These include [Checkbox](./checkbox), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), and [Textarea](./textarea).
+:::
+
+export const cssVarsInputBase = [
+  {
+    localVar: '--bg',
+    globalVars: ['--input-bg-default'],
+    description: 'The background color of the input.',
+  },
+  {
+    localVar: '--bg-disabled',
+    globalVars: ['--input-bg-disabled'],
+    description: 'The background color of the input when disabled.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--input-border-default'],
+    description: 'The default border color of the input.',
+  },
+];
+
+export const cssVarsInputFocus = [
+  {
+    localVar: '--border-active',
+    globalVars: ['--input-border-active'],
+    description: 'The border color of the input when focused/active.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--input-focus-default'],
+    description: 'The glow color around the input when focused.',
+  },
+];
+
+export const cssVarsInputError = [
+  {
+    localVar: '--border-error',
+    globalVars: ['--input-border-error'],
+    description: 'The border color of the input when `hasError` is `true`.',
+  },
+  {
+    localVar: '--focus-error',
+    globalVars: ['--input-focus-error'],
+    description:
+      'The glow color around the input when focused and `hasError` is `true`.',
+  },
+];
+
+export const cssVarsInputText = [
+  {
+    localVar: '--text',
+    globalVars: ['--input-text-default'],
+    description: 'The text color of the input.',
+  },
+  {
+    localVar: '--text-placeholder',
+    globalVars: ['--input-text-inactive'],
+    description: 'The color of placeholder text within the input.',
+  },
+];
+
+export const cssVarsInputHeight = [
+  {
+    localVar: '--height',
+    globalVars: ['--input-height-sm', '--input-height-md'],
+    description: 'The height of the input.',
+  },
+];
+
+export const cssVarsData = [
+  ...cssVarsInputBase,
+  ...cssVarsInputFocus,
+  ...cssVarsInputError,
+  ...cssVarsInputText,
+  ...cssVarsInputHeight,
+];
+
+<CssVarsTable data={cssVarsData} />

@@ -13,3 +13,25 @@ title: Textarea
 import { getCommonProp } from '@utils/getCommonProp';
 
 <PropsTable data={[getCommonProp('hasError')]} />
+
+### CSS Variables
+
+:::warning
+All of the CSS variables for <Codename className="text-sm">Textarea</Codename> are based on the [Input](./input) component. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+:::
+
+import {
+  cssVarsInputBase,
+  cssVarsInputFocus,
+  cssVarsInputError,
+  cssVarsInputText,
+} from './input.mdx';
+
+export const cssVarsData = [
+  ...cssVarsInputBase,
+  ...cssVarsInputFocus,
+  ...cssVarsInputError,
+  ...cssVarsInputText,
+];
+
+<CssVarsTable data={cssVarsData} />

@@ -50,6 +50,36 @@ export const propsData = [
 
 <PropsTable data={propsData} />
 
+### CSS Variables
+
+:::warning
+Some of the CSS variables for <Codename className="text-sm">Checkbox</Codename> are based on the [Input](./input) component. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+:::
+
+import { cssVarsInputBase } from './input.mdx';
+
+export const cssVarsData = [
+  ...cssVarsInputBase,
+  {
+    localVar: '--bg-selected',
+    globalVars: ['--checkbox-bg-selected'],
+    description: 'The background color of the checkbox when selected.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--checkbox-focus-default'],
+    description: 'The glow color around the checkbox when focused.',
+  },
+  {
+    localVar: '--focus-selected',
+    globalVars: ['--checkbox-focus-selected'],
+    description:
+      'The glow color around the checkbox when focused and selected.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 ## Related
 
 <BulletedList items={['[Field](./field)']} />

@@ -29,3 +29,19 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+:::danger
+Changing the global variable for <Codename className="text-sm">Separator</Codename> will affect all components that reference it. These include [Card](./card), [DataTable](./datatable), [Legend](./fieldset), [FilePicker](./filepicker), and [Table](./table).
+:::
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--separator-bg-default'],
+    description: 'The color of the separator.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

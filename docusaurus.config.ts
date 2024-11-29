@@ -95,7 +95,6 @@ const config: Config = {
           type: 'dropdown',
           position: 'left',
           label: 'Design System',
-          to: 'design-system',
           items: [
             {
               type: 'doc',

@@ -1,6 +1,6 @@
 ---
 title: API Best Practices
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 ## URI
@@ -93,7 +93,7 @@ Breaking it down, we should support `filter`, `page`, `sort`, and `query`()
 * In each case we do try to use this [query param family concept](https://jsonapi.org/format/#query-parameters-families) (except for `query`).
 * We should generally try to assume that all filters are property path references on the object itself, as opposed to otherwise magic values. For example `filter[name]=Michael` or `filter[branch.name]=scranton`.
 * Notice that wildcards are potentially available in field filters.
-* Whenever an additional query param is added, it should always apply to further narrow or limit the scope of the query. in other words, they should be ANDed together. So if we were to support `filter[type]=1&filter[type]=2` it means that the resource has to have both `type 1` AND `type 2`. 
+* Whenever an additional query param is added, it should always apply to further narrow or limit the scope of the query. in other words, they should be ANDed together. So if we were to support `filter[type]=1&filter[type]=2` it means that the resource has to have both `type 1` AND `type 2`.
 * `filter[type]=1,2,3` with comma separated can work like the OR version.
 * `query` to perform a more generic search across multiple fields defined by the backend
 

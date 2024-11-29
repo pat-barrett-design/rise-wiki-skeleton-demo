@@ -22,7 +22,7 @@ The scope involves any rise specific kubernetes clusters and rise deployable com
 
 ### Architecture Overview
 
-![Architecture](/img/troubleshooting/rise_architecture.png)
+![Architecture](/img/overview/rise-architecture.png)
 
 ### Standard Expected Behavior
 

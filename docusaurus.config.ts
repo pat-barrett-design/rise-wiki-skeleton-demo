@@ -75,16 +75,44 @@ const config: Config = {
       },
       items: [
         {
-          type: 'doc',
+          type: 'dropdown',
           position: 'left',
-          docId: 'rise-design-system/getting-started/overview',
-          label: 'Design System',
+          label: 'Overview',
+          items: [
+            {
+              type: 'doc',
+              label: 'What is Rise?',
+              docId: 'overview/index',
+            },
+            {
+              type: 'doc',
+              label: 'Terminology',
+              docId: 'overview/terminology',
+            },
+          ],
         },
         {
-          type: 'doc',
+          type: 'dropdown',
           position: 'left',
-          docId: 'terminology/index',
-          label: 'Terminology',
+          label: 'Design System',
+          to: 'design-system',
+          items: [
+            {
+              type: 'doc',
+              label: 'Overview',
+              docId: 'design-system/getting-started/overview',
+            },
+            {
+              type: 'doc',
+              label: 'Theming',
+              docId: 'design-system/getting-started/theming',
+            },
+            {
+              type: 'doc',
+              label: 'Components',
+              docId: 'design-system/components',
+            },
+          ],
         },
         {
           type: 'dropdown',
@@ -112,7 +140,7 @@ const config: Config = {
             {
               type: 'doc',
               docId: 'docs/development/index',
-              label: 'Local Development',
+              label: 'Development',
             },
             {
               type: 'doc',

@@ -17,4 +17,4 @@ To get started working on the Rise Adapter, checkout out the [project README](ht
 
 ## Versioning and deployment
 
-The Rise Adapter follows the [Rise versioning strategy](development/versioning). See the [deployment guide](deploy) for information on building and deploying the adapter.
+The Rise Adapter follows the [Rise versioning strategy](development/versioning). See the [deployment guide](./deploy) for information on building and deploying the adapter.

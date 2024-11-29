@@ -21,7 +21,7 @@ Once there is a stable release candidate, a build should be run from the tag to 
 ## Deploying
 
 :::info
-Deployments introduce change and instability into a system. It is critical that during the time of a deployment to be vigilent and observe the state of the application during the deployment. See the [monitoring](monitoring) instructions for more details.
+Deployments introduce change and instability into a system. It is critical that during the time of a deployment to be vigilent and observe the state of the application during the deployment. See the [monitoring](monitor) instructions for more details.
 :::
 
 ### QA

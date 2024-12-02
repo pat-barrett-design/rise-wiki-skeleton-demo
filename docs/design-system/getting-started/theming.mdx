@@ -50,10 +50,10 @@ Let's take a look at how a CSS variable from our [Badge](../components/badge)
 component is defined:
 
 ```css
---badge-bg: var(--badge-bg-success, var(--color-green-50));
+--bg: var(--badge-bg-success, var(--color-green-50));
 ```
 
-Reading from left-to-right, we're defining a variable `--badge-bg` that will
+Reading from left-to-right, we're defining a variable `--bg` that will
 first look for a global variable `--badge-bg-success`. If that variable is not
 defined, it will fall back to `--color-green-50`.
 
@@ -62,7 +62,7 @@ In order of increasing scope, they are:
 
 <NumberedList
   items={[
-    'Locally on one instance of a component: `--badge-bg`',
+    'Locally on one instance of a component: `--bg`',
     'Globally across all instances of _one_ component: `--badge-bg-success`',
     'Globally across _all_ components: `--color-green-50`',
   ]}
@@ -79,7 +79,7 @@ If you're using TypeScript, your editor should provide code completion suggestio
 :::
 
 ```tsx
-<Badge style={{ '--badge-bg': 'coral' }}>My coral-colored badge</Badge>
+<Badge style={{ '--bg': 'coral' }}>My coral-colored badge</Badge>
 ```
 
 ### On All Instances
@@ -92,7 +92,7 @@ the default fallback will not be used.
 
 This will override the default theme for all instances of a component.
 
-:::warning
+:::info
 Global CSS variables are typically set in the `:root` selector.
 :::
 

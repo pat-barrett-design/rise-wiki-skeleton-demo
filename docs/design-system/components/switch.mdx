@@ -35,3 +35,40 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--switch-bg-default'],
+    description:
+      'The background color of the switch when it is in the off position.',
+  },
+  {
+    localVar: '--bg-checked',
+    globalVars: ['--switch-bg-checked'],
+    description:
+      'The background color of the switch when it is in the on position.',
+  },
+  {
+    localVar: '--bg-selected-hover',
+    globalVars: ['--switch-bg-selected-hover'],
+    description:
+      'The background color of the switch when it is in the on position and hovered.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--switch-focus-default'],
+    description:
+      'The outline color around the switch when it receives keyboard focus and is in the off position.',
+  },
+  {
+    localVar: '--focus-selected',
+    globalVars: ['--switch-focus-selected'],
+    description:
+      'The outline color around the switch when it receives keyboard focus and is in the on position.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

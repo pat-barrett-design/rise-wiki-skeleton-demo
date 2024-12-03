@@ -34,6 +34,29 @@ import { getCommonProp } from '@utils/getCommonProp';
   ]}
 />
 
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--avatar-bg-default'],
+    description:
+      'The background color of the avatar when displaying the fallback.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--avatar-border-default'],
+    description: 'The border color of the avatar.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--avatar-text-default'],
+    description: 'The color of the text when displaying the fallback initials.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 ### Subcomponents
 
 <List>

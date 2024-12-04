@@ -9,6 +9,37 @@ title: Tooltip
   receives keyboard focus or the mouse hovers over it.
 </Summary>
 
+## Provider
+
+:::tip
+Wrap your app with the <Codename className="text-sm">TooltipProvider</Codename> to provide global functionality for all tooltips. Configured props here will apply to all tooltips unless overridden locally.
+:::
+
+<PropsTable
+  data={[
+    {
+      name: 'delayDuration',
+      type: 'number',
+      defaultValue: '700',
+      description:
+        'The duration in milliseconds from when the mouse enters the trigger to when the tooltip opens.',
+    },
+    {
+      name: 'skipDelayDuration',
+      type: 'number',
+      defaultValue: '500',
+      description:
+        'How much time a user has to enter another trigger without incurring a delay again.',
+    },
+    {
+      name: 'disableHoverableContent',
+      type: 'boolean',
+      description:
+        'Prevents TooltipContent from remaining open when hovering. Disabling this has accessibility consequences.',
+    },
+  ]}
+/>
+
 ## API
 
 ### Props
@@ -50,37 +81,6 @@ export const propsData = [
 
 <PropsTable data={propsData} />
 
-:::tip
-Wrap your app with the provider to provide global functionality for all tooltips. Configured props here will apply to all tooltips unless overridden locally.
-:::
-
-### <Codename>TooltipProvider</Codename>
-
-<PropsTable
-  data={[
-    {
-      name: 'delayDuration',
-      type: 'number',
-      defaultValue: '700',
-      description:
-        'The duration in milliseconds from when the mouse enters the trigger to when the tooltip opens.',
-    },
-    {
-      name: 'skipDelayDuration',
-      type: 'number',
-      defaultValue: '500',
-      description:
-        'How much time a user has to enter another trigger without incurring a delay again.',
-    },
-    {
-      name: 'disableHoverableContent',
-      type: 'boolean',
-      description:
-        'Prevents TooltipContent from remaining open when hovering. Disabling this has accessibility consequences.',
-    },
-  ]}
-/>
-
 ### Subcomponents
 
 <List>
@@ -113,6 +113,23 @@ import { getCommonProp } from '@utils/getCommonProp';
 import { popoverContentProps } from './popover.mdx';
 
 <PropsTable data={popoverContentProps} />
+
+##### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--tooltip-bg-default'],
+    description: 'The background color of the tooltip.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--tooltip-text-default'],
+    description: 'The text color of the tooltip.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
 
 #### <Codename>TooltipArrow</Codename>
 

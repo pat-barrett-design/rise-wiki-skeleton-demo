@@ -25,7 +25,7 @@ const CssVarsTable = ({ data, ...props }: CssVarsTableProps) => (
   <>
     <p>
       For more information about how to use these CSS variables, refer to our{' '}
-      <a href="/pages/rise/rise-wiki/rise-design-system/getting-started/theming">
+      <a href="/pages/rise/rise-wiki/design-system/getting-started/theming">
         Theming
       </a>{' '}
       documentation.

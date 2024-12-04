@@ -21,6 +21,18 @@ title: Breadcrumb
 
 Breadcrumb and its child components do not have any unique props.
 
+### CSS Variables
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--text',
+      globalVars: ['--breadcrumb-text-default'],
+      description: 'The color of text in the breadcrumb.',
+    },
+  ]}
+/>
+
 ### Subcomponents
 
 <List>
@@ -52,5 +64,20 @@ Breadcrumb and its child components do not have any unique props.
     name="BreadcrumbSeparator"
     description="Separator to display between breadcrumb items."
     level={2}
+    hasProps
   />
 </List>
+
+#### <Codename>BreadcrumbSeparator</Codename>
+
+##### CSS Variables
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--color',
+      globalVars: ['--breadcrumb-separator-color-default'],
+      description: 'The color of the separator.',
+    },
+  ]}
+/>

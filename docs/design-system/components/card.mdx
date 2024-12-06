@@ -12,6 +12,41 @@ title: Card
 
 Card and its child components do not have any unique props.
 
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['[--card-bg-default]'],
+    description: 'The background color of the card.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['[--card-border-default]'],
+    description: 'The border color of the card.',
+  },
+  {
+    localVar: '--bg-hover',
+    globalVars: ['[--card-bg-hover]'],
+    description:
+      'The background color of the card when hovered and an `onClick` callback has been passed.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['[--card-focus-default]'],
+    description:
+      'The outline color of the card when focused and an `onClick` callback has been passed.',
+  },
+  {
+    localVar: '--outline',
+    globalVars: ['[--card-outline-default]'],
+    description:
+      'The outline color of the card when hovered and an `onClick` callback has been passed.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 ### Subcomponents
 
 <List>

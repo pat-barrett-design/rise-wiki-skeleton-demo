@@ -86,7 +86,7 @@ import {
   cssVarsInputHeight,
 } from './input.mdx';
 
-export const cssVarsData = [
+export const triggerCssVarsData = [
   ...cssVarsInputBase,
   ...cssVarsInputFocus,
   ...cssVarsInputError,
@@ -94,12 +94,12 @@ export const cssVarsData = [
   ...cssVarsInputHeight,
   {
     localVar: '--icon',
-    globalVars: ['--select-icon-default'],
+    globalVars: ['--select-trigger-icon-default'],
     description: 'The color of the icon in the trigger button.',
   },
 ];
 
-<CssVarsTable data={cssVarsData} />
+<CssVarsTable data={triggerCssVarsData} />
 
 #### <Codename>SelectValue</Codename>
 
@@ -147,6 +147,44 @@ export const cssVarsData = [
     getCommonProp('asChild'),
   ]}
 />
+
+##### CSS Variables
+
+export const contentCssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--select-content-bg-default'],
+    description: 'The background color of the dropdown content.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--select-content-border-default'],
+    description: 'The border color of the dropdown content.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--select-content-text-default'],
+    description: 'The text color of the dropdown content.',
+  },
+  {
+    localVar: '--item-focus-bg',
+    globalVars: ['--select-item-focus-background'],
+    description:
+      'The background color of the focused item in the dropdown content.',
+  },
+  {
+    localVar: '--item-focus-text',
+    globalVars: ['--select-item-focus-text'],
+    description: 'The text color of the focused item in the dropdown content.',
+  },
+  {
+    localVar: '--separator',
+    globalVars: ['--select-separator-color-default'],
+    description: 'The color of the separator in the dropdown content.',
+  },
+];
+
+<CssVarsTable data={contentCssVarsData} />
 
 #### <Codename>SelectGroup</Codename>
 

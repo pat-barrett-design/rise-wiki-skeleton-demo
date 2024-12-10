@@ -111,6 +111,12 @@ export const dialogContentProps = [
     description:
       'Event handler called when an interaction (pointer or focus event) happens outside the bounds of the component. It can be prevented by calling `event.preventDefault()`.',
   },
+  {
+    name: 'shouldBlurOverlay',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicates if the overlay behind the dialog should blur the background.'
+  },
 ];
 
 <PropsTable data={dialogContentProps} />

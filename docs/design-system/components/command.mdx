@@ -1,0 +1,52 @@
+---
+title: Command
+---
+
+<SourceLink name="Command" />
+
+<Summary>A command menu.</Summary>
+
+## API
+
+Command does not have any unique props.
+
+### CSS Variables
+
+:::warning
+Most of the CSS variables for <Codename className="text-sm">Checkbox</Codename> are based on the [Input](./input) and [SelectContent](./select) components. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+:::
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--input-bg-default'],
+    description: 'The background color of the command menu.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--select-content-border-default'],
+    description: 'The border color of the command menu.',
+  },
+  {
+    localVar: '--height',
+    globalVars: ['--command-height-default'],
+    description: 'The height of the command input field.',
+  },
+  {
+    localVar: '--separator',
+    globalVars: ['--select-content-border-default'],
+    description: 'The color of the separator within the command menu.',
+  },
+  {
+    localVar: '--item-bg-selected',
+    globalVars: ['--select-item-bg-selected'],
+    description: 'The background color of the command menu item when hovered.',
+  },
+  {
+    localVar: '--item-text-selected',
+    globalVars: ['--select-item-text-selected'],
+    description: 'The text color of the command menu item when hovered.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

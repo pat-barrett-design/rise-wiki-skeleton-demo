@@ -75,7 +75,7 @@ import { getCommonProp } from '@utils/getCommonProp';
 ##### CSS Variables
 
 :::warning
-Some of the CSS variables for <Codename className="text-sm">SelectTrigger</Codename> are based on the [Input](./input) component. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+Most of the CSS variables for <Codename className="text-sm">SelectTrigger</Codename> are based on the [Input](./input) component. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
 :::
 
 import {
@@ -167,15 +167,15 @@ export const contentCssVarsData = [
     description: 'The text color of the dropdown content.',
   },
   {
-    localVar: '--item-focus-bg',
-    globalVars: ['--select-item-focus-background'],
+    localVar: '--item-bg-selected',
+    globalVars: ['--select-item-bg-selected'],
     description:
-      'The background color of the focused item in the dropdown content.',
+      'The background color of the active item in the dropdown content.',
   },
   {
-    localVar: '--item-focus-text',
-    globalVars: ['--select-item-focus-text'],
-    description: 'The text color of the focused item in the dropdown content.',
+    localVar: '--item-text-selected',
+    globalVars: ['--select-item-text-selected'],
+    description: 'The text color of the active item in the dropdown content.',
   },
   {
     localVar: '--separator',

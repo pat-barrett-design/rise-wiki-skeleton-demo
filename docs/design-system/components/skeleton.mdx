@@ -4,7 +4,9 @@ title: Skeleton
 
 <SourceLink name="Skeleton" />
 
-<Summary>A component that provides a loading state for content.</Summary>
+<Summary>
+  A component that provides a placeholder for content that is loading.
+</Summary>
 
 ## API
 
@@ -26,3 +28,15 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--bg',
+      globalVars: ['--skeleton-bg-default'],
+      description: 'The background color of the skeleton.',
+    },
+  ]}
+/>

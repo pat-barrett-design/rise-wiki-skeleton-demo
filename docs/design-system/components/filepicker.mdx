@@ -12,7 +12,7 @@ title: FilePicker
 
 export const propsData = [
   {
-    name: 'allowedFileExtensions',
+    name: 'allowedExtensions',
     type: 'string[]',
     description: 'An array of file extensions that are allowed to be uploaded.',
   },
@@ -20,7 +20,7 @@ export const propsData = [
     name: 'requirementsText',
     type: 'string',
     description:
-      'Custom text of file requirements. Overrides `allowedFileExtensions` if specified.',
+      'Custom text of file requirements. Overrides `allowedExtensions` if specified.',
   },
   {
     name: 'onFileChange',
@@ -44,3 +44,46 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg-active',
+    globalVars: ['--filepicker-bg-active'],
+    description: 'The background color of the file picker when active.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--filepicker-border-default'],
+    description: 'The border color of the file picker.',
+  },
+  {
+    localVar: '--border-active',
+    globalVars: ['--filepicker-border-active'],
+    description: 'The border color of the file picker when active.',
+  },
+  {
+    localVar: '--border-error',
+    globalVars: ['--filepicker-border-error'],
+    description: 'The border color of the file picker when in an error state.',
+  },
+  {
+    localVar: '--border-hover',
+    globalVars: ['--filepicker-border-hover'],
+    description: 'The border color of the file picker when hovered.',
+  },
+  {
+    localVar: '--icon',
+    globalVars: ['--filepicker-icon-default'],
+    description: 'The color of the upload icon in the file picker.',
+  },
+  {
+    localVar: '--icon-error',
+    globalVars: ['--filepicker-icon-error'],
+    description:
+      'The color of the icons in the file picker when in an error state.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

@@ -65,7 +65,24 @@ import { dialogTriggerProps } from './dialog.mdx';
 
 import { dialogContentProps } from './dialog.mdx';
 
-<PropsTable data={dialogContentProps} />
+<PropsTable
+  data={[
+    {
+      name: 'side',
+      type: 'string',
+      defaultValue: 'right',
+      description:
+        'The side the sheet should come from either `right`, `left`, `top`, or `bottom`',
+    },
+    ...dialogContentProps,
+    {
+      name: 'shouldShowBackdrop',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Whether to show a darkend backdrop behind the Sheet.',
+    },
+  ]}
+/>
 
 #### <Codename>SheetClose</Codename>
 

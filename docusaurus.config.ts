@@ -111,6 +111,11 @@ const config: Config = {
               label: 'Components',
               docId: 'design-system/components',
             },
+            {
+              type: 'doc',
+              label: 'Accessibility',
+              docId: 'design-system/resources/accessibility',
+            },
           ],
         },
         {

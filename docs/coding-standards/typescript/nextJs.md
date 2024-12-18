@@ -17,23 +17,28 @@ We want to put off doing client side rendering as much as possible. This means `
 
 #### Client Components
 
-When moving between pages in **client components** the `<Link>` component from `next/link` is preferred. This component includes prefetching so pages will be ready to display as soon as they are navigated to.
-
 **Cases to use `<Link>`**
 
-1. Any link on the page
+When moving between **internal** pages in **client components** the `<Link>` component from `next/link` is preferred. This component includes prefetching so pages will be ready to display as soon as they are navigated to.
+
+1. Any **internal** link on the page
 
 ```tsx
 <Link href="/my-path">Link to redirect</Link>
 ```
 
-2. A button that is used **only** to redirect
+2. A button that is used **only** to redirect to **internal** links
 
 ```tsx
 <Button asChild>
   <Link href="/my-path">Button to redirect</Link>
 </Button>
 ```
+
+**Cases to use `<a>`**
+
+1. Any of the above `<Link>` cases but the link is **external**
+2. If you are using special href syntax `tel:`, `mailto:`, `sms:`
 
 **Cases to use `router.push()`**
 
@@ -46,10 +51,6 @@ const handleOnClick = () => {
 };
 <Button onClick={handleOnClick}>Submit form</Button>;
 ```
-
-**Cases to use `<a>`**
-
-1. If you are using special href syntax `tel:`, `mailto:`, `sms:`
 
 #### Server Components
 

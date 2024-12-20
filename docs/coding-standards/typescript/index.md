@@ -34,46 +34,62 @@ const myFunction = ({ myProp }: { myProp: string }) => {};
 
 Try and pull out any complex logic into seperate components in the same file.
 
+:::warning
+
+Be careful to not nest your component definitions!
+
+This causes unintended side effects when the parent component re-renders because it will redefine all nested components causing them to lose state.
+
+:::
+
 Example of **incorrect** code
 
 ```tsx
-return (
-  <div>
-    {shouldShow ? (
-      <p>This is a crazy multi-line chunk of code</p>
-    ) : (
-      <p>This is a different crazy multi-line chunk of code</p>
-    )}
-  </div>
-);
+const MyComponent = () => {
+  return (
+    <div>
+      {shouldShow ? (
+        <p>This is a crazy multi-line chunk of code</p>
+      ) : (
+        <p>This is a different crazy multi-line chunk of code</p>
+      )}
+    </div>
+  );
+};
 ```
 
 Example of **correct** code
 
 ```tsx
 const FirstBigComponent = () => <p>This is a crazy multi-line chunk of code</p>;
-const SecondBigComponent = () => <p>This is a different crazy multi-line chunk of code</p>
-return (
-  <div>
-    {shouldShow ? <FirstBigComponent /> : <SecondBigComponent/>}
-  </div>)
+const SecondBigComponent = () => (
+  <p>This is a different crazy multi-line chunk of code</p>
+);
+
+const MyComponent = () => {
+  return (
+    <div>{shouldShow ? <FirstBigComponent /> : <SecondBigComponent />}</div>
+  );
+};
 ```
 
 Example of **incorrect** code
 
 ```tsx
-return (
-  <div>
-    {firstName === '' ? (
-      <p>Hello!</p>
-    ) : firstName.length > 10 ? (
-      <p>Hello {firstName}! Your name is so long!</p>
-    ) : (
-      <p>Hello {firstName}!</p>
-    )}
-    <p>Have a great time on our site!</p>
-  </div>
-);
+const WelcomePage = () => {
+  return (
+    <div>
+      {firstName === '' ? (
+        <p>Hello!</p>
+      ) : firstName.length > 10 ? (
+        <p>Hello {firstName}! Your name is so long!</p>
+      ) : (
+        <p>Hello {firstName}!</p>
+      )}
+      <p>Have a great time on our site!</p>
+    </div>
+  );
+};
 ```
 
 Example of **correct** code
@@ -91,12 +107,14 @@ const WelcomeComponent = () => {
   }
   return <p>{welcomeMessage}</p>;
 };
-return (
-  <div>
-    <WelcomeComponent />
-    <p>Have a great time on our site!</p>
-  </div>
-);
+const WelcomePage = () => {
+  return (
+    <div>
+      <WelcomeComponent />
+      <p>Have a great time on our site!</p>
+    </div>
+  );
+};
 ```
 
 ### Importing and Exporting

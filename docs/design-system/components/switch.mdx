@@ -6,6 +6,16 @@ title: Switch
 
 <Summary>A component that allows users to toggle between two states.</Summary>
 
+### Accessibility
+
+<BulletedList
+  items={[
+    'For simplicity, use a `<Label>` as a wrapper for both the text and component.',
+    'If that cannot be done, then make sure a `<label htmlFor=someUniqueID>` with the corresponding `htmlFor` attribute for the `<Switch id=someUniqueID>` ID.',
+    'This helps out screen readers connect the title to the component.',
+  ]}
+/>
+
 ## API
 
 ### Props

@@ -6,6 +6,18 @@ title: Field
 
 <Summary>A container that pairs a label with an input field.</Summary>
 
+### Accessibility
+
+<BulletedList
+  items={[
+    'Make sure `FieldSet` groups are using `Legend`. A `Legend` is required whether visible or not.',
+    'Wrap every component with `Field` and add a `Label`. A `Label` is required whether visible or not.',
+    'The `Legend` allows screen readers to identify it as the heading of the group.',
+    'A `Label` allows screen readers to identify it as the title of the component.',
+    '`Fieldset` is required as a wrapper of the group so screen readers can separate the content as it is visually.',
+  ]}
+/>
+
 ## API
 
 ### Props

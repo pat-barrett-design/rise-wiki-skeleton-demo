@@ -14,6 +14,18 @@ title: Button
   iframeHeight={80}
 />
 
+### Accessibility
+
+Icon only buttons need a descriptive screen reader version of the action. This can be done in several ways:
+
+<NumberedList
+  items={[
+    'add an `aria-label` helper on the Button component for a screen reader description of the icon action, or',
+    'add an `aria-label` helper on the SVG/Img for a screen reader description of the icon action, or',
+    'add an `<span class="sr-only">descriptive text</span>` inside the `<Button />` component.',
+  ]}
+/>
+
 ## Anatomy
 
 <Exhibit>![Button Anatomy](/img/anatomy/button.svg)</Exhibit>

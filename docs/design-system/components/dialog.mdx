@@ -9,6 +9,14 @@ title: Dialog
   rendering the content underneath inert.
 </Summary>
 
+### Accessibility
+
+<BulletedList
+  items={[
+    'Natively, `role` and `data` attributes are already added for screen readers. No additional input needed from the user.',
+  ]}
+/>
+
 ## API
 
 ### Props
@@ -115,7 +123,8 @@ export const dialogContentProps = [
     name: 'shouldBlurOverlay',
     type: 'boolean',
     defaultValue: 'false',
-    description: 'Indicates if the overlay behind the dialog should blur the background.'
+    description:
+      'Indicates if the overlay behind the dialog should blur the background.',
   },
 ];
 

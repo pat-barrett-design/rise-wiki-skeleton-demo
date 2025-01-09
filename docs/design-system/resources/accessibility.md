@@ -55,4 +55,5 @@ There’s options:
 ## Note
 
 - Due to the Rise app being built with shadcn, the site already has some baked-in A11Y features. It does not exempt the developer from forgetting about A11Y, it should still be front and center.
+- Each component contains A11Y notes if additional input is needed from the user.
 - An easy example is the H level order, it should go from, e.g. H1 - H2 - H3 or sub-groupings, e.g. H1 - H2 -H3, H2 -H3. This is not completely out of the box in Rise, or FEKIt, a dev has to make sure the H levels are in proper sequential order or any other A11Y feature.

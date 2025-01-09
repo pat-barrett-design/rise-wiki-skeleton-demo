@@ -6,6 +6,15 @@ title: Spinner
 
 <Summary>A visual cue to indicate that a process is in progress.</Summary>
 
+### Accessibility
+
+<BulletedList
+  items={[
+    'When used with an actionable component like a `<Button>`, make sure that aria attributes like `aria-busy="true"` and `aria-label="loading..."` are used.',
+    'This helps the screen reader call it out as a `loading` button instead of an empty button that does nothing.',
+  ]}
+/>
+
 ## API
 
 Spinner does not have any unique props.

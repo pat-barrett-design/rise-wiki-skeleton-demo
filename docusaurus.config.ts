@@ -148,6 +148,11 @@ const config: Config = {
             },
             {
               type: 'doc',
+              docId: 'docs/observability/index',
+              label: 'Observability',
+            },
+            {
+              type: 'doc',
               docId: 'docs/rise-ui/index',
               label: 'Rise UI',
             },

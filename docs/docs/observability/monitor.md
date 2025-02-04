@@ -30,7 +30,7 @@ There is currently no stage environment configured for Rise. This is a work in p
 Follow along in the [#rise-alerts-prod](https://constantcontact.enterprise.slack.com/archives/C07QJ4G78EL) channel for any runtime alerts.
 :::
 
-https://rise-grafana.prod.qed.ctct.io
+https://rise-grafana.prod.rise.ctct.io
 
 :::note
 For access to the production Grafana instance, you can use the shared admin username and password below:

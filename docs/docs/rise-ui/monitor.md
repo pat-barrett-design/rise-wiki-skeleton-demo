@@ -23,6 +23,6 @@ There is currently no stage environment configured for Rise. This is a work in p
 
 ### Production
 
-The Rise UI has a [main dashboard](https://rise-grafana.prod.rise.ctct.io/d/fdzo7fi9zq1a8a/rise-ui) for observing traffic in QA.
+The Rise UI has a [main dashboard](https://rise-grafana.prod.rise.ctct.io/d/fdzo7fi9zq1a8a/rise-ui) for observing traffic in production.
 
 ![Rise monitoring: rise-ui in QA](/img/rise-ui/grafana-dashboard.png)

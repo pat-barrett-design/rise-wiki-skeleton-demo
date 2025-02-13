@@ -1,0 +1,92 @@
+---
+title: Timeline
+---
+
+<SourceLink name="Timeline" />
+
+<Summary>
+  A visual representation of a set of events in chronological order.
+</Summary>
+
+## API
+
+The root Timeline component does not have any unique props.
+
+### CSS Variables
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--line',
+      globalVars: ['--timeline-bg-default'],
+      description: 'The color of the timeline border.',
+    },
+  ]}
+/>
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="TimelineItem"
+    description="A single event on the timeline."
+    hasProps
+  />
+  <Subcomponent
+    name="TimelineItemIcon"
+    description="Optional icon to display for the timeline event."
+    level={2}
+  />
+  <Subcomponent
+    name="TimelineItemContent"
+    description="Main content to display for the timeline event."
+    level={2}
+  />
+  <Subcomponent
+    name="TimelineItemHeader"
+    description="Title, date, and time information for the event."
+    level={3}
+    hasProps
+  />
+  <Subcomponent
+    name="TimelineItemDescription"
+    description="Additional details for the event."
+    level={3}
+  />
+</List>
+
+#### <Codename>TimelineItem</Codename>
+
+##### CSS Variables
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--border',
+      globalVars: ['--timeline-item-border-default'],
+      description: 'The border color of the timeline item.',
+    },
+  ]}
+/>
+
+#### <Codename>TimelineItemHeader</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'heading',
+      type: 'ReactNode',
+      description: 'Title of the event.',
+    },
+    {
+      name: 'date',
+      type: 'ReactNode',
+      description: 'Date of the event.',
+    },
+    {
+      name: 'time',
+      type: 'ReactNode',
+      description: 'Time of the event.',
+    },
+  ]}
+/>

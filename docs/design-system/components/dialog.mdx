@@ -130,6 +130,34 @@ export const dialogContentProps = [
 
 <PropsTable data={dialogContentProps} />
 
+##### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--dialog-content-bg-default'],
+    description: 'The background color of the dialog.',
+  },
+  {
+    localVar: '--close-color',
+    globalVars: ['--dialog-close-color-default'],
+    description: "The color of the dialog's close button.",
+  },
+  {
+    localVar: '--close-bg-hover',
+    globalVars: ['--dialog-close-bg-hover-default'],
+    description: "The background color of the dialog's close button on hover.",
+  },
+  {
+    localVar: '--overlay',
+    globalVars: ['--dialog-moverlay-bg-default'],
+    description:
+      'The color of the overlay behind the dialog. Note that this color is rendered at an opacity of `0.65`.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
 #### <Codename>DialogTitle</Codename>
 
 export const dialogTitleProps = [getCommonProp('asChild')];
@@ -141,4 +169,3 @@ export const dialogTitleProps = [getCommonProp('asChild')];
 export const dialogDescriptionProps = [getCommonProp('asChild')];
 
 <PropsTable data={dialogDescriptionProps} />
-@site/ctct-theme/Codename

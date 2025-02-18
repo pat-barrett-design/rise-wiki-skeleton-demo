@@ -36,7 +36,9 @@ export const propsData = [
 ### CSS Variables
 
 :::danger
-Changing the global variables for <Codename className="text-sm">Input</Codename> will affect all components that reference them. These include [Checkbox](./checkbox), [Combobox](./combobox), [Command](./command), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), and [Textarea](./textarea).
+Changing the global variables for <Codename className="text-sm">Input</Codename> will affect all components that reference them.
+These include [Accordion](./accordion), [Badge](./badge), [Button](./button), [Card](./card), [Checkbox](./checkbox), [Combobox](./combobox),
+[Command](./command), [Dialog](./dialog), [FilePicker](./filepicker), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), and [Textarea](./textarea).
 :::
 
 export const cssVarsInputBase = [
@@ -71,7 +73,7 @@ export const cssVarsInputFocus = [
   {
     localVar: '--border-active',
     globalVars: ['--input-border-active'],
-    description: 'The border color of the input when focused/active.',
+    description: 'The border color of the input when active.',
   },
   {
     localVar: '--focus',

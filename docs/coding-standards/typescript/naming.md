@@ -36,6 +36,16 @@ const handleOnClick = () => {
 const MyComponent = ({onClick} : {onClick: () => void})
 ```
 
+### State hooks
+
+When creating a local state variable with [useState](https://react.dev/reference/react/useState), it must follow the React state naming convention where the unpacked variables must be the name of the stateful value and a `setX` function for setting that value.
+
+```tsx
+const [count, setCount] = useState(0);
+```
+
+- The setter function **must** match the name of the stateful variable prefixed with `set`
+
 ### Variables and Props
 
 - Boolean variables/props should start with `should`, `has`, or `is`

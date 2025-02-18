@@ -130,6 +130,6 @@ Then run the following steps to publish the given version.
 ```sh
 version="0.5.0"
 helm repo update
-helm fetch rise-qa/rise-gateway--version "$version"
+helm fetch rise-qa/rise-gateway --version "$version"
 helm cm-push "rise-gateway-$version.tgz" rise-prod
 ```

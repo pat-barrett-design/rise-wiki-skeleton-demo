@@ -9,7 +9,7 @@ title: Sheet
   screen.
 </Summary>
 
-### Accessibility
+## Accessibility
 
 <BulletedList
   items={[
@@ -20,6 +20,8 @@ title: Sheet
 ## API
 
 ### Props
+
+Our Sheet is an extension of Radix UI's [Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) component.
 
 import { propsData } from './dialog.mdx';
 
@@ -83,6 +85,12 @@ import { dialogContentProps } from './dialog.mdx';
         'The side the sheet should come from either `right`, `left`, `top`, or `bottom`',
     },
     ...dialogContentProps,
+    {
+      name: 'container',
+      type: 'Element | DocumentFragment',
+      defaultValue: 'document.body',
+      description: 'The container in which to render the Sheet.',
+    },
     {
       name: 'shouldShowBackdrop',
       type: 'boolean',

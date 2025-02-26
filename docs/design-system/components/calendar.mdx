@@ -17,7 +17,7 @@ title: Calendar
   iframeHeight={430}
 />
 
-### Accessibility
+## Accessibility
 
 <BulletedList
   items={[
@@ -27,7 +27,12 @@ title: Calendar
 
 ## API
 
-The Calendar component is a customized wrapper around the [react-day-picker](https://daypicker.dev/v8) library.
+The Calendar component is a customized wrapper around the
+[react-day-picker](https://daypicker.dev/v8) library. The Calendar component
+accepts all props that `react-day-picker` accepts. For a full list of props, see
+the [react-day-picker documentation](https://react-day-picker.js.org/api).
+
+Additionally, we've added a `markedDays` prop to support showing an indicator for certain days.
 
 ### Props
 

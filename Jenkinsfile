@@ -3,36 +3,14 @@
 pipeline {
   agent {
     kubernetes {
-      yaml '''
-spec:
-  hostNetwork: true
-  dnsPolicy: ClusterFirstWithHostNet
-  hostAliases:
-    - hostnames:
-        - github.roving.com
-      ip: 192.168.254.127
-  containers:
-    - name:  node
-      image: node:20.13.1-bookworm
-      imagePullPolicy: IfNotPresent
-      securityContext:
-        runAsUser: 1000
-      command:
-        - sleep
-      args:
-        - infinity
-      resources:
-        requests:
-          cpu: 0.5
-          memory: 256Mi
-      '''
-      defaultContainer 'node'
+      inheritFrom 'node-20'
+      defaultContainer 'build'
     }
   }
   parameters {
     booleanParam(
       name: 'RUN_DEPLOY',
-      defaultValue: false,
+      defaultValue: (env.BRANCH_NAME == 'main'),
       description: 'Deploy Wiki, always true for main'
     )
   }
@@ -50,15 +28,12 @@ spec:
     }
     stage('Deploy Wiki') {
       when {
-        anyOf {
-          expression { params.RUN_DEPLOY }
-          branch 'main'
-        }
+        expression { params.RUN_DEPLOY }
       }
       steps {
         script {
           git.setupGlobalConfig()
-          withCredentials([usernamePassword(credentialsId: 'buildmaster_github_api_token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+          withCredentials([usernamePassword(credentialsId: 'buildmaster-github-api-token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
             sh 'npm run deploy'
           }
         }

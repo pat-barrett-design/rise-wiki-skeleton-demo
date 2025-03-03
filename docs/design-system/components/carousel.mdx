@@ -52,10 +52,22 @@ export const propsData = [
       'Determines if multiple carousel items can be selected at once.',
   },
   {
+    name: 'isDisabled',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Prevent user interaction with the carousel.',
+  },
+  {
     name: 'initialSelected',
     type: 'Set<number>',
     defaultValue: 'new Set()',
     description: 'The initial set of selected item indices in the carousel.',
+  },
+  {
+    name: 'align',
+    type: "'start' | 'center' | 'end'",
+    defaultValue: 'center',
+    description: 'The alignment of the active carousel item on scroll.',
   },
 ];
 
@@ -81,14 +93,76 @@ export const propsData = [
     name="CarouselItem"
     description="An item in the carousel."
     level={2}
+    hasProps
   />
   <Subcomponent
     name="CarouselPrev"
     description="The button to navigate to the previous item in the carousel."
+    hasProps
   />
   <Subcomponent
     name="CarouselNext"
     description="The button to navigate to the next item in the carousel."
+    hasProps
   />
-  <Subcomponent name="CarouselDots" description="Carousel navigation dots." />
+  <Subcomponent
+    name="CarouselDots"
+    description="Carousel navigation dots."
+    hasProps
+  />
 </List>
+
+#### <Codename>CarouselItem</Codename>
+
+export const itemProps = [
+  {
+    name: 'index',
+    type: 'number',
+    description: 'The index of the item in the carousel.',
+  },
+  {
+    name: 'caption',
+    type: 'ReactNode',
+    description: 'The caption to display for the carousel item.',
+  },
+  {
+    name: 'contentClasses',
+    type: 'string',
+    description:
+      'Addtional classnames to pass-through to the container that wraps the `children` being passed.',
+  },
+];
+
+<PropsTable data={itemProps} />
+
+#### <Codename>CarouselPrev</Codename>
+
+The `CarouselPrev` component has the same props as the underlying [Button](./button#props) component.
+
+#### <Codename>CarouselNext</Codename>
+
+The `CarouselNext` component has the same props as the underlying [Button](./button#props) component.
+
+#### <Codename>CarouselDots</Codename>
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--active',
+      globalVars: ['carousel-dots-color-active'],
+      description:
+        'The color of the carousel dot that represents the currently in-view carousel item.',
+    },
+    {
+      localVar: '--inactive',
+      globalVars: ['carousel-dots-color-inactive'],
+      description:
+        'The color of the carousel dots that represent carousel items that are not currently in view.',
+    },
+    {
+      localVar: '--hover',
+      globalVars: ['carousel-dots-color-hover'],
+      description: 'The color of the carousel dots when hovered.',
+    },
+  ]}
+/>

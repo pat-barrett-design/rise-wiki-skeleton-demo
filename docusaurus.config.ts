@@ -126,6 +126,11 @@ const config: Config = {
           items: [
             {
               type: 'doc',
+              label: 'General guidelines',
+              docId: 'coding-standards/general/index',
+            },
+            {
+              type: 'doc',
               label: 'Typescript',
               docId: 'coding-standards/typescript/index',
             },

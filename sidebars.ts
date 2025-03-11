@@ -52,9 +52,8 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Resources',
       link: {
-        type: 'generated-index',
-        title: 'Accessibility',
-        slug: 'design-system/resources/accessibility',
+        type: 'doc',
+        id: 'design-system/resources/accessibility',
       },
       items: [
         {

@@ -3,11 +3,115 @@ title: Theming
 ---
 
 <Summary>
-  Learn how to customize our components with your own theme using [CSS
-  Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties).
+  Learn how to customize the styling of our components to suit your needs.
 </Summary>
 
-## Available Components
+## Composition over Configuration
+
+Before we dive into theming, it's important to understand our philosophy around
+customization. We believe in **composition over configuration**. This means that
+we provide a set of building blocks that can be combined in various ways to meet
+your needs, rather than offering a myriad of component-level configuration options.
+
+What does this mean? Here's an example:
+
+```tsx
+// configuration-based approach
+<Alert
+  title="Success!"
+  description="Your changes have been saved."
+  icon={CheckIcon}
+  type="success"
+  actions={
+    <div>
+      <Button>Do This</Button>
+      <Button>Do That</Button>
+    </div>
+  }
+/>
+
+// composition-based approach
+<Alert type="success">
+  <AlertTitle>Success!</AlertTitle>
+  <AlertDescription>Your changes have been saved.</AlertDescription>
+  <AlertIcon>
+    <CheckIcon />
+  </AlertIcon>
+  <AlertActions>
+    <Button>Do This</Button>
+    <Button>Do That</Button>
+  </AlertActions>
+</Alert>
+```
+
+Each approach has its merits. The configuration-based approach is more
+straightforward and requires less code, but it's also more rigid. The
+composition-based approach is more flexible and allows for greater customization,
+at the expense of a bit more setup.
+
+When building our design system, we chose to prioritize the composition-based
+approach because it gives you **more control over the final output**. You can mix
+and match components, reorder them, and fine-tune individual pieces to suit your
+needs. You are less likely to require changes to the core design system
+components, allowing you to **move and iterate faster**.
+
+A configuration-based approach, while simpler, can lead to a proliferation of
+options and complexity, making it harder to maintain and scale over time.
+
+## Styling Customization
+
+While we would love it if our components met all your needs out of the box, we
+know that's not always the case. That's why we provide a few ways to customize
+our components to better fit your application.
+
+### Using CSS
+
+#### Tailwind
+
+You can use [Tailwind CSS](https://tailwindcss.com/) classes to customize the
+styling of our components. All of our components are built using Tailwind, so
+you can take advantage of the full range of utility classes that Tailwind
+provides. (You can find our tailwind config file [here](https://github.roving.com/rise/rise-ui/blob/main/libs/shared/%40ctct/ui-core/tailwind.config.ts).)
+
+:::warning
+Our Tailwind classes are prefixed with `r-` to avoid any potential namespace collisions. Instead of something like `flex-row`, we use `r-flex-row`.
+:::
+
+```tsx
+<Button className="r-bg-danger-500 r-text-white">Click Me</Button>
+```
+
+:::info
+You'll notice above that we don't use color names like `red` or `blue` in our
+design system (`black` and `white` being the exception). Instead, we use an abstract naming convention to better support white labeling. You
+can find the [full list of colors](https://rise-storybook.qa.qed.ctct.io/?path=/docs/ui-colors--docs) in our Storybook.
+:::
+
+#### Custom CSS
+
+You can also use custom CSS to style our components. We supply selector hooks for all of our components that you can target for any custom css you want to apply.
+
+The format for the selector hooks is `rds-[component-name]`. For example, the selector hook for the `Alert` component is `rds-alert`. This extends down to any subcomponents as well. Continuing with the `Alert` example, we also have `rds-alert-title`, `rds-alert-description`, `rds-alert-icon`, and so on.
+
+:::tip
+You can use these selector hooks in combination with Tailwind's [arbitrary selector syntax](https://v3.tailwindcss.com/docs/hover-focus-and-other-states#using-arbitrary-variants).
+:::
+
+The following would style all AlertTitle components that are descendants of `YourComponent` to the `accent-500` color.
+
+```tsx
+<YourComponent className="[&_.rds-alert-title]:r-text-accent-500" />
+```
+
+### Using CSS Variables
+
+Thematically, our components are built to be easily customized. We provide a set of [CSS variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) for most components that you can override to change the look and feel of the component.
+
+Depending on your approach, this can avoid the need to touch the component code or CSS at all. It also allows for dynamic theming at runtime, such as toggling between a dark and light mode, without needing to reload or re-render the component.
+
+CSS variables are a powerful tool for theming, but they can be a little tricky to use. We'll walk through how to use them with our components.
+
+#### Available Components
 
 The list of themeable components includes:
 
@@ -42,12 +146,7 @@ The list of themeable components includes:
   ]}
 />
 
-## How it Works
-
-We use CSS variables in our components to simplify the process by which our
-users can implement their own brand or theme. This makes it possible to change
-the theme dynamically at runtime, without the need to touch the components or
-use a CSS preprocessor.
+#### How it Works
 
 Our components are set up to leverage [CSS variable
 fallbacks](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties#custom_property_fallback_values)
@@ -59,12 +158,18 @@ Let's take a look at how a CSS variable from our [Badge](../components/badge)
 component is defined:
 
 ```css
---bg: var(--badge-bg-success, var(--color-green-50));
+--bg: var(--badge-bg-success, var(--color-success-100));
 ```
 
-Reading from left-to-right, we're defining a variable `--bg` that will
-first look for a global variable `--badge-bg-success`. If that variable is not
-defined, it will fall back to `--color-green-50`.
+Reading from left-to-right, we are:
+
+<BulletedList
+  items={[
+    'defining a variable `--bg`',
+    'setting it to the value of a component-specific variable `--badge-bg-success`',
+    'falling back to a global variable `--color-success-100` if `--badge-bg-success` is not defined',
+  ]}
+/>
 
 Based on the above, you can see that customizations can occur at three levels.
 In order of increasing scope, they are:
@@ -72,12 +177,12 @@ In order of increasing scope, they are:
 <NumberedList
   items={[
     'Locally on one instance of a component: `--bg`',
-    'Globally across all instances of _one_ component: `--badge-bg-success`',
-    'Globally across _all_ components: `--color-green-50`',
+    'Globally across all instances of a _specifc_ component: `--badge-bg-success`',
+    'Globally across _all_ components: `--color-success-100`',
   ]}
 />
 
-### On a Single Instance
+##### On a Single Instance
 
 To apply a theme to a single instance of a component, use the `style` prop to
 pass in a style object with the desired CSS variable(s). This will override the
@@ -91,19 +196,19 @@ If you're using TypeScript, your editor should provide code completion suggestio
 <Badge style={{ '--bg': 'coral' }}>My coral-colored badge</Badge>
 ```
 
-### On All Instances
+##### On All Instances
 
 To apply a theme to all instances of a component, provide a definition for the
 applicable component CSS variable in your global CSS.
+
+:::info
+Global CSS variables are typically set in the `:root` selector.
+:::
 
 Remember how we used CSS fallbacks above? By defining the component variable,
 the default fallback will not be used.
 
 This will override the default theme for all instances of a component.
-
-:::info
-Global CSS variables are typically set in the `:root` selector.
-:::
 
 ```css
 /* Set the success badge background color to coral */
@@ -112,18 +217,18 @@ Global CSS variables are typically set in the `:root` selector.
 }
 ```
 
-### On All Components
+##### On All Components
 
-If you want to change a variable across all components, redefine the global variable in the `:root` selector.
+If you want to change a color variable across all components, redefine the global variable in the `:root` selector.
 
 :::danger
 This will affect _any_ components that reference this variable.
 :::
 
 ```css
-/* Redefine color-green-50 to another value */
+/* Redefine color-success-100 to another value */
 :root {
-  --color-green-50: #00f;
+  --color-success-100: #00f;
 }
 ```
 
@@ -135,3 +240,11 @@ Each themeable component has its own set of CSS variables that can be
 customized. They can be found in the API section of the component's
 documentation page. For example, take a look at [Badge CSS
 Variables](../components/badge.mdx#css-variables).
+
+### Global Variables
+
+A set of global variables exists that affect all components that reference them. These variables are defined in our `:root` selector and can be found [here](https://github.roving.com/rise/rise-ui/blob/0f2078f353615208bfd622e964b36f08fb42ed4b/libs/shared/%40ctct/ui-core/src/styles/rds.css#L28).
+
+### Color Variables
+
+The source of truth for our color palette is defined in [this file](https://github.roving.com/rise/rise-ui/blob/main/libs/shared/%40ctct/ui-core/src/theme/colors.json). It is used to generate the color variables that are referenced in our components.

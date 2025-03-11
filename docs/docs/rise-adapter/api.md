@@ -17,7 +17,7 @@ Resources are the core of an API, and endpoints are what allow users to access a
 
 Use consistent resource naming conventions and URI formatting for minimum ambiguity and maximum readability and maintainability.
 
-## Singleton and collection resources
+### Singleton and collection resources
 
 A resource can be a singleton or a collection.
 
@@ -39,12 +39,11 @@ Similarly, a singleton resource `user` inside the sub-collection resource `accou
 
 > Use the “plural” name to denote the collection or sub-collection archetype.
 
-## Use lowercase letters
+### Use lowercase letters
 
 When convenient, lowercase letters should be consistently preferred in URI paths.
 
-
-## Use hyphens (-) to improve the readability of URIs
+### Use hyphens (-) to improve the readability of URIs
 
 To make your URIs easy for people to scan and interpret, use the hyphen (-) character to improve the readability of names in long-path segments.
 
@@ -53,9 +52,9 @@ http://api.example.com/devicemanagement/manageddevices
 http://api.example.com/device-management/managed-devices //preferable
 ```
 
-Do NOT use underscores, It’s possible to use an underscore in place of a hyphen to be used as a separator - But depending on the application’s font, it is possible that the underscore (_) character can either get partially obscured or completely hidden in some browsers or screens.
+Do NOT use underscores, It’s possible to use an underscore in place of a hyphen to be used as a separator - But depending on the application’s font, it is possible that the underscore (\_) character can either get partially obscured or completely hidden in some browsers or screens.
 
-## Do not use verbs in the URI
+### Do not use verbs in the URI
 
 We should not use URIs to indicate a CRUD function. URIs should only be used to identify the resources and not any action upon them uniquely.
 
@@ -78,7 +77,7 @@ For example, instead of invoking `/scripts/{id}/execute` , we can create a resou
 /device-management/managed-devices/{id}/scripts/{id}/status		//POST request with requesbody -> { action: execute }
 ```
 
-## Use query parameters to filter collections
+### Use query parameters to filter collections
 
 Often, you will encounter requirements where you will need a collection of resources sorted, filtered, or limited based on some specific resource attribute.
 
@@ -90,30 +89,39 @@ GET /employees?filter[email]=*@dundermifflin.com&filter[name]=Michael*,Dwight&pa
 
 Breaking it down, we should support `filter`, `page`, `sort`, and `query`()
 
-* In each case we do try to use this [query param family concept](https://jsonapi.org/format/#query-parameters-families) (except for `query`).
-* We should generally try to assume that all filters are property path references on the object itself, as opposed to otherwise magic values. For example `filter[name]=Michael` or `filter[branch.name]=scranton`.
-* Notice that wildcards are potentially available in field filters.
-* Whenever an additional query param is added, it should always apply to further narrow or limit the scope of the query. in other words, they should be ANDed together. So if we were to support `filter[type]=1&filter[type]=2` it means that the resource has to have both `type 1` AND `type 2`.
-* `filter[type]=1,2,3` with comma separated can work like the OR version.
-* `query` to perform a more generic search across multiple fields defined by the backend
+- In each case we do try to use this [query param family concept](https://jsonapi.org/format/#query-parameters-families) (except for `query`).
+- We should generally try to assume that all filters are property path references on the object itself, as opposed to otherwise magic values. For example `filter[name]=Michael` or `filter[branch.name]=scranton`.
+- Notice that wildcards are potentially available in field filters.
+- Whenever an additional query param is added, it should always apply to further narrow or limit the scope of the query. in other words, they should be ANDed together. So if we were to support `filter[type]=1&filter[type]=2` it means that the resource has to have both `type 1` AND `type 2`.
+- `filter[type]=1,2,3` with comma separated can work like the OR version.
+- `query` to perform a more generic search across multiple fields defined by the backend
 
-## Collections response body
+## Responses
+
+### Adapter Success Response
 
 ```
 {
-  data: object[],
-  links?: {
-    self?: string,
-    previous?: string,
-    next?: string
-  },
-  meta: {
-    currentPage: 3,
-    limit: 10,
-    from: 20,
-    to: 30,
-    total: 50
-    lastPage: 5,
-  }
+  data: T[];
+  cursors?: {
+    self?: string;
+    next?: string;
+    previous?: string;
+  };
+  totalCount?: number;
 }
 ```
+
+All successful responses should be in the [AdapterSuccessResponse](https://github.roving.com/rise/rise-adapter/blob/main/src/main/java/com/ctct/dto/generic/AdapterSuccessResponse.java) format. Any data that is null in the response will not be returned.
+
+**data**
+
+Array of your returned data. The generic type should match a DTO in the project. See [DTO Best Practices](dto) for more information.
+
+**cursors**
+
+Object containing self/next/previous cursors for the data.
+
+**totalCount**
+
+Only present on responses that use cursors. The total available number of data in the service.

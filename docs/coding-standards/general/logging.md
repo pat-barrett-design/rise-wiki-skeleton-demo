@@ -55,11 +55,16 @@ In general, logs should follow the following format. The numbers below the messa
 | 7 | The parameters section must end with a period to indicate the end of the parameter list. |
 | 8 | _(Required for errors)_ The reason section details a more specific reason for this log statement. This is generally used for error logs, but could be used for any log level. For error logs, this should be the error message without a stack trace (stack traces make the log message very hard to decipher). Similarly to the parameters section, the section header ends with a colon and the error message is followed with a period. |
 
-<!--
-### Examples
 
+### Example
 
 ```java
-LOG.errorv();
+LOG.errorv("Failed to unsubscribe contact. Parameters: contactId={0}. Reason: {1}", contactId, e.getMessage());
 ```
--->
+
+## Error Catching
+
+Keep try/catch blocks tight.
+
+We should be able to tell which line failed because only one "risky" operation should take place per try/catch.
+

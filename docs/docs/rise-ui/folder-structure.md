@@ -28,7 +28,7 @@ libs/                      <---- contains logic and code
 
 Next.js is our web development framework
 
-![How route segments map to URL segments](https://nextjs.org/_next/image?url=%2Fdocs%2Flight%2Froute-segments-to-path-segments.png&w=3840&q=75)
+![How route segments map to URL segments](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Fdocs%2Flight%2Froute-segments-to-path-segments.png&w=3840&q=75)
 
 ### Our app structure
 
@@ -41,7 +41,7 @@ app/
       page.tsx            <---- page to display
 ```
 
-The above structure would create a page that shows up at `/email` you can learn more about Next.js routing [here](https://nextjs.org/docs/app/building-your-application/routinghttps:/).
+The above structure would create a page that shows up at `/email` you can learn more about Next.js routing [here](https://nextjs.org/docs/app/building-your-application/routing/route-groups).
 
 ## Feature package structure
 

@@ -5,7 +5,7 @@ sidebar_position: 1
 
 ## Building
 
-The Rise Adapter is built using [Jenkins](https://jenkins.qa.qed.ctct.io/) and follows the [Rise versioning strategy](../development/versioning). To build a new release, open the [Jenkins Rise release job](https://jenkins.qa.qed.ctct.io/job/rise/job/rise-release), select the branch to build from, give it a tag and run a build. When building from main, you should always be building a release candidate (`-rc.X` suffix) and you should not push this directly to the production container registry.
+The Rise Adapter is built using [Jenkins](https://jenkins.qa.qed.ctct.io/) and follows the [Rise versioning strategy](development/versioning). To build a new release, open the [Jenkins Rise release job](https://jenkins.qa.qed.ctct.io/job/rise/job/rise-release), select the branch to build from, give it a tag and run a build. When building from main, you should always be building a release candidate (`-rc.X` suffix) and you should not push this directly to the production container registry.
 
 ![Rise Release: build the adapter](/img/rise-adapter/build-from-main.png)
 
@@ -68,7 +68,7 @@ helm cm-push "APP-$version.tgz" rise-prod
 ## Deploying
 
 :::info
-Deployments introduce change and instability into a system. It is critical that during the time of a deployment to be vigilent and observe the state of the application during the deployment. See the [monitoring](monitor) instructions for more details.
+Deployments introduce change and instability into a system. It is critical that during the time of a deployment to be vigilent and observe the state of the application during the deployment. See the [monitoring](observability/monitor) instructions for more details.
 :::
 
 ### QA

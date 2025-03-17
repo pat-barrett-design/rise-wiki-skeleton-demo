@@ -1,6 +1,6 @@
 ---
 title: Versioning
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 Rise follows [semantic versioning](https://semver.org/spec/v2.0.0-rc.1.html) using release candidates. Releases are generally cut from the `main` development branch unless a patch is required. Patches are typically cut from special release branches to avoid having unexpected changes leak into the build.
@@ -9,10 +9,10 @@ While general development is progressing, release candidates are built using the
 
 ![Release candidates](/img/overview/release-candidates.png)
 
-When a stable build is ready with all required functionality, a release tag is created by retagging the stable release candidate.
+When a stable build is ready with all required functionality, a release tag is created by re-tagging the stable release candidate.
 
 :::tip
-Releases should be a retag of a tested stable release candidate instead of a rebuild. This ensures that the executable that was tested is the one that gets deployed and no dependencies slip during the build process.
+Releases should be a re-tag of a tested stable release candidate instead of a rebuild. This ensures that the executable that was tested is the one that gets deployed and no dependencies slip during the build process.
 :::
 
 After a release is created, main should continue to progress with new commits and new versions. In general, the next release should be a minor version bump unless a breaking change is planned.

@@ -1,6 +1,6 @@
 ---
 title: Local Development
-sidebar_position: 1
+sidebar_position: 2
 ---
 
 How to run [rise-ui](../rise-ui/index.md), [rise-gateway](../rise-gateway/index.md), and [rise-adapter](../rise-adapter/index.md) for local development.

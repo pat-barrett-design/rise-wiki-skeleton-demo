@@ -48,16 +48,33 @@ The above structure would create a page that shows up at `/email` you can learn 
 Here is the proper structure when creating a new feature package in `lib/features`
 
 ```
-newFeature/
+[new-feature]/
   index.ts
   ...other config files
   src/
-    components/
-    utils/
-    store/
-    types/
-    [NewFeature]Page.tsx
+    shared/
+      components/
+      utils/
+      types/
+    [new-feature]/
+      components/
+      utils/
+      types/
+      store/
+      [NewFeature]Page.tsx
 ```
+
+**shared**
+
+Folder that contains shared components/utils/types that multiple of your pages will need
+
+**[new-feature]**
+:::note
+
+We are using **kebab-case** for folder names
+
+:::
+Folder that represents a page in your feature.
 
 **components**
 

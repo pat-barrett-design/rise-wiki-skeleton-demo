@@ -16,6 +16,17 @@ interface MyType {
 }
 ```
 
+Always use type when defining primitive types
+
+```tsx
+type FavoriteFood =
+  | 'Pizza'
+  | 'Burger'
+  | 'Pasta'
+  | 'Taco'
+  | 'Sushi';
+```
+
 ### Functions
 
 Use arrow functions instead of `function` keyword

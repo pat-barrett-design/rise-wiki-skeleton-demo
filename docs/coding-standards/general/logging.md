@@ -38,7 +38,7 @@ Log messages give us critical insight into the state and operation of a running 
 In general, logs should follow the following format. The numbers below the message correlate to the notes in the table below.
 
 ```
-<action>. Parameters: x=${x}, y=${y}. Reason: ${e}.
+<action>. Parameters: x=${x}, y=${y}. Reason: ${e}
    ^    ^     ^     ^  ^    ^       ^   ^
    |    |     |     |  |    |       |   |
    1    2     3     4  5    6       7   8
@@ -53,18 +53,45 @@ In general, logs should follow the following format. The numbers below the messa
 | 5 | Each parameter is a key-value pair connected with an equals sign `=`. The value must be in a string format and should be in quotes if it contains text that would interfere with the log's format such as periods, commas, spaces or colons. |
 | 6 | Each parameter needs to be separated by a comma and a space to indicate the end of one parameter and the beingging of another. The addition of a space makes it easier for human readability when quickly scanning logs. |
 | 7 | The parameters section must end with a period to indicate the end of the parameter list. |
-| 8 | _(Required for errors)_ The reason section details a more specific reason for this log statement. This is generally used for error logs, but could be used for any log level. For error logs, this should be the error message without a stack trace (stack traces make the log message very hard to decipher). Similarly to the parameters section, the section header ends with a colon and the error message is followed with a period. |
+| 8 | _(Required for errors)_ The reason section details a more specific reason for this log statement. This is generally used for error logs, but could be used for any log level. For error logs, this should be the error message without a stack trace (stack traces make the log message very hard to decipher). Similarly to the parameters section, the section header ends with a colon. |
 
 
-### Example
+### Logging examples
 
+The following examples demonstrate logs with consistency that follow the convention
+
+**Info**
+
+_Java_
+```java
+LOG.infov("Sending HTTP proxy request. Parameters: method={0}, url={1}", method.toString(), url);
+```
+
+_JavaScript_
+```javascript
+logger.info(`Sending HTTP request. Parameters: method=${method}, url=${url}`);
+```
+
+**Warn**
+
+_Java_
+```java
+LOG.warn("Unable to get account id. Reason: X-Account-Id header is not present");
+```
+
+_JavaScript_
+```javascript
+logger.warn(`Ignoring invalid shell request. Parameters: appId=${appId}, pageId=${pageId}`);
+```
+
+**Error**
+
+_Java_
 ```java
 LOG.errorv("Failed to unsubscribe contact. Parameters: contactId={0}. Reason: {1}", contactId, e.getMessage());
 ```
 
-## Error Catching
-
-Keep try/catch blocks tight.
-
-We should be able to tell which line failed because only one "risky" operation should take place per try/catch.
-
+_JavaScript_
+```javascript
+logger.error(`Failed to parse website from account data. Parameters: website=${website}`);
+```

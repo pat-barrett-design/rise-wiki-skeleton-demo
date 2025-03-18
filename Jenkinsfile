@@ -33,7 +33,7 @@ pipeline {
       steps {
         script {
           git.setupGlobalConfig()
-          withCredentials([usernamePassword(credentialsId: 'buildmaster-github-api-token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
+          withCredentials([usernamePassword(credentialsId: 'buildmaster-github-api-user', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_PASS')]) {
             sh 'npm run deploy'
           }
         }

@@ -15,6 +15,8 @@ const config: Config = {
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/pages/rise/rise-wiki/',
 
+  staticDirectories: ['static'],
+
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'rise', // Usually your GitHub org/user name.

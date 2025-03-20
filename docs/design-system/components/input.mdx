@@ -24,8 +24,8 @@ import { getCommonProp } from '@utils/getCommonProp';
 export const propsData = [
   {
     name: 'variant',
-    type: "'sm' | 'md'",
-    defaultValue: 'sm',
+    type: "'md' | 'lg'",
+    defaultValue: 'md',
     description: 'The height of the input.',
   },
   getCommonProp('hasError'),
@@ -126,3 +126,17 @@ export const cssVarsData = [
 ];
 
 <CssVarsTable data={cssVarsData} />
+
+## Changelog
+
+<Changelog
+  releases={[
+    {
+      release: '',
+      changes: [
+        'previous `sm` size is now `md`',
+        'previous `md` size is now `lg`',
+      ],
+    },
+  ]}
+/>

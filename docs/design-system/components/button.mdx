@@ -95,15 +95,9 @@ export const propsData = [
   },
   {
     name: 'size',
-    type: "'sm' | 'md'",
+    type: "'xs' | 'sm' | 'md' | 'lg'",
     defaultValue: 'md',
     description: 'The size of the button.',
-  },
-  {
-    name: 'hasIconOnly',
-    type: 'boolean',
-    defaultValue: false,
-    description: 'Indicate if the content consists of only an icon.',
   },
   getCommonProp('asChild'),
   getCommonProp('style'),
@@ -182,3 +176,20 @@ export const cssVarsData = [
 ];
 
 <CssVarsTable data={cssVarsData} />
+
+## Changelog
+
+<Changelog
+  releases={[
+    {
+      release: '',
+      changes: [
+        'previous `sm` size is now `md`',
+        'previous `md` size is now `lg`',
+        'add new `xs` and `sm` sizes',
+        'default size is still `md`, which was previously `sm`',
+        'remove `hasIconOnly` prop in favor of new [IconOnlyButton](./icononlybutton) component',
+      ],
+    },
+  ]}
+/>

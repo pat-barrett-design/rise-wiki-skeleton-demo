@@ -6,7 +6,7 @@ title: Overview
   A Library of React components that encapsulate our design language in code.
 </Summary>
 
-The rise design system is a collection of components that are the building blocks to **kickstart development** of your application interface, reducing development time and effort by providing the scaffolding and boilerplate that often comes with spinning up a new UI (think buttons, inputs, tables, etc).
+The Rise design system is a collection of components that are the building blocks to **kickstart development** of your application interface, reducing development time and effort by providing the scaffolding and boilerplate that often comes with spinning up a new UI (think buttons, inputs, tables, etc).
 
 The consistency that comes with using a common, shared set of UI components across our products helps to create a **solid, reliable user experience** for our customers. This includes a defined color palette, typography system, consistent sizing and spacing, and more. Our components are also built with accessibility in mind, incorporating keyboard and screen-reader friendly features.
 

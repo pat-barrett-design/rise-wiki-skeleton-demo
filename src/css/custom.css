@@ -159,6 +159,12 @@ em {
   @apply dark:text-zinc-300;
 }
 
+hr {
+  @apply mt-8 h-px;
+  @apply bg-[linear-gradient(to_right,white,theme('colors.gray.200')_15%,theme('colors.gray.200')_85%,white)];
+  @apply dark:bg-[linear-gradient(to_right,#1c1a1d,theme('colors.neutral.700')_15%,theme('colors.neutral.700')_85%,#1c1a1d)];
+}
+
 .table-of-contents code {
   font-family: inherit;
   background: none;

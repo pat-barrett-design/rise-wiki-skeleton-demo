@@ -65,6 +65,8 @@ The root Select component does not have any unique props.
   />
 </List>
 
+---
+
 #### <Codename>SelectTrigger</Codename>
 
 import { getCommonProp } from '@utils/getCommonProp';
@@ -73,8 +75,8 @@ import { getCommonProp } from '@utils/getCommonProp';
   data={[
     {
       name: 'variant',
-      type: "'sm' | 'md'",
-      defaultValue: 'sm',
+      type: "'md' | 'lg'",
+      defaultValue: 'md',
       description: 'The size of the trigger button.',
     },
     getCommonProp('hasError'),
@@ -111,6 +113,8 @@ export const triggerCssVarsData = [
 
 <CssVarsTable data={triggerCssVarsData} />
 
+---
+
 #### <Codename>SelectValue</Codename>
 
 <PropsTable
@@ -123,6 +127,8 @@ export const triggerCssVarsData = [
     getCommonProp('asChild'),
   ]}
 />
+
+---
 
 #### <Codename>SelectContent</Codename>
 
@@ -196,13 +202,19 @@ export const contentCssVarsData = [
 
 <CssVarsTable data={contentCssVarsData} />
 
+---
+
 #### <Codename>SelectGroup</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
 
+---
+
 #### <Codename>SelectLabel</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
+
+---
 
 #### <Codename>SelectItem</Codename>
 
@@ -225,6 +237,32 @@ export const contentCssVarsData = [
   ]}
 />
 
+---
+
 #### <Codename>SelectSeparator</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
+
+## Changelog
+
+<Changelog
+  releases={[
+    {
+      release: '',
+      changes: [
+        <>
+          <Codename>SelectTrigger</Codename>: previous <code>sm</code> size is
+          now <code>md</code>
+        </>,
+        <>
+          <Codename>SelectTrigger</Codename>: previous <code>md</code> size is
+          now <code>lg</code>
+        </>,
+        <>
+          <Codename>SelectTrigger</Codename>: default variant is now{' '}
+          <code>md</code>
+        </>,
+      ],
+    },
+  ]}
+/>

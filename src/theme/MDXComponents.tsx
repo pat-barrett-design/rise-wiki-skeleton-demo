@@ -1,5 +1,6 @@
 import MDXComponents from '@theme-original/MDXComponents';
 
+import { Changelog } from '@ctct-theme/Changelog';
 import { Codename } from '@ctct-theme/Codename';
 import { CssVarsTable } from '@ctct-theme/CssVarsTable';
 import { Exhibit } from '@ctct-theme/Exhibit';
@@ -23,6 +24,7 @@ import {
 export default {
   ...MDXComponents,
   BulletedList,
+  Changelog,
   Codename,
   CssVarsTable,
   Exhibit,

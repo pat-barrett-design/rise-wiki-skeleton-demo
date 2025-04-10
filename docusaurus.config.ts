@@ -110,6 +110,11 @@ const config: Config = {
             },
             {
               type: 'doc',
+              label: 'FEKit to Rise',
+              docId: 'design-system/getting-started/fekit-to-rise',
+            },
+            {
+              type: 'doc',
               label: 'Components',
               docId: 'design-system/components',
             },

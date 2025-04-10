@@ -102,7 +102,7 @@ Breaking it down, we should support `filter`, `page`, `sort`, and `query`()
 
 ```
 {
-  data: T[];
+  data: T;
   cursors?: {
     self?: string;
     next?: string;
@@ -116,7 +116,7 @@ All successful responses should be in the [AdapterSuccessResponse](https://githu
 
 **data**
 
-Array of your returned data. The generic type should match a DTO in the project. See [DTO Best Practices](dto) for more information.
+Your returned data. List endpoints should return an array. The generic type should match a DTO in the project. See [DTO Best Practices](dto) for more information.
 
 **cursors**
 

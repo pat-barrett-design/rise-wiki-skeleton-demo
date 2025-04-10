@@ -1,6 +1,6 @@
 ---
-title: FEKit to Rise Conversion Guide
-sidebar_position: 1
+title: FEKit to Rise
+sidebar_position: 3
 ---
 
 This guide is intended as an example of what to expect when transitioning FEKit code to Rise. To set the foundation, FEKit is a Design system that includes a comprehensive set of standards, documentation, re-usable components and more importantly design principles that dictated its limitations. Unlike FEKit, Rise is an utility-first framework that provides low-level utility classes to style your elements. It also contains a flexible Design System that combines a re-usable set of components using the utility framework.

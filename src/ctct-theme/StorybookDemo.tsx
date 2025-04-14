@@ -53,7 +53,7 @@ function MinusIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 const STORYBOOK_URL =
-  'https://rise-storybook.qa.qed.ctct.io/iframe.html?viewMode=story&id=';
+  'https://rise-storybook.qa.rise.ctct.io/iframe.html?viewMode=story&id=';
 
 const StorybookDemo = ({
   storyId,

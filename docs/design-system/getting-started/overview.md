@@ -21,7 +21,7 @@ We use [Tailwind CSS](https://tailwindcss.com/) for styling. You'll see that all
 
 ## What Next?
 
-To get started on using the library, check out our comprehensive [component docs](../components/), which includes **API references and usage guidelines**. Head over to our Storybook to find examples of our [components in action](https://rise-storybook.qa.qed.ctct.io/?path=/docs/components-accordion--docs).
+To get started on using the library, check out our comprehensive [component docs](../components/), which includes **API references and usage guidelines**. Head over to our Storybook to find examples of our [components in action](https://rise-storybook.qa.rise.ctct.io/?path=/docs/components-accordion--docs).
 
 Need to **tweak component styling** beyond what we provide via props? See our guide to [Theming](./theming) for information on customizations, overrides, and other styling options.
 

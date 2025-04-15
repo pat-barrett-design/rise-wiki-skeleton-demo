@@ -1,5 +1,5 @@
 ---
-title: "@ctct/data-query"
+title: '@ctct/data-query'
 ---
 
 ## Description
@@ -71,7 +71,8 @@ mutate({ myConnectionObject });
 ```tsx
 const retrieveDemo = async (queryProp: string) => {
   try {
-    const { data } = await restClient.get<Demo>(`/v2/demo/${queryProp}`);
+    const client = await getClient();
+    const { data } = await client.get<Demo>(`/v2/demo/${queryProp}`);
     return data;
   } catch (e) {
     handleApiError(e, `GET /v2/demo/${accountId}`, queryProp);
@@ -109,7 +110,8 @@ From there you can go down your list and add your newly created functions. Any f
 ```tsx
 const accounts = {
   retrieve,
-  plan: {
+  list,
+  plans: {
     retrieve: retrievePlan,
   },
 };
@@ -123,30 +125,78 @@ All services will use the shared `RestClient` for calling `axios`. Your request 
 
 All errors should be handled with the helper `handleApiError`. You should still throw the error afterwards so the query can receive that information.
 
-### How to build a Query
+### How to build a query
+
+In this project we use [@lukemorales/query-key-factory](https://github.com/lukemorales/query-key-factory/blob/main/README.md) to organize our queries. This helps to automatically build query keys for us and make our queries reusable on the server and client.
+
+#### Creating query keys
+
+You will want to recreate the export object you created in the api step.
+
+```ts
+const accounts = createQueryKeys('accounts', {
+  retrieve: (accountId: number) => ({
+    queryKey: [accountId],
+    queryFn: () => api.accounts.retrieve(accountId),
+  }),
+  list: {
+    queryKey: null,
+    queryFn: () => api.accounts.list(),
+  },
+  plans: {
+    queryKey: null,
+    contextQueries: {
+      retrieve: (accountId: number) => ({
+        queryKey: [accountId],
+        queryFn: () => api.accounts.plans.retrieve(accountId),
+      }),
+    },
+  },
+}
+```
+
+**queryKey**
+
+This key is what helps the Query Client determine if the data is stale or not. You need to include any parameters you are passing to the `queryFn`. If your `queryFn` does not take in any parameters you can set the query up as an object instead of a function and set the `queryKey` to `null`.
+
+**queryFn**
+
+This is the function that the query will call. It comes from the `api` object.
+
+**contextQueries**
+
+This is used to created nested keys. In the above example for `accounts.plans._ctx.retrieve(123)` you would have the `queryKey` `[accounts, plans, retrieve, accountId]`
+
+:::note
+You use `._ctx` to nest into the `contextQueries` of a query
+:::
+
+### How to build a query hook
 
 For a full list of options click [here](https://tanstack.com/query/latest/docs/framework/react/reference/useQuery)
 
-Every query we build will include the following options.
+Every query we build will pull in the query object we built above and also pass in opts.
 
-```ts
+```tsx
 const useRetrieveDemo = (queryProp: string, opts?: object) =>
   useQuery({
-    queryKey: ['api.demo.retrieve', queryProp],
-    queryFn: () => api.demo.retrieve.then((res) => res),
+    ...query.demo.retrieve(queryProp)
     ...opts,
   });
 ```
+
+**opts**
+
+An optional parameter so a consumer can pass along additional options to customize the query further
 
 #### Naming
 
 Each query will start with the `use` prefix to denote that it is a hook. The subsequent nouns should follow the api object naming patterns
 
 ```tsx
-const useRetrieveAccountLogo = (accountId?: number, opts?: object) =>
+const useRetrieveAccountPlan = (accountId?: number, opts?: object) =>
   useQuery({
-    queryKey: ['api.accounts.logo.retrieve', accountId],
-    queryFn: () => api.accounts.logo.retrieve(accountId).then((res) => res),
+    ...query.accounts.plans._ctx.retrieve(accountId)
     ...opts,
   });
 ```
@@ -156,8 +206,7 @@ Queries that call api functions that end in `retrieve` should be singular
 ```tsx
 const useRetrieveAccount = (accountId?: number, opts?: object) =>
   useQuery({
-    queryKey: ['api.accounts.retrieve', accountId],
-    queryFn: () => api.accounts.retrieve(accountId).then((res) => res),
+    ...query.accounts.retrieve(accountId)
     ...opts,
   });
 ```
@@ -167,25 +216,12 @@ Queries that call api functions that end in `list` should be plural
 ```tsx
 const useListAccounts = (opts?: object) =>
   useQuery({
-    queryKey: ['api.accounts.list'],
-    queryFn: () => api.accounts.list().then((res) => res),
+    ...query.accounts.list
     ...opts,
   });
 ```
 
-**queryKey**
-
-This key is what helps the Query Client determine if the data is stale or not. The first string is a unique key. It should match the name of the `queryFn`. You also need to include any parameters you are passing to the `queryFn`.
-
-**queryFn**
-
-This is the function that the query will call. It comes from the `api` object.
-
-**opts**
-
-An optional parameter so a consumer can pass along additional options to customize the query further
-
-### How to build a Mutation
+### How to build a mutation hook
 
 For a full list of options click [here](https://tanstack.com/query/latest/docs/framework/react/reference/useMutation)
 
@@ -194,25 +230,12 @@ Every mutation we build will include the following options.
 ```ts
 const useUpdateDemo = (opts?: object) =>
   useMutation({
-    mutationFn: (mutationProp: object) => api.demo.update(mutationProp).then((res) => res),
+    mutationFn: (mutationProp: object) =>
+      api.demo.update(mutationProp).then((res) => res),
     onSuccess: () =>
       queryClient.invalidateQueries({
-        queryKey: ['api.demo.retrieve'],
+        queryKey: query.demo.retrieve._def,
       }),
-    ...opts,
-  });
-```
-
-#### Naming
-
-Each mutation will start with the `use` prefix to denote that it is a hook. Next should be the CRUD verb at the end of the api object. The subsequent nouns should follow the api object naming patterns
-
-```tsx
-const useUpdateAccountLogo = (opts?: object) =>
-  useMutation({
-    mutationFn: ({ updatedLogo, accountId }: { updatedLogo: Logo; accountId?: number }) =>
-      api.accounts.logo.update(updatedLogo, accountId).then((res) => res),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['api.accounts.logo.retrieve'] }),
     ...opts,
   });
 ```
@@ -223,11 +246,38 @@ This is the function that the mutation will call.
 
 **onSuccess**
 
-This function runs whenever your query succeeds. We use this to invalidate related queries. In this example we are creating something new so we are invalidating the listing of those objects to force a refetch the next time that query is called.
+This function runs whenever your query succeeds. We use this to invalidate related queries. In this example we are creating something new so we are invalidating the listing of those objects to force a refetch the next time that query is called. We pull the query keys from the query object we created earlier. In this example we would be invalidating the `queryKey` `[demo, retrieve]` which would invalidate any query that has a `queryKey` starting with those two strings.
+
+:::note
+In this example we use `._def` to access the key definition for the query. If you were to want to invalidate a specific query including the params you would need to use `query.demo.retrieve(mutationProp).queryKey`
+:::
 
 **opts**
 
 An optional parameter so a consumer can pass along additional options to customize the mutation further
+
+#### Naming
+
+Each mutation will start with the `use` prefix to denote that it is a hook. Next should be the CRUD verb at the end of the api object. The subsequent nouns should follow the api object naming patterns
+
+```tsx
+const useUpdateAccount = (opts?: object) =>
+  useMutation({
+    mutationFn: ({
+      updatedAccount,
+    }: {
+      updatedAccount: Account;
+    }) => api.accounts.update(updatedAccount),
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: query.accounts.retrieve._def,
+      }),
+      queryClient.invalidateQueries({
+        queryKey: query.accounts.list._def,
+      }),
+    ...opts,
+  });
+```
 
 ### Adding types
 
@@ -239,8 +289,8 @@ Featuring example code for the `useAccount` query
 
 1. Create a new file in `/src/services` named after the new service you are creating.
 
-```ts
-accounts.ts;
+```
+accounts.ts
 ```
 
 2. Create a function that does your api call. This function should be named in accordance with our [naming standards](#naming).
@@ -275,26 +325,56 @@ const api = {
 };
 ```
 
-5. Create a new file in `/src/queries` with the same name as your service file.
+5. Determine if your new hook should be a Query or a Mutation. A good rule of thumb is if you are fetching data it is a Query and if you are changing data it is a Mutation. If it is a hook continue the steps. If it is a mutation you can skip to step 10.
 
-```ts
-accounts.ts;
+6. Create a new file in `/src/queries` with the same name as your service file.
+
+```
+accounts.ts
 ```
 
-6. Determine if your new hook should be a Query or a Mutation. A good rule of thumb is if you are fetching data it is a Query and if you are changing data it is a Mutation.
-
-7. Create your hook wrapper. The name should go along with our [naming standards](#naming-1). You should also always allow an optional `opts` parameter so consumers can add additional customization to the hook.
+7. Create a queryKey object that matches the layout of your export.
 
 ```ts
+const accounts = createQueryKeys('accounts', {
+  retrieve: (accountId: number) => ({
+    queryKey: [accountId],
+    queryFn: () => api.accounts.retrieve(accountId),
+  }),
+}
+```
+
+8. At the bottom of the file export your newly created query key object
+
+```ts
+export { accounts };
+```
+
+9. In the `/query.ts` file add your newly created hook object.
+
+```ts
+import { accounts } from './queries';
+
+const query = mergeQueryKeys(accounts);
+```
+
+10. Create a new file in `/src/hooks` with the same name as your service file.
+
+```
+accounts.ts
+```
+
+11. Create your hook wrapper. The name should go along with our [naming standards](#naming-1). You should also always allow an optional `opts` parameter so consumers can add additional customization to the hook.
+
+```tsx
 const useRetreiveAccount = (accountId?: number, opts?: object) =>
   useQuery({
-    queryKey: ['api.accounts.retrieve', accountId],
-    queryFn: () => api.accounts.retrieve(accountId).then((res) => res),
+    ...query.accounts.retrieve(accountId),
     ...opts,
   });
 ```
 
-8. At the bottom of your file make sure to export your newly created hook
+12. At the bottom of your file make sure to export your newly created hook
 
 ```ts
 export { useRetrieveAccount };

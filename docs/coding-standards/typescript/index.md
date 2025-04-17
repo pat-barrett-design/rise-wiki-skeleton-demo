@@ -19,12 +19,7 @@ interface MyType {
 Always use type when defining primitive types
 
 ```tsx
-type FavoriteFood =
-  | 'Pizza'
-  | 'Burger'
-  | 'Pasta'
-  | 'Taco'
-  | 'Sushi';
+type FavoriteFood = 'Pizza' | 'Burger' | 'Pasta' | 'Taco' | 'Sushi';
 ```
 
 ### Functions
@@ -126,6 +121,34 @@ const WelcomePage = () => {
     </div>
   );
 };
+```
+
+### Props
+
+Order props by level of requirement
+
+1. Required
+2. Optional
+3. Optional with default value
+
+```tsx
+const MyComponent = ({
+  requiredProp,
+  optionalProp,
+  optionalDefault = 'optional',
+}: {
+  requiredProp: string;
+  optionalProp?: string;
+  optionalDefault?: string;
+}) => {};
+```
+
+When using boolean props with defaults the default should always be false.
+
+```tsx
+const MyComponent = ({ shouldHide = false }: { shouldHide?: boolean }) => {};
+
+<MyComponent shouldHide />;
 ```
 
 ### Importing and Exporting

@@ -50,13 +50,13 @@ title: Alert
 ## Usage Guidelines
 
 export const dos = [
-  'Advise the user that they should be aware of, or address something related to their current context.',
-  'Educate the user about new or unused feature, or information related to their current context.',
-  'In combination with form validation to help users remedy errors.',
+  'Present important messages to users that will remain visible always or until interacted with or dismissed.',
+  'In combination with form validation or contextual issues to help users remedy errors.',
+  'For global or system-wide announcements like outages, offers or updates (banner only).',
 ];
 
 export const donts = [
-  "If you are immediately confirming a user's action to the user, remaining in the same view, use a toast instead.",
+  "For transient, action-triggered notifications like success messages or temporary updates that don’t require persistent display, use a Toast instead.",
 ];
 
 <Guidelines dos={dos} donts={donts} />
@@ -65,10 +65,11 @@ export const donts = [
 
 <BulletedList
   items={[
-    '**Info:** Data that has a neutral meaning.',
-    '**Success:** Indicates that something is in a good state and has a positive meaning.',
-    '**Warning:** Indicates that something requires action and has a slightly negative meaning.',
-    '**Error:** Indicates a problem and has a negative meaning.',
+    '**Main:** Informational alert',
+    '**Light:** Informational alert only used as a card alert for less crucial messages',
+    '**Success:** Affirmitive alert',
+    '**Warning:** Potentially destructive, crucial alerts',
+    '**Error:** Destructive alerts',
   ]}
 />
 
@@ -76,6 +77,7 @@ export const donts = [
 
 <BulletedList
   items={[
+    'Alerts can be dismissible or non-dismissible, depending on the importance of the message and action needed.',
     'A dismissed alert can reappear if an action or system event reproduces it.',
   ]}
 />
@@ -84,18 +86,9 @@ export const donts = [
 
 <BulletedList
   items={[
-    'All content should be short, actionable and use a clear language.',
+    'All content should be short, actionable and use clear language.',
     '**Title:** Be brief and keep it in a single line.',
-  ]}
-/>
-
-### Message
-
-<BulletedList
-  items={[
-    'Provide next steps or more information that could provide detail of the alert and what was explained in the title. ',
-    'Avoid paraphrasing the title. ',
-    'Two or one sentence if possible.',
+    'Provide next steps when applicable, especially relating to the CTA(s).',
   ]}
 />
 
@@ -104,8 +97,6 @@ export const donts = [
 <BulletedList
   items={[
     'Up to two actions at a time.',
-    'Primary action uses Alpha Link button - Primary.',
-    'Secondary action uses Alpha Link button - Secondary. ',
   ]}
 />
 
@@ -127,9 +118,82 @@ export const donts = [
 
 <BulletedList
   items={[
-    'If multiple alerts are in the same location, arrange them in order of severity, from most to least severe.',
-    'Try to avoid using multiple alerts whenever possible. If they are necessary, make sure each alert is placed within the relevant context of its associated content..',
+    'If multiple alerts are in the same experience, arrange them in order of severity, from most (top) to least severe (below).',
+    'Try to avoid using multiple alerts whenever possible. If they are necessary, make sure each alert is placed within the relevant context of its associated content.',
   ]}
+/>
+
+## Use Case Examples
+
+#Alert Banner: Global Messages
+
+<BulletedList
+  items={[
+    '**Critical System Outages or Failures:** Notify users of significant disruptions.',
+    '**Time-Sensitive Actions Required:** Alert users to actions they must take within a specific timeframe to avoid an interrupted experience.',
+    '**Major Plan/Feature Changes:** Announce significant updates impact all users (e.g. platform migrations like 3GE).',
+  ]}
+
+<Exhibit heading="Global Banner Examples">
+  ![Global Banner Use Case Examples](/img/components/alert/banners.svg)
+</Exhibit>
+
+#Alert Card: Inline Messages
+'**1. Error or Warning Messages:** Use to notify users of issues related to a specific page or section.',
+'Examples:',
+<BulletedList
+  items={[
+    'A form submission returns multiple field errors',
+    'The system fails to load or retrieve data for the section.',
+  ]}
+'Behavior:',
+<BulletedList
+  items={[
+    'Appears on page load or after a user action (e.g. form submission)',
+    'Clearly indicates what went wrong and, if possible, how to fix it.',
+  ]}
+
+<Exhibit heading="Inline Error and Warning Alert Examples">
+  ![Global Banner Use Case Examples](/img/components/alert/inline_errors.jpg)
+</Exhibit>
+
+'**2. Informational / New Feature Messages:** Use to draw attention to helpful tips, important recommendations, or new capabilities within the product.',
+'Examples:',
+<BulletedList
+  items={[
+    'A tip that improves how the user completes a task',
+    'A message encouraging an upgrade to access a feature',
+    'Announcement of a new capability or change in functionality'
+  ]}
+'Behavior:',
+<BulletedList
+  items={[
+    'Should stand out more than regular content but not as prominently as a modal or global banner',
+    'May include icons, links, or calls to action',
+    'Should be dismissible if it's not a persistent message',
+  ]}
+<Exhibit heading="Inline Info/New Feature Alert Examples">
+  ![Inline Info/New Use Case Examples](/img/components/alert/inline_infoandnew.jpg)
+</Exhibit>
+
+'**3. Success Messages:**  Use to confirm when an action related to the current section or page has completed successfully.',
+'Examples:',
+<BulletedList
+  items={[
+    'Data was saved during a multi-step flow',
+    'Information was successfully retrieved or updated',
+  ]}
+'Behavior:',
+<BulletedList
+  items={[
+    'Should be shown in context, close to the related content or form',
+    'Should be a success message you want to be more prominent than a temporary success toast. ',
+    'Should be dismissible if it's not a persistent message',
+  ]}
+<Exhibit heading="Inline Success Alert Examples">
+  ![Inline Success Use Case Examples](/img/components/alert/inline_success.jpg)
+</Exhibit>
+
 />
 
 ## Accessibility

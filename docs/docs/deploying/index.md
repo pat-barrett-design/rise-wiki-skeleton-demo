@@ -75,7 +75,7 @@ Next, go to the `rise-services` job in [ArgoCD](https://argocd.stage.rise.ctct.i
 
 ![Rise Deploy: refresh rise services](/img/deploy/argo-services.png)
 
-The final step is to sync the ArgoCD deployment for the [`rise-ui-svc` deployment](https://argocd.stage.rise.ctct.io/applications/rise-ui-svc). The job should say "Out of sync" at this point. You now just need to click "Sync" to actually deploy the new version.
+The final step is to sync the ArgoCD deployment for the [`rise-ui` deployment](https://argocd.stage.rise.ctct.io/applications/rise-ui). The job should say "Out of sync" at this point. You now just need to click "Sync" to actually deploy the new version.
 
 ![Rise Deploy: sync the application](/img/deploy/argo-rise-ui.png)
 

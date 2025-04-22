@@ -88,7 +88,9 @@ Next, we can run these commands in that directory to setup authentication.
 You will need the Azure CLI installed to run the next ste of commands. You can install it directly with brew using the following command.
 
 ```bash
-brew update && brew install azure-cli
+brew update
+brew install azure-cli
+brew install Azure/kubelogin/kubelogin
 ```
 :::
 

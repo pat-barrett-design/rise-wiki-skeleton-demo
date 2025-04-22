@@ -28,28 +28,28 @@ contexts:
   - context:
       cluster: eks-prod-rise.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-prod-rise
+    name: ctct-rise-prod
   - context:
       cluster: eks-prod-tools.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-prod-tools
+    name: ctct-tools-prod
   - context:
       cluster: eks-qa-rise.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-qa-rise
+    name: ctct-rise-qa
   - context:
       cluster: eks-qa-tools.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-qa-tools
+    name: ctct-tools-qa
   - context:
       cluster: eks-stage-rise.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-stage-rise
+    name: ctct-rise-stage
   - context:
       cluster: eks-stage-tools.us-east-1.eksctl.io
       user: ctct-azure-user
-    name: ctct-stage-tools
-current-context: ctct-qa-rise
+    name: ctct-tools-stage
+current-context: ctct-rise-qa
 kind: Config
 preferences: {}
 users:

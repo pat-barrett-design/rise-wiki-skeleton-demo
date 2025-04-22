@@ -35,7 +35,7 @@ To deploy a release to stage (L1), launch the [Rise deploy job](https://jenkins.
 
 ![Rise Deploy: deploying the adapter to QA](/img/deploy/deploy-to-qa.png)
 
-The QA environment is setup to automatically sync with ArgoCD so the deploy will be available after the pipeline is complete. To see the running instance, checkout the [ArgoCD rise adapter deployment](https://argocd.qa.tools.ctct.io/applications)
+The QA environment is setup to automatically sync with ArgoCD so the deploy will be available after the pipeline is complete. To see the running instance, checkout the [ArgoCD rise adapter deployment](https://argocd.qa.rise.ctct.io/applications)
 
 
 ### Stage & Production
@@ -47,10 +47,10 @@ Here are the important links:
 
 * Stage
   * [Jenkins](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/)
-  * [Argo](https://argocd.stage.tools.ctct.io/applications)
+  * [Argo](https://argocd.stage.rise.ctct.io/applications)
 * Production
   * [Jenkins](https://jenkins.prod.tools.ctct.io/job/rise/job/rise-deploy/)
-  * [Argo](https://argocd.prod.tools.ctct.io/applications)
+  * [Argo](https://argocd.prod.rise.ctct.io/applications)
 :::
 
 Deploying to production uses the same deployment job as QA except it does not automatically sync so it requires a few extra steps to complete the rollout in ArgoCD.

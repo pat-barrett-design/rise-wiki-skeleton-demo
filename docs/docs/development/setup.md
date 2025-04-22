@@ -84,13 +84,24 @@ We are currently using special, non-CTCT accounts to access the Rise clusters. T
 
 Next, we can run these commands in that directory to setup authentication.
 
-```bash
-set -e
+:::note
+You will need the Azure CLI installed to run the next ste of commands. You can install it directly with brew using the following command.
 
+```bash
+brew update && brew install azure-cli
+```
+:::
+
+When you run the following commands, you will be asked to pick a subscription, select the following
+
+```
+Select subscription/Tenant:  9173e107-2425-4cab-bb85-af79e926065a  9173e107-2425-4cab-bb85-af79e926065a
+```
+
+```bash
 login_to_azure() {
   az login --allow-no-subscriptions \
     --tenant 9173e107-2425-4cab-bb85-af79e926065a
-  # Select subscription/Tenant:  9173e107-2425-4cab-bb85-af79e926065a  9173e107-2425-4cab-bb85-af79e926065a
 }
 
 update_kube_config() {
@@ -98,14 +109,12 @@ update_kube_config() {
   default_kubeconfig_backup="${default_kubeconfig}-bak-$(date +%Y%m%d%H%M%S)"
   new_kube_config='kube-config.yaml'
 
-  # Backup kubeconfig
   echo "creating backup on ${default_kubeconfig_backup}"
   cp "${default_kubeconfig}" "${default_kubeconfig_backup}" || true
 
   export KUBECONFIG=${new_kube_config}:${default_kubeconfig_backup}
   kubectl config view --flatten >"${default_kubeconfig}"
 
-  # Switch to new QA
   kubectl config use-context ctct-qa-rise
   kubectl config set-context --current --namespace rise
 }

@@ -87,7 +87,22 @@ Both the `rise-ui` and `rise-adapter` use a [Blue Green deployment strategy](htt
 
 * [QA rollout dashboard](https://argo-rollouts.qa.rise.ctct.io/rollouts/)
 * [Stage rollout dashboard](https://argo-rollouts.stage.rise.ctct.io/rollouts/)
-* [Production rollout dashboard](https://argo-rollouts.prod.rise.ctct.io/rollouts/)
+* Production rollout dashboard
+
+:::important
+To access the production ArgoCD rollouts dashboard, set your local kubernetes configuration to point to `ctct-rise-prod` and then run the following command to activate the dashboard locally at http://localhost:3100/rollouts/
+
+```sh
+kubectl use-context ctct-rise-prod
+kubectl argo rollouts dashboard
+```
+
+If you do not have this command installed, you can install it with this command
+```sh
+brew install argoproj/tap/kubectl-argo-rollouts
+```
+:::
+
 
 For each application you want to promote, you will need to follow the steps below.
 

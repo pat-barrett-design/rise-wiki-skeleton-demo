@@ -93,7 +93,7 @@ Both the `rise-ui` and `rise-adapter` use a [Blue Green deployment strategy](htt
 To access the production ArgoCD rollouts dashboard, set your local kubernetes configuration to point to `ctct-rise-prod` and then run the following command to activate the dashboard locally at http://localhost:3100/rollouts/
 
 ```sh
-kubectl use-context ctct-rise-prod
+kubectl config use-context ctct-rise-prod
 kubectl argo rollouts dashboard
 ```
 

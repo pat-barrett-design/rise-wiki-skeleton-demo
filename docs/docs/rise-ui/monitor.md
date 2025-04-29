@@ -9,20 +9,16 @@ Rise uses [Grafana](https://grafana.com/) to power monitoring dashboards for obs
 
 ## Dashboards
 
+![Rise monitoring: rise-ui dashboard](/img/rise-ui/grafana-dashboard.png)
+
 ### QA
 
-The Rise UI has a [main dashboard](https://rise-grafana.qa.qed.ctct.io/d/fdzo7fi9zq1a8a/rise-ui) for observing traffic in QA.
-
-![Rise monitoring: rise-ui in QA](/img/rise-ui/grafana-dashboard.png)
+The Rise UI has a [main dashboard](https://grafana.qa.rise.ctct.io/d/rise-ui-dashboard/rise-ui?orgId=1&from=now-1h&to=now&timezone=browser) for observing traffic in QA.
 
 ### Stage
 
-:::warning
-There is currently no stage environment configured for Rise. This is a work in progress. Check back later for updates.
-:::
+The Rise UI has a [main dashboard](https://grafana.stage.rise.ctct.io/d/rise-ui-dashboard/rise-ui?orgId=1&from=now-1h&to=now&timezone=browser) for observing traffic in Stage.
 
 ### Production
 
-The Rise UI has a [main dashboard](https://rise-grafana.prod.rise.ctct.io/d/fdzo7fi9zq1a8a/rise-ui) for observing traffic in production.
-
-![Rise monitoring: rise-ui in QA](/img/rise-ui/grafana-dashboard.png)
+The Rise UI has a [main dashboard](https://grafana.stage.rise.ctct.io/d/rise-ui-dashboard/rise-ui?orgId=1&from=now-1h&to=now&timezone=browser) for observing traffic in production.

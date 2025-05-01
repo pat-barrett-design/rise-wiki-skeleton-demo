@@ -25,29 +25,35 @@ Deployments introduce change and instability into a system. It is critical that 
 
 Deploying
 
-### QA
+### QA and Stage
+
+:::important
+Here are the important links:
+* QA
+  * [Jenkins](https://jenkins.qa.tools.ctct.io/job/rise/job/rise-deploy/)
+  * [Argo](https://argocd.qa.rise.ctct.io/applications)
+* Stage
+  * [Jenkins](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/)
+  * [Argo](https://argocd.stage.rise.ctct.io/applications)
+:::
 
 :::tip
 QA will deploy automatically on merge to main so you should rarely need to use this section
 :::
 
-To deploy a release to stage (L1), launch the [Rise deploy job](https://jenkins.qa.tools.ctct.io/job/rise/job/rise-deploy/) selecting the app you wish to deploy as the `project`, and your desired version as the `version`.
+To deploy a release to stage or qa, launch the [Rise deploy job](https://jenkins.qa.tools.ctct.io/job/rise/job/rise-deploy/) selecting the app you wish to deploy as the `project`, and your desired version as the `version`. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
 
 ![Rise Deploy: deploying the adapter to QA](/img/deploy/deploy-to-qa.png)
 
-The QA environment is setup to automatically sync with ArgoCD so the deploy will be available after the pipeline is complete. To see the running instance, checkout the [ArgoCD rise adapter deployment](https://argocd.qa.rise.ctct.io/applications)
+The QA and Stage environment are setup to automatically sync with ArgoCD so the deploy will be available after the pipeline is complete. To see the running instance, checkout the [QA ArgoCD rise adapter deployment](https://argocd.qa.rise.ctct.io/applications) or the [Stage ArgoCD rise adapter deployment](https://argocd.stage.rise.ctct.io/applications)
 
 
-### Stage & Production
+### Production
 
 Deploying to stage and production uses the same process with different links. Before deploying to production, release deploys are
 
 :::important
 Here are the important links:
-
-* Stage
-  * [Jenkins](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/)
-  * [Argo](https://argocd.stage.rise.ctct.io/applications)
 * Production
   * [Jenkins](https://jenkins.prod.tools.ctct.io/job/rise/job/rise-deploy/)
   * [Argo](https://argocd.prod.rise.ctct.io/applications)
@@ -63,19 +69,13 @@ Follow these steps in order to achieve the smallest amount of down time.
 
 #### Running the deploy job
 
-:::important
-All of the links in this guide point to stage URLs. You can substitute the link in the environment to be `prod` instead of `stage` to deploy to production. The steps are the same in both cases
-:::
+Start by deploying the target version using the [Jenkins deploy job](https://jenkins.prod.tools.ctct.io/job/rise/job/rise-deploy/). Set the project to be the target application you are deploying. The environment field will already be filled in with the current environment you are running on (for Jenkins on stage, it will be stage, for Jenkins in production, it will be prod). Lastly, select the version you want to deploy. These versions are pulled from the available versions in Artifactory based on what versions have been released. After changing the application name, it may take a moment to update the versions list. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
 
-Start by deploying the target version using the [Jenkins deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/). Set the project to be the target application you are deploying. The environment field will already be filled in with the current environment you are running on (for Jenkins on stage, it will be stage, for Jenkins in production, it will be prod). Lastly, select the version you want to deploy. These versions are pulled from the available versions in Artifactory based on what versions have been released. After changing the application name, it may take a moment to update the versions list.
+Please wait for the `Update rise-k8s repo` job to complete before moving onto the next step (the third `Check Deployment` step will monitor the deployment). If the row completes but turns yellow and the last step has an "Unstable Build" status this is okay and you can still proceed to the next step.
 
 ![Rise Deploy: deploying an application to production](/img/deploy/deploy-to-prod.png)
 
-Next, go to the `rise-services` job in [ArgoCD](https://argocd.stage.rise.ctct.io/applications/rise-services) and click "Refresh". This will update the manifest for all Rise services.
-
-![Rise Deploy: refresh rise services](/img/deploy/argo-services.png)
-
-The final step is to sync the ArgoCD deployment for the [`rise-ui` deployment](https://argocd.stage.rise.ctct.io/applications/rise-ui). The job should say "Out of sync" at this point. You now just need to click "Sync" to actually deploy the new version.
+The final step is to sync the ArgoCD deployment for the [`rise-ui` deployment](https://argocd.prod.rise.ctct.io/applications/rise-ui). Ensure that the step is "Suspended" before continuing with the Blue/Green deployment.
 
 ![Rise Deploy: sync the application](/img/deploy/argo-rise-ui.png)
 
@@ -87,7 +87,7 @@ Both the `rise-ui` and `rise-adapter` use a [Blue Green deployment strategy](htt
 
 * [QA rollout dashboard](https://argo-rollouts.qa.rise.ctct.io/rollouts/)
 * [Stage rollout dashboard](https://argo-rollouts.stage.rise.ctct.io/rollouts/)
-* Production rollout dashboard
+* [Production rollout dashboard that is run locally](http://localhost:3100/rollouts/)
 
 :::important
 To access the production ArgoCD rollouts dashboard, set your local kubernetes configuration to point to `ctct-rise-prod` and then run the following command to activate the dashboard locally at http://localhost:3100/rollouts/
@@ -110,7 +110,7 @@ First, open the application dashboard.
 
 ![Rise Deploy: rollout dashboard](/img/deploy/pre-blue-green.png)
 
-This dashboard will show green pods on both the latest version you just synced and the past version. In order to start the blue/green deploy you will want to click the `promote` button.
+This dashboard will show green pods on both the latest version you just synced and the past version. In order to start the blue/green deploy you will want to click the `promote` button. If you do not see the process start (you can tell when the old version does not recieve a timer) then you should refresh and try the promote again. Please try this a few times if release does not kick off, the button is sticky and does not always kick off when selected.
 
 ![Rise Deploy: rollout promote](/img/deploy/promote.png)
 
@@ -121,6 +121,11 @@ This will start a timer on the old version. Once that timer has run out you will
 The deploy is complete when all the pods have moved from the old version to the new version.
 
 ![Rise Deploy: finished rollout promote](/img/deploy/finished-promote.png)
+
+### Final Steps
+1. Please check the Grafana logs to ensure we have not introduced any new problems. Please monitor the next few minutes.
+2. Please log into the website and ensure the website is still running.
+3. Please switch your context back to QA so you don't accidentally delete production when you test your local code.
 
 ### Rolling back
 

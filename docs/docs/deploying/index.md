@@ -27,6 +27,10 @@ Deploying
 
 ### QA and Stage
 
+:::info
+Before deploying to stage, ensure you post in [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) and [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) to keep everyone informed that a deploy is occurring.
+:::
+
 :::important
 Here are the important links:
 * QA
@@ -50,6 +54,10 @@ The QA and Stage environment are setup to automatically sync with ArgoCD so the 
 
 ### Production
 
+:::info
+Before deploying to production, ensure you have the required [maintenance request](https://ctct.atlassian.net/jira/software/c/projects/MR/boards/144) or [#rush-change](https://constantcontact.enterprise.slack.com/archives/C03L18EKSMA) approvals. Ensure you post in [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) and [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) to keep everyone informed that a deploy is occurring.
+:::
+
 Deploying to stage and production uses the same process with different links. Before deploying to production, release deploys are
 
 :::important
@@ -60,10 +68,6 @@ Here are the important links:
 :::
 
 Deploying to production uses the same deployment job as QA except it does not automatically sync so it requires a few extra steps to complete the rollout in ArgoCD.
-
-:::info
-Before deploying to production, ensure you have the required [maintenance request](https://ctct.atlassian.net/jira/software/c/projects/MR/boards/144) or [#rush-change](https://constantcontact.enterprise.slack.com/archives/C03L18EKSMA) approvals. Ensure you post in [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) and [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) to keep everyone informed that a deploy is occurring.
-:::
 
 Follow these steps in order to achieve the smallest amount of down time.
 
@@ -123,9 +127,11 @@ The deploy is complete when all the pods have moved from the old version to the 
 ![Rise Deploy: finished rollout promote](/img/deploy/finished-promote.png)
 
 ### Final Steps
-1. Please check the Grafana logs to ensure we have not introduced any new problems. Please monitor the next few minutes.
-2. Please log into the website and ensure the website is still running.
-3. Please switch your context back to QA so you don't accidentally delete production when you test your local code.
+1. Check the Grafana logs to ensure we have not introduced any new problems. Please monitor the next few minutes.
+2. Log into the website and ensure the website is still running.
+3. Switch your context back to QA so you don't accidentally delete production when you test your local code.
+4. Post in the rise-release and deploy-stage Slack channels that the deploy is complete.
+5. Close your MR story.
 
 ### Rolling back
 

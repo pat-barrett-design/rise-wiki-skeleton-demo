@@ -130,7 +130,7 @@ The deploy is complete when all the pods have moved from the old version to the 
 1. Check the Grafana logs to ensure we have not introduced any new problems. Please monitor the next few minutes.
 2. Log into the website and ensure the website is still running.
 3. Switch your context back to QA so you don't accidentally delete production when you test your local code.
-4. Post in the rise-release and deploy-stage Slack channels that the deploy is complete.
+4. Post in the rise-release and deploy-prod Slack channels that the deploy is complete.
 5. Close your MR story.
 
 ### Rolling back

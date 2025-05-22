@@ -3,6 +3,33 @@ title: Deploying
 sidebar_position: 1
 ---
 
+## An Overview of the Order of Steps
+10:00 am: 
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+- Cut deploys for related services
+- Push cuts to stage by running the Jenkins deploy job
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you have completed cutting and deploying
+
+4:00 pm:
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+- Cut official releases version
+- Push official cuts to stage by running the Jenkins deploy job
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+
+9:00 pm:
+- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are deploying
+- Switch your context to prod by running `kubectl config use-context ctct-rise-prod` in your terminal
+- Push official cuts to prod by running the Jenkins deploy job
+- Check the ArgoCD deployment is in "Suspended" mode
+- Bring up the Argo Rollout dashboard by running `kubectl argo rollouts dashboard` in your terminal
+- Perform the Argo Rollout synchronously
+- Confirm Grafana logs
+- Validate prod is up
+- Perform any Statsig changes
+- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are finished deploying
+- Switch your context back to QA by running `kubectl config use-context ctct-rise-qa` in your terminal
+- Close your MR story
+
 ## Building
 
 The Rise applications are built using [Jenkins](https://jenkins.qa.tools.ctct.io/) and follow the [Rise versioning strategy](development/versioning). To build a new release, open the [Jenkins Rise release job](https://jenkins.qa.tools.ctct.io/job/rise/job/rise-release/), select the branch to build from, give it a tag and run a build. When building from main, you should always be building a release candidate (`-rc.X` suffix) and you should not push this directly to the production container registry.
@@ -58,7 +85,7 @@ The QA and Stage environment are setup to automatically sync with ArgoCD so the 
 Before deploying to production, ensure you have the required [maintenance request](https://ctct.atlassian.net/jira/software/c/projects/MR/boards/144) or [#rush-change](https://constantcontact.enterprise.slack.com/archives/C03L18EKSMA) approvals. Ensure you post in [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) and [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) to keep everyone informed that a deploy is occurring.
 :::
 
-Deploying to stage and production uses the same process with different links. Before deploying to production, release deploys are
+Deploying to stage and production uses the same process with different links. Before deploying to production, release deploys jobs are found in the following links:
 
 :::important
 Here are the important links:
@@ -128,10 +155,11 @@ The deploy is complete when all the pods have moved from the old version to the 
 
 ### Final Steps
 1. Check the Grafana logs to ensure we have not introduced any new problems. Please monitor the next few minutes.
-2. Log into the website and ensure the website is still running.
-3. Switch your context back to QA so you don't accidentally delete production when you test your local code.
-4. Post in the rise-release and deploy-prod Slack channels that the deploy is complete.
-5. Close your MR story.
+2. Change any Statsig settings.
+3. Log into the website and ensure the website is still running.
+4. Switch your context back to QA so you don't accidentally delete production when you test your local code.
+5. Post in the rise-release and deploy-prod Slack channels that the deploy is complete.
+6. Close your MR story.
 
 ### Rolling back
 

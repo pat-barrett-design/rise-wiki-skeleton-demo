@@ -9,7 +9,7 @@ sidebar_position: 1
 Follow along in the [#rise-alerts-qa](https://constantcontact.enterprise.slack.com/archives/C07RC8GUGUE) channel for any runtime alerts.
 :::
 
-https://grafana.qa.qed.ctct.io
+https://grafana.qa.rise.ctct.io
 
 ### Stage
 
@@ -17,7 +17,7 @@ https://grafana.qa.qed.ctct.io
 Follow along in [#rise-alerts-stage](https://constantcontact.enterprise.slack.com/archives/C08QRJK9BDW) channel for any runtime alerts.
 :::
 
-https://grafana.stage.qed.ctct.io
+https://grafana.stage.rise.ctct.io
 
 ### Production
 

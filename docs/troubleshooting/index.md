@@ -62,10 +62,10 @@ window.DistUI.accountSettings.createAccountSetting(
 
 #### Logging & Monitoring
 
-- [Grafana Dashboard](http://rise-grafana.prod.rise.ctct.io/dashboards)
-- [Rise UI](http://rise-grafana.prod.rise.ctct.io/dashboards)
-- [Rise Adapter](http://rise-grafana.prod.rise.ctct.io/dashboards)
-- [Rise Gateway](http://rise-grafana.prod.rise.ctct.io/dashboards)
+- [Grafana Dashboard](http://grafana.prod.rise.ctct.io/dashboards)
+- [Rise UI](http://grafana.prod.rise.ctct.io/dashboards)
+- [Rise Adapter](http://grafana.prod.rise.ctct.io/dashboards)
+- [Rise Gateway](http://grafana.prod.rise.ctct.io/dashboards)
 
 #### HealthCheck URI
 
@@ -74,12 +74,12 @@ window.DistUI.accountSettings.createAccountSetting(
 
 #### Restart Expectations/System Alerts
 
-- [Request time over 1 minute](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/ae09ozkra4j5sf/view?returnTo=%2Falerting%2Flist)
-- [Rise Gateway - 25 errors over five minutes](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/ee09nfxcd21a8e/view?returnTo=%2Falerting%2Flist)
-- [Rise Adapter - 25 errors over five minutes](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/ee09n28f9dudcf/view?returnTo=%2Falerting%2Flist)
-- [Rise UI - 25 errors over five minutes](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/be09nozhjs8aoa/view?returnTo=%2Falerting%2Flist)
-- [IO wait time over 5 seconds](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/de09o4kro8o3kd/view?returnTo=%2Falerting%2Flist)
-- [CPU wait time over 10 seconds](https://rise-grafana.prod.rise.ctct.io/alerting/grafana/de09mnukcphc0e/view?returnTo=%2Falerting%2Flist)
+- [Request time over 1 minute](https://grafana.prod.rise.ctct.io/alerting/grafana/ae09ozkra4j5sf/view?returnTo=%2Falerting%2Flist)
+- [Rise Gateway - 25 errors over five minutes](https://grafana.prod.rise.ctct.io/alerting/grafana/ee09nfxcd21a8e/view?returnTo=%2Falerting%2Flist)
+- [Rise Adapter - 25 errors over five minutes](https://grafana.prod.rise.ctct.io/alerting/grafana/ee09n28f9dudcf/view?returnTo=%2Falerting%2Flist)
+- [Rise UI - 25 errors over five minutes](https://grafana.prod.rise.ctct.io/alerting/grafana/be09nozhjs8aoa/view?returnTo=%2Falerting%2Flist)
+- [IO wait time over 5 seconds](https://grafana.prod.rise.ctct.io/alerting/grafana/de09o4kro8o3kd/view?returnTo=%2Falerting%2Flist)
+- [CPU wait time over 10 seconds](https://grafana.prod.rise.ctct.io/alerting/grafana/de09mnukcphc0e/view?returnTo=%2Falerting%2Flist)
 
 ### Incident Management System ([xMatters](https://constantcontact.hosted.xmatters.com/xmatters/ui/HomePagePlace:home))
 

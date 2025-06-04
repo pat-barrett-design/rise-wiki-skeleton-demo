@@ -3,6 +3,7 @@ import * as Collapsible from '@radix-ui/react-collapsible';
 import { type SVGProps, useState } from 'react';
 
 interface StorybookDemoProps extends React.ComponentPropsWithoutRef<'iframe'> {
+  library?: 'ui-core' | 'ui-extended';
   storyId?: string;
   header?: React.ReactNode;
   iframeHeight?: string;
@@ -56,12 +57,13 @@ const STORYBOOK_URL =
   'https://rise-storybook.qa.rise.ctct.io/iframe.html?viewMode=story&id=';
 
 const StorybookDemo = ({
+  library = 'ui-core',
   storyId,
   header,
   iframeHeight,
   ...props
 }: StorybookDemoProps) => {
-  const url = `${STORYBOOK_URL}${storyId}`;
+  const url = `${STORYBOOK_URL}components-${library}-${storyId}`;
   const [open, setOpen] = useState(true);
   const tooltip = open ? 'collapse' : 'expand';
   const headerStyles = `flex items-center justify-between ${

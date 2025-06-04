@@ -21,4 +21,4 @@ The Rise UI has a [main dashboard](https://grafana.stage.rise.ctct.io/d/rise-ui-
 
 ### Production
 
-The Rise UI has a [main dashboard](https://grafana.stage.rise.ctct.io/d/rise-ui-dashboard/rise-ui?orgId=1&from=now-1h&to=now&timezone=browser) for observing traffic in production.
+The Rise UI has a [main dashboard](https://grafana.prod.rise.ctct.io/d/rise-ui-dashboard/rise-ui?orgId=1&from=now-1h&to=now&timezone=browser) for observing traffic in production.

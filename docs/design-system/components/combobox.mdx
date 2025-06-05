@@ -245,6 +245,11 @@ GroupedItems: Record<string, Item[]>;`}
     type: 'string',
     description: 'Additional classes to apply to the combobox content.',
   },
+  {
+    name: 'portalContainer',
+    type: 'HTMLElement',
+    description: 'The container element to render the combobox dropdown in. If not provided, it will render in the default portal container.',
+  }
 ];
 
 <PropsTable data={propsData} />

@@ -9,7 +9,7 @@ We use node v20.13.1.
 ### Installation
 
 ```
-$ npm
+$ npm ci
 ```
 
 ### Local Development

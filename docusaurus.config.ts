@@ -79,17 +79,22 @@ const config: Config = {
         {
           type: 'dropdown',
           position: 'left',
-          label: 'Overview',
+          label: 'Applications',
           items: [
             {
               type: 'doc',
-              label: 'What is Rise?',
-              docId: 'overview/index',
+              docId: 'applications/rise-ui/index',
+              label: 'Rise UI',
             },
             {
               type: 'doc',
-              label: 'Terminology',
-              docId: 'overview/terminology',
+              docId: 'applications/rise-adapter/index',
+              label: 'Rise Adapter',
+            },
+            {
+              type: 'doc',
+              docId: 'applications/rise-gateway/index',
+              label: 'Rise Gateway',
             },
           ],
         },
@@ -167,21 +172,6 @@ const config: Config = {
               type: 'doc',
               docId: 'docs/deploying/index',
               label: 'Deploying',
-            },
-            {
-              type: 'doc',
-              docId: 'docs/rise-ui/index',
-              label: 'Rise UI',
-            },
-            {
-              type: 'doc',
-              docId: 'docs/rise-adapter/index',
-              label: 'Rise Adapter',
-            },
-            {
-              type: 'doc',
-              docId: 'docs/rise-gateway/index',
-              label: 'Rise Gateway',
             },
           ],
         },

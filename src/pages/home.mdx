@@ -1,19 +1,41 @@
-:::note
-Welcome to the Rise Wiki!
+## The Basics
+
+Rise is an initiative, a vision, a design system and a collection of resources. Rise is used to mean many things, but fundamentally it is a front-end, user experience driven methodolgy that has been put into practice to simplify our technology, reduce our time to market, and to provide a really awesome user experience.
+
+<br></br>
+
+:::info[Our motto]
+Constant Contact's mission is to _help the small stand tall_. We intend to
+help a customer on their journey by helping them Rise to the challenge.
 :::
 
+<br></br>
 
-## What is this site?
+## The Design System
 
-This is the home for all documentation for working in and developing with [Rise](overview).
+Rise is built with a React component based design system styled with [Tailwind](https://tailwindcss.com/). It is built off a set of [components for designers](https://www.figma.com/design/sQTQoPOMEnfWOJbJgEhkgv/Alpha---Rise-Design-System) so our UIs are as close to pixel perfect as possible. Read more about the design system [here](/design-system/getting-started/overview).
 
+<br></br>
 
+## The Applications
 
-## Site Structure
+### [rise-ui](/applications/rise-ui)
 
-| Goal | Where to start |
-| ---- | -------------- |
-| What is Rise? | See our [project overview](overview) |
-| Where is the design system? | See [design system](design-system/getting-started/overview) |
-| How do I get started developing? | See [setup instructions](docs/development/setup) |
-| Something is going wrong, what do I do? | See [troubleshooting](troubleshooting) |
+Rise UI is an nx monorepo that uses Nextjs to utilize both server and client side rendering.
+
+### [rise-adapter](/applications/rise-adapter)
+
+Rise adapter is a Java backend powered by Quarkus that connects Rise to core services using "backend for frontend" principles.
+
+### [rise-gateway](/applications/rise-gateway)
+
+Rise gateway is an Nginx proxy that provides an access point for Constant Contact services.
+
+<br></br>
+
+## The Architecture
+
+Rise is a collection of services running in EKS that powers certain experiences at Constant Contact.
+
+<br></br>
+![Architecture](/img/overview/rise-architecture.png)

@@ -1,4 +1,3 @@
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 import MDXContent from '@theme/MDXContent';
@@ -8,12 +7,11 @@ import HomePage from './home.mdx';
 import styles from './index.module.css';
 
 function HomepageHeader() {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <Heading as="h1" className="hero__title">
-          {siteConfig.title}
+          Welcome to Rise!
         </Heading>
       </div>
     </header>
@@ -26,7 +24,7 @@ export default function Home(): JSX.Element {
       <HomepageHeader />
       <main>
         <section className={styles.features}>
-          <div className="mx-10 w-full">
+          <div className="w-2/3">
             <MDXContent>
               <HomePage />
             </MDXContent>

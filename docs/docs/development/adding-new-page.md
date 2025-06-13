@@ -146,11 +146,13 @@ private static final String[] RISE_MWEB_PATH_PATTERN = {
 ## Key Points to Remember
 
 ### Frontend
+
 - Follow the existing component structure in `apps/web/components/`
 - Add appropriate e2e tests in the corresponding feature directory under `apps/rise-ui-e2e/integration/`
 - Use the `data-pagename` attribute for analytics tracking
 
 ### Backend
+
 - Always use `/**` for path patterns in arrays to match all subpaths
 - Use `/*` for filter registration patterns
 - Make sure to add the path in both the SSO filter bypass and Rise interceptor configurations
@@ -159,6 +161,7 @@ private static final String[] RISE_MWEB_PATH_PATTERN = {
 ## Testing
 
 Follow the instructions in the app-gateway readme to test the route. Make sure to:
+
 1. Test the page in both authenticated and unauthenticated states
 2. Verify that the SSO filter bypass works correctly
 3. Confirm that the Rise interceptor properly handles the new route
@@ -167,10 +170,5 @@ Follow the instructions in the app-gateway readme to test the route. Make sure t
 ## Deployment
 
 After implementing your changes:
-* Deploy app-gateway changes first, as they are required for the new routes to work
 
-## Additional Resources
-
-- [Rise Design System](../design-system/getting-started/overview)
-- [Coding Standards](../coding-standards)
-- [API Best Practices](../rise-adapter/api) 
+- Deploy app-gateway changes first, as they are required for the new routes to work

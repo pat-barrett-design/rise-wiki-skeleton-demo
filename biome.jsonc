@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": ["build/"]
+    "ignore": ["build/", "package-lock.json", "package.json", "node_modules/"]
   },
   "formatter": {
     "enabled": true,

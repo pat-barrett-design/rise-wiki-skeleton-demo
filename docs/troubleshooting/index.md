@@ -62,10 +62,9 @@ window.DistUI.accountSettings.createAccountSetting(
 
 #### Logging & Monitoring
 
-- [Grafana Dashboard](http://grafana.prod.rise.ctct.io/dashboards)
-- [Rise UI](http://grafana.prod.rise.ctct.io/dashboards)
-- [Rise Adapter](http://grafana.prod.rise.ctct.io/dashboards)
-- [Rise Gateway](http://grafana.prod.rise.ctct.io/dashboards)
+- [Rise UI Dashboard](https://grafana.prod.rise.ctct.io/d/rise-ui-dashboard/rise-ui)
+- [Rise Adapter Dashboard](https://grafana.prod.rise.ctct.io/d/rise-adapter-dashboard/rise-adapter)
+- [Rise Gateway Dashboard](https://grafana.prod.rise.ctct.io/d/rise-gateway-dashboard/rise-gateway)
 
 #### HealthCheck URI
 

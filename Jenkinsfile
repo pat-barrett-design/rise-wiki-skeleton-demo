@@ -26,6 +26,16 @@ pipeline {
         }
       }
     }
+    stage('Build') {
+      when {
+        expression { !params.RUN_DEPLOY }
+      }
+      steps {
+        script {
+          sh 'npm run build'
+        }
+      }
+    }
     stage('Deploy Wiki') {
       when {
         expression { params.RUN_DEPLOY }

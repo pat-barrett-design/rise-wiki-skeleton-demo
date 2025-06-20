@@ -1,0 +1,468 @@
+---
+title: DropdownMenu
+---
+
+<SourceLink name="DropdownMenu" />
+
+<Summary>
+  Displays a menu to the user — such as a set of actions or functions — triggered by a button.
+</Summary>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'Natively, `role` and `data` attributes are already added for screen readers.',
+    'Component is keyboard accessible.',
+  ]}
+/>
+
+## API
+
+### Props
+
+<PropsTable
+  data={[
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      description:
+        'The open state of the dropdown menu when it is initially rendered. Use when you do not need to control its open state.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description:
+        'The controlled open state of the dropdown menu. Must be used in conjunction with onOpenChange.',
+    },
+    {
+      name: 'onOpenChange',
+      type: 'function',
+      typeMore: '(open: boolean) => void',
+      description:
+        'Event handler called when the open state of the dropdown menu changes.',
+    },
+    {
+      name: 'modal',
+      type: 'boolean',
+      description:
+        'The modality of the dropdown menu. When set to true, interaction with outside elements will be disabled and only menu content will be visible to screen readers.',
+    },
+    {
+      name: 'dir',
+      type: 'boolean',
+      description:
+        'The reading direction of submenus when applicable. If omitted, inherits globally from DirectionProvider or assumes LTR (left-to-right) reading mode.',
+    },
+  ]}
+/>
+
+### CSS Variables
+
+export const cssVarData = [
+  {
+    localVar: '--bg',
+    globalVars: ['--dropdown-menu-content-bg-default'],
+    description: 'The background color of the dropdown menu.',
+  },
+  {
+    localVar: '--border',
+    globalVars: ['--dropdown-menu-content-border-default'],
+    description: 'The border color of the dropdown menu.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--dropdown-menu-content-text-default'],
+    description: 'The text color of the menu items.',
+  },
+  {
+    localVar: '--item-bg-selected',
+    globalVars: ['--dropdown-menu-item-bg-selected'],
+    description:
+      'The background color of a selected menu item.',
+  },
+  {
+    localVar: '--item-text-selected',
+    globalVars: ['--dropdown-menu-item-text-selected'],
+    description:
+      'The text color of a selected menu item.',
+  },
+  {
+    localVar: '--separator',
+    globalVars: ['--dropdown-menu-separator-color-default'],
+    description:
+      'The color of the separator line.',
+  },
+];
+
+<CssVarsTable data={cssVarData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="DropdownMenuTrigger"
+    description="The element that toggles the dropdown menu's open state."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuContent"
+    description="The container for the dropdown menu's content."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuItem"
+    description="An individual item in the dropdown menu."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuGroup"
+    description="Groups multiple dropdown menu items together."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuLabel"
+    description="A label for a group of dropdown menu items."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuSeparator"
+    description="A visual separator between dropdown menu items."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuSub"
+    description="A nested dropdown menu."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuSubTrigger"
+    description="The trigger for opening a nested dropdown menu."
+    hasProps
+  />
+  <Subcomponent
+    name="DropdownMenuSubContent"
+    description="The content of a nested dropdown menu."
+    hasProps
+  />
+</List>
+
+---
+
+#### <Codename>DropdownMenuTrigger</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the trigger will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuContent</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'side',
+      type: "'top' | 'right' | 'bottom' | 'left'",
+      defaultValue: 'bottom',
+      description:
+        'The preferred side of the trigger to render against when open. Will be reversed when collisions occur.',
+    },
+    {
+      name: 'align',
+      type: "'start' | 'center' | 'end'",
+      defaultValue: 'center',
+      description:
+        'The preferred alignment of the content relative to the trigger.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number',
+      defaultValue: '0',
+      description: 'The offset in pixels from the side of the trigger.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number',
+      defaultValue: '0',
+      description: 'The offset in pixels from the alignment of the trigger.',
+    },
+    {
+      name: 'avoidCollisions',
+      type: 'boolean',
+      defaultValue: 'true',
+      description:
+        'Whether to adjust the content’s position to prevent collisions with viewport edges.',
+    },
+    {
+      name: 'collisionBoundary',
+      type: 'Element | null',
+      description:
+        'The boundary element used to check for collisions. Defaults to the viewport.',
+    },
+    {
+      name: 'collisionPadding',
+      type: 'number',
+      defaultValue: '0',
+      description:
+        'The padding in pixels to apply to the collision boundary when checking for collisions.',
+    },
+    {
+      name: 'sticky',
+      type: "'partial' | 'always'",
+      description:
+        'Determines if the content should stick to the trigger when it is partially or fully out of view.',
+    },
+    {
+      name: 'hideWhenDetached',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Whether to hide the content when the trigger is out of view.',
+    },
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the content will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuItem</Codename>
+
+<PropsTable
+  data={[
+        {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the trigger will act as a wrapper around a child element, passing down props.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Indicates whether the item is disabled.',
+    },
+    {
+      name: 'onSelect',
+      type: 'function',
+      description: 'Callback function triggered when the item is selected.',
+    },
+    {
+      name: 'textValue',
+      type: 'string',
+      description: 'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuGroup</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the group will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuLabel</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the label will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuSeparator</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the separator will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuSub</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'defaultOpen',
+      type: 'boolean',
+      description:
+        'The open state of the submenu when it is initially rendered. Use when you do not need to control its open state.',
+    },
+    {
+      name: 'open',
+      type: 'boolean',
+      description:
+        'The controlled open state of the submenu. Must be used in conjunction with onOpenChange.',
+    },
+    {
+      name: 'onOpenChange',
+      type: 'function',
+      typeMore: '(open: boolean) => void',
+      description:
+        'Event handler called when the open state of the submenu changes.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuSubTrigger</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the sub trigger will act as a wrapper around a child element, passing down props.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'When true, prevents the user from interacting with the item.',
+    },
+    {
+      name: 'textValue',
+      type: 'string',
+      description: 'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
+    },
+  ]}
+/>
+
+---
+
+#### <Codename>DropdownMenuSubContent</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'loop',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'When true, keyboard navigation will loop from last item to first, and vice versa.',
+    },
+    {
+      name: 'onEscapeKeyDown',
+      type: 'function',
+      description: 'Callback function triggered when the escape key is pressed.',
+    },
+    {
+      name: 'onPointerDownOutside',
+      type: 'function',
+      description: 'Event handler called when a pointer event occurs outside the bounds of the component.',
+    },
+    {
+      name: 'onFocusOutside',
+      type: 'function',
+      description: 'Event handler called when focus moves outside the bounds of the component.',
+    },
+    {
+      name: 'onInteractOutside',
+      type: 'function',
+      description: 'Event handler called when an interaction (pointer or focus event) happens outside the bounds of the component.',
+    },
+    {
+      name: 'forceMount',
+      type: 'boolean',
+      description: 'Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. It inherits from DropdownMenuPortal.',
+    },
+    {
+      name: 'sideOffset',
+      type: 'number',
+      defaultValue: '0',
+      description: 'The distance in pixels from the trigger.',
+    },
+    {
+      name: 'alignOffset',
+      type: 'number',
+      defaultValue: '0',
+      description: 'An offset in pixels from the "start" or "end" alignment options.',
+    },
+    {
+      name: 'avoidCollisions',
+      type: 'boolean',
+      defaultValue: 'true',
+      description:
+        'When true, overrides the side andalign preferences to prevent collisions with boundary edges.',
+    },
+    {
+      name: 'collisionBoundary',
+      type: 'Element | null | Array<Element | null>',
+      description:
+        'The element used as the collision boundary. By default this is the viewport, though you can provide additional element(s) to be included in this check.',
+    },
+    {
+      name: 'collisionPadding',
+      type: 'number | Partial<Record<Side, number>>',
+      defaultValue: '0',
+      description:
+        'The distance in pixels from the boundary edges where collision detection should occur. Accepts a number (same for all sides), or a partial padding object, for example: { top: 20, left: 20 }.',
+    },
+    {
+      name: 'sticky',
+      type: "'partial' | 'always'",
+      defaultValue: 'partial',
+      description:
+        'The sticky behavior on the align axis. "partial" will keep the content in the boundary as long as the trigger is at least partially in the boundary whilst "always" will keep the content in the boundary regardless.',
+    },
+    {
+      name: 'hideWhenDetached',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Whether to hide the content when the trigger becomes fully occluded.',
+    },
+    {
+      name: 'asChild',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'If true, the sub content will act as a wrapper around a child element, passing down props.',
+    },
+  ]}
+/>

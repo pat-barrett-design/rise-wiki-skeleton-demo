@@ -2,9 +2,22 @@
 title: Command
 ---
 
-<SourceLink name="Command" />
-
 <Summary>A command menu.</Summary>
+
+<ComponentMeta
+  name="Command"
+  library="ui-extended"
+  importList={[
+    'Command',
+    'CommandEmpty',
+    'CommandGroup',
+    'CommandInput',
+    'CommandItem',
+    'CommandList',
+    'CommandSeparator',
+    'CommandShortcut',
+  ]}
+/>
 
 ## Accessibility
 
@@ -21,7 +34,7 @@ Command does not have any unique props.
 ### CSS Variables
 
 :::warning
-Most of the CSS variables for <Codename className="text-sm">Command</Codename> are based on the [Input](./input) and [SelectContent](./select) components. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+{<CssVarsWarning name="Combobox" />}
 :::
 
 export const cssVarsData = [
@@ -37,7 +50,7 @@ export const cssVarsData = [
   },
   {
     localVar: '--height',
-    globalVars: ['--command-height-default'],
+    globalVars: ['--input-height-md'],
     description: 'The height of the command input field.',
   },
   {
@@ -58,3 +71,62 @@ export const cssVarsData = [
 ];
 
 <CssVarsTable data={cssVarsData} />
+
+## Subcomponents
+
+<List>
+  <Subcomponent
+    name="CommandInput"
+    description="The input bar to filter items in the command menu."
+    hasProps
+  />
+  <Subcomponent
+    name="CommandList"
+    description="Wrapper for items in the command menu."
+  />
+  <Subcomponent
+    name="CommandEmpty"
+    description="Displays when no items match the input search."
+    level={2}
+  />
+  <Subcomponent
+    name="CommandGroup"
+    description="Adds an unclickable subheading to a group of items."
+    level={2}
+  />
+  <Subcomponent
+    name="CommandItem"
+    description="Individual items in a CommandList or CommandGroup."
+    level={2}
+  />
+  <Subcomponent
+    name="CommandShortcut"
+    description="Adds a command key shortcut to any individual item."
+    level={3}
+  />
+  <Subcomponent
+    name="CommandSeparator"
+    description="A single line separator for use inside of CommandList."
+    level={2}
+  />
+</List>
+
+---
+
+#### <Codename>CommandInput</Codename>
+
+<PropsTable
+  data={[
+    {
+      name: 'SearchIcon',
+      type: 'ElementType | null',
+      defaultValue: 'SearchIcon',
+      description: 'Optional icon to display inside the input bar.',
+    },
+    {
+      name: 'inputWrapperClasses',
+      type: 'string',
+      description: 'Additional classes for the input wrapper.',
+    },
+  ]}
+/>

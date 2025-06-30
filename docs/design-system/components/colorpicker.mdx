@@ -2,11 +2,11 @@
 title: ColorPicker
 ---
 
-<SourceLink name="ColorPicker" />
-
 <Summary>
   A component that allows users to select a color and set its transparency.
 </Summary>
+
+<ComponentMeta name="ColorPicker" library="ui-extended" />
 
 ## API
 
@@ -38,11 +38,15 @@ export const propsData = [
 
 ### CSS Variables
 
+:::warning
+{<CssVarsWarning name="ColorPicker" />}
+:::
+
 <CssVarsTable
   data={[
     {
       localVar: '--text',
-      globalVars: ['--colorpicker-text-default'],
+      globalVars: ['--input-text-default'],
       description: 'The color of the input text in the color picker.',
     },
   ]}

@@ -2,9 +2,9 @@
 title: Text
 ---
 
-<SourceLink name="Text" />
-
 <Summary>A component to render text in accessibility-safe colors.</Summary>
+
+<ComponentMeta name="Text" />
 
 ## API
 
@@ -26,6 +26,11 @@ export const propsData = [
 <PropsTable data={propsData} />
 
 ### CSS Variables
+
+:::danger
+Changing the global variable(s) for <Codename className="text-sm">Text</Codename> will affect all components that reference them.
+This includes [Calendar](./calendar).
+:::
 
 export const cssVarsData = [
   {

@@ -2,16 +2,16 @@
 title: Input
 ---
 
-<SourceLink name="Input" />
-
 <Summary>A field for a user to enter data.</Summary>
+
+<ComponentMeta name="Input" />
 
 ## Accessibility
 
 <BulletedList
   items={[
-    'A `<Label>` should always exist, visible or not for descriptive screen reader titles.',
-    'See `Field` component for `<Label>` examples.',
+    'A `<label>` should always exist, visible or not for descriptive screen reader titles.',
+    'See [Field](./field) component for `Label` examples.',
   ]}
 />
 
@@ -36,9 +36,9 @@ export const propsData = [
 ### CSS Variables
 
 :::danger
-Changing the global variables for <Codename className="text-sm">Input</Codename> will affect all components that reference them.
-These include [Accordion](./accordion), [Badge](./badge), [Button](./button), [Card](./card), [Checkbox](./checkbox), [Combobox](./combobox),
-[Command](./command), [Dialog](./dialog), [FilePicker](./filepicker), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), and [Textarea](./textarea).
+Changing the global variable(s) for <Codename className="text-sm">Input</Codename> will affect all components that reference them.
+These include [Accordion](./accordion), [Badge](./badge), [Button](./button), [Card](./card), [Carousel](./carousel), [Checkbox](./checkbox), [ColorPicker](./colorpicker), [Combobox](./combobox),
+[Command](./command), [Dialog](./dialog), [FilePicker](./filepicker), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), [Textarea](./textarea), and [Timeline](./timeline).
 :::
 
 export const cssVarsInputBase = [
@@ -126,17 +126,3 @@ export const cssVarsData = [
 ];
 
 <CssVarsTable data={cssVarsData} />
-
-## Changelog
-
-<Changelog
-  releases={[
-    {
-      release: '',
-      changes: [
-        'previous `sm` size is now `md`',
-        'previous `md` size is now `lg`',
-      ],
-    },
-  ]}
-/>

@@ -2,17 +2,13 @@
 title: Button
 ---
 
-<SourceLink name="Button" />
-
 <Summary>A clickable button element that initiates an action.</Summary>
+
+<ComponentMeta name="Button" />
 
 ## Examples
 
-<StorybookDemo
-  storyId="button--example"
-  header="Title"
-  iframeHeight={80}
-/>
+<StorybookDemo storyId="button--example" header="Title" iframeHeight={80} />
 
 ## Accessibility
 
@@ -68,7 +64,7 @@ Use variants to establish a clear hierarchy and convey the meaning of actions, g
 <BulletedList
   items={[
     'When buttons are grouped, hierarchy flows from highest priority on the right to lowest on the left, or from top to bottom.',
-    'An affirmative action advances the user’s progress (e.g., Save or Delete) and should occupy the primary position. A dismissive action, which reverts the user’s progress (e.g., Cancel), should be placed to the left or below the affirmative action. In some contexts, an affirmative action may also be destructive.',
+    "An affirmative action advances the user's progress (e.g., Save or Delete) and should occupy the primary position. A dismissive action, which reverts the user’s progress (e.g., Cancel), should be placed to the left or below the affirmative action. In some contexts, an affirmative action may also be destructive.",
   ]}
 />
 
@@ -106,6 +102,11 @@ export const propsData = [
 <PropsTable data={propsData} />
 
 ### CSS Variables
+
+:::danger
+Changing the global variable(s) for <Codename className="text-sm">Button</Codename> will affect all components that reference them.
+These include [Calendar](./calendar), [Carousel](./carousel), [IconOnlyButton](./icononlybutton), [Pagination](./pagination), [Tabs](./tabs), TagBox, and TimeSelect.
+:::
 
 export const cssVarsData = [
   {
@@ -176,20 +177,3 @@ export const cssVarsData = [
 ];
 
 <CssVarsTable data={cssVarsData} />
-
-## Changelog
-
-<Changelog
-  releases={[
-    {
-      release: '',
-      changes: [
-        'previous `sm` size is now `md`',
-        'previous `md` size is now `lg`',
-        'add new `xs` and `sm` sizes',
-        'default size is still `md`, which was previously `sm`',
-        'remove `hasIconOnly` prop in favor of new [IconOnlyButton](./icononlybutton) component',
-      ],
-    },
-  ]}
-/>

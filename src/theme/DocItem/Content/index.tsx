@@ -39,7 +39,7 @@ export default function DocItemContent({ children }: Props): JSX.Element {
         </header>
       )}
       <MDXContent>
-        <div className={`markdown ${xPadding}`}>{children}</div>
+        <div className={clsx('markdown', xPadding)}>{children}</div>
       </MDXContent>
     </div>
   );

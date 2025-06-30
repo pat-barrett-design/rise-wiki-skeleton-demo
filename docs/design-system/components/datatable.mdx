@@ -2,12 +2,12 @@
 title: DataTable
 ---
 
-<SourceLink name="DataTable" />
-
 <Summary>
   A data table built on top of [TanStack
   Table](https://tanstack.com/table/latest).
 </Summary>
+
+<ComponentMeta name="DataTable" library="ui-extended" />
 
 ## Accessibility
 
@@ -83,3 +83,39 @@ export const propsData = [
 ];
 
 <PropsTable data={propsData} />
+
+### CSS Variables
+
+:::warning
+{<CssVarsWarning name="DataTable" />}
+:::
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--bg',
+      globalVars: ['--table-bg-default'],
+      description: 'The background color of the data table.',
+    },
+    {
+      localVar: '--bg-alt',
+      globalVars: ['--table-bg-alt'],
+      description: 'The alternate background color for rows in the data table.',
+    },
+    {
+      localVar: '--border',
+      globalVars: ['--table-border-default'],
+      description: 'The border color of the data table.',
+    },
+    {
+      localVar: '--sort-icon',
+      globalVars: ['--switch-bg-default'],
+      description: 'The color of the sort icon in the column headers.',
+    },
+    {
+      localVar: '--sort-icon-hover',
+      globalVars: ['--switch-bg-selected'],
+      description: 'The color of the sort icon when hovered.',
+    },
+  ]}
+/>

@@ -2,9 +2,22 @@
 title: Carousel
 ---
 
-<SourceLink name="Carousel" />
-
 <Summary>A slideshow for cycling through a series of content.</Summary>
+
+<ComponentMeta
+  name="Carousel"
+  library="ui-extended"
+  importList={[
+    'Carousel',
+    'CarouselHeader',
+    'CarouselTitle',
+    'CarouselContent',
+    'CarouselItem',
+    'CarouselPrev',
+    'CarouselNext',
+    'CarouselDots',
+  ]}
+/>
 
 ## Accessibility
 
@@ -153,23 +166,29 @@ The `CarouselNext` component has the same props as the underlying [Button](./but
 
 #### <Codename>CarouselDots</Codename>
 
+##### CSS Variables
+
+:::warning
+{<CssVarsWarning name="CarouselDots" />}
+:::
+
 <CssVarsTable
   data={[
     {
       localVar: '--active',
-      globalVars: ['carousel-dots-color-active'],
+      globalVars: ['--button-bg-tertiary'],
       description:
         'The color of the carousel dot that represents the currently in-view carousel item.',
     },
     {
       localVar: '--inactive',
-      globalVars: ['carousel-dots-color-inactive'],
+      globalVars: ['--input-border-disabled'],
       description:
         'The color of the carousel dots that represent carousel items that are not currently in view.',
     },
     {
       localVar: '--hover',
-      globalVars: ['carousel-dots-color-hover'],
+      globalVars: ['--button-bg-hover-dark-tertiary'],
       description: 'The color of the carousel dots when hovered.',
     },
   ]}

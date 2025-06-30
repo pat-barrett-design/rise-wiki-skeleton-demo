@@ -2,17 +2,31 @@
 title: Card
 ---
 
-<SourceLink name="Card" />
-
 <Summary>
   A grouping of related information in a container that resembles a card.
 </Summary>
+
+<ComponentMeta
+  name="Card"
+  importList={[
+    'Card',
+    'CardHeader',
+    'CardTitle',
+    'CardDescription',
+    'CardContent',
+    'CardFooter',
+  ]}
+/>
 
 ## API
 
 Card and its child components do not have any unique props.
 
 ### CSS Variables
+
+:::danger
+changing the global variable(s) for <Codename className="text-sm">Card</Codename> will affect all components that reference it. This includes [GridGallery](./gridgallery).
+:::
 
 export const cssVarsData = [
   {

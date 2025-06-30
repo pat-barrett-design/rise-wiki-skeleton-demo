@@ -2,11 +2,11 @@
 title: Combobox
 ---
 
-<SourceLink name="Combobox" />
-
 <Summary>
   Autocomplete input and command palette with a list of suggestions.
 </Summary>
+
+<ComponentMeta name="Combobox" library="ui-extended" />
 
 ## Grouped Items
 
@@ -29,6 +29,7 @@ const groupedItems = {
 
 <StorybookDemo
   storyId="combobox--grouped-items"
+  library="ui-extended"
   header="Grouped Items"
   iframeHeight={400}
 />
@@ -45,6 +46,7 @@ Internally, the `Combobox` always sets the `selected` prop to an array of string
 
 <StorybookDemo
   storyId="combobox--multi-select"
+  library="ui-extended"
   header="Multi-Select"
   iframeHeight={400}
 />
@@ -66,12 +68,18 @@ const MyCombobox = () => {
         className="r-inline-block r-w-64 r-truncate r-min-w-0 r-text-left r-underline"
         style={{ '--link-underline': 'transparent' }}
       >
-        {selected.length > 0 ? `You've picked ${selectedValues}` : 'Pick some options'}
+        {selected.length > 0
+          ? `You've picked ${selectedValues}`
+          : 'Pick some options'}
       </Button>
     );
   };
 
-  const MyItem = (item: ComboboxItem, selected: string[], onSelect: (value: string) => void) => {
+  const MyItem = (
+    item: ComboboxItem,
+    selected: string[],
+    onSelect: (value: string) => void
+  ) => {
     const isChecked = selected.includes(item.value);
 
     const toggle = () => {
@@ -79,7 +87,10 @@ const MyCombobox = () => {
     };
 
     return (
-      <Field kind="inline" className="[&+.rds-combobox-selected-icon-container]:r-hidden">
+      <Field
+        kind="inline"
+        className="[&+.rds-combobox-selected-icon-container]:r-hidden"
+      >
         <Checkbox
           checked={isChecked}
           onCheckedChange={toggle}
@@ -118,6 +129,7 @@ const MyCombobox = () => {
 
 <StorybookDemo
   storyId="combobox--complex"
+  library="ui-extended"
   header="Custom Trigger and Item Rendering"
   iframeHeight={400}
 />
@@ -199,13 +211,14 @@ GroupedItems: Record<string, Item[]>;`}
     type: 'function',
     typeMore: (
       <pre>
-        {`(props: { 
-  isOpen: boolean; 
-  disabled?: boolean; 
-  selected: string[]; 
-  selectedLabels: string; 
+        {`(props: {
+isOpen: boolean;
+disabled?: boolean;
+selected: string[];
+selectedLabels: string;
 }) => ReactNode
 `}
+
 </pre>
 ),
     description: 'Custom render function for the combobox trigger button.',
@@ -257,7 +270,7 @@ GroupedItems: Record<string, Item[]>;`}
 ### CSS Variables
 
 :::warning
-Most of the CSS variables for <Codename className="text-sm">Combobox</Codename> are based on the [Input](./input) and [SelectContent](./select) components. Changing the global variable(s) for these will affect _all_ components that use the same global variable(s).
+{<CssVarsWarning name="Combobox" />}
 :::
 
 import {
@@ -284,7 +297,7 @@ export const cssVarsData = [
   },
   {
     localVar: '--icon-selected',
-    globalVars: ['--combobox-icon-selected'],
+    globalVars: ['--switch-bg-checked'],
     description:
       'The color of the icon that marks the currently selected item in the combobox dropdown.',
   },

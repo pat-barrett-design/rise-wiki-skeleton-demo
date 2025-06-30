@@ -2,11 +2,26 @@
 title: DropdownMenu
 ---
 
-<SourceLink name="DropdownMenu" />
-
 <Summary>
-  Displays a menu to the user — such as a set of actions or functions — triggered by a button.
+  Displays a menu to the user — such as a set of actions or functions —
+  triggered by a button.
 </Summary>
+
+<ComponentMeta
+  name="DropdownMenu"
+  importList={[
+    'DropdownMenu',
+    'DropdownMenuTrigger',
+    'DropdownMenuContent',
+    'DropdownMenuItem',
+    'DropdownMenuGroup',
+    'DropdownMenuLabel',
+    'DropdownMenuSeparator',
+    'DropdownMenuSub',
+    'DropdownMenuSubTrigger',
+    'DropdownMenuSubContent',
+  ]}
+/>
 
 ## Accessibility
 
@@ -78,20 +93,17 @@ export const cssVarData = [
   {
     localVar: '--item-bg-selected',
     globalVars: ['--dropdown-menu-item-bg-selected'],
-    description:
-      'The background color of a selected menu item.',
+    description: 'The background color of a selected menu item.',
   },
   {
     localVar: '--item-text-selected',
     globalVars: ['--dropdown-menu-item-text-selected'],
-    description:
-      'The text color of a selected menu item.',
+    description: 'The text color of a selected menu item.',
   },
   {
     localVar: '--separator',
     globalVars: ['--dropdown-menu-separator-color-default'],
-    description:
-      'The color of the separator line.',
+    description: 'The color of the separator line.',
   },
 ];
 
@@ -244,7 +256,7 @@ export const cssVarData = [
 
 <PropsTable
   data={[
-        {
+    {
       name: 'asChild',
       type: 'boolean',
       defaultValue: 'false',
@@ -265,7 +277,8 @@ export const cssVarData = [
     {
       name: 'textValue',
       type: 'string',
-      description: 'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
+      description:
+        'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
     },
   ]}
 />
@@ -363,12 +376,14 @@ export const cssVarData = [
       name: 'disabled',
       type: 'boolean',
       defaultValue: 'false',
-      description: 'When true, prevents the user from interacting with the item.',
+      description:
+        'When true, prevents the user from interacting with the item.',
     },
     {
       name: 'textValue',
       type: 'string',
-      description: 'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
+      description:
+        'Optional text used for typeahead purposes. By default the typeahead behavior will use the .textContent of the item. Use this when the content is complex, or you have non-textual content inside.',
     },
   ]}
 />
@@ -389,27 +404,32 @@ export const cssVarData = [
     {
       name: 'onEscapeKeyDown',
       type: 'function',
-      description: 'Callback function triggered when the escape key is pressed.',
+      description:
+        'Callback function triggered when the escape key is pressed.',
     },
     {
       name: 'onPointerDownOutside',
       type: 'function',
-      description: 'Event handler called when a pointer event occurs outside the bounds of the component.',
+      description:
+        'Event handler called when a pointer event occurs outside the bounds of the component.',
     },
     {
       name: 'onFocusOutside',
       type: 'function',
-      description: 'Event handler called when focus moves outside the bounds of the component.',
+      description:
+        'Event handler called when focus moves outside the bounds of the component.',
     },
     {
       name: 'onInteractOutside',
       type: 'function',
-      description: 'Event handler called when an interaction (pointer or focus event) happens outside the bounds of the component.',
+      description:
+        'Event handler called when an interaction (pointer or focus event) happens outside the bounds of the component.',
     },
     {
       name: 'forceMount',
       type: 'boolean',
-      description: 'Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. It inherits from DropdownMenuPortal.',
+      description:
+        'Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries. It inherits from DropdownMenuPortal.',
     },
     {
       name: 'sideOffset',
@@ -421,7 +441,8 @@ export const cssVarData = [
       name: 'alignOffset',
       type: 'number',
       defaultValue: '0',
-      description: 'An offset in pixels from the "start" or "end" alignment options.',
+      description:
+        'An offset in pixels from the "start" or "end" alignment options.',
     },
     {
       name: 'avoidCollisions',

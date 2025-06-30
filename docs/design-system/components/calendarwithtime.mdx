@@ -1,0 +1,66 @@
+---
+title: CalendarWithTime
+---
+
+<Summary>
+  A customized calendar component that combines
+  <Codename>[Calendar](./calendar)</Codename> and
+  <Codename>[TimeSelect](./timeselect)</Codename> to allow a user to select a
+  date and a time.
+</Summary>
+
+<ComponentMeta name="CalendarWithTime" library="ui-extended" />
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'selectedDate',
+    type: 'Date | undefined',
+    description: 'The currently selected date.',
+  },
+  {
+    name: 'onDateChange',
+    type: '(date: Date | undefined) => void',
+    description: 'Callback function triggered when the selected date changes.',
+  },
+  {
+    name: 'selectedTime',
+    type: 'string',
+    description: 'The currently selected time.',
+  },
+  {
+    name: 'onTimeChange',
+    type: '(time: string) => void',
+    description: 'Callback function triggered when the selected time changes.',
+  },
+  {
+    name: 'markedDays',
+    type: 'Date[]',
+    description: 'An array of dates to visually mark on the calendar.',
+  },
+  {
+    name: 'timeFormatter',
+    type: '(minutes: number) => string',
+    description: 'Optional custom function to format time values.',
+  },
+  {
+    name: 'timeParser',
+    type: '(timeStr: string) => number | undefined',
+    description: 'Optional custom function to parse time strings.',
+  },
+  {
+    name: 'calendarClasses',
+    type: 'string',
+    description: 'Additional classes for the calendar section.',
+  },
+  {
+    name: 'timeClasses',
+    type: 'string',
+    description: 'Additional classes for the time selection section.',
+  },
+];
+
+<PropsTable data={propsData} />

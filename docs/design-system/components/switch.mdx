@@ -2,15 +2,15 @@
 title: Switch
 ---
 
-<SourceLink name="Switch" />
-
 <Summary>A component that allows users to toggle between two states.</Summary>
+
+<ComponentMeta name="Switch" />
 
 ## Accessibility
 
 <BulletedList
   items={[
-    'For simplicity, use a `<Label>` as a wrapper for both the text and component.',
+    'For simplicity, use a `<Label>` as a wrapper for both the text and component. See [Field](./field) component for examples.',
     'If that cannot be done, then make sure a `<label htmlFor=someUniqueID>` with the corresponding `htmlFor` attribute for the `<Switch id=someUniqueID>` ID.',
     'This helps out screen readers connect the title to the component.',
   ]}
@@ -48,6 +48,11 @@ export const propsData = [
 
 ### CSS Variables
 
+:::danger
+Changing the global variable(s) for <Codename className="text-sm">Switch</Codename> will affect all components that reference them.
+These include [Calendar](./calendar), [Combobox](./combobox), and [GridGallery](./gridgallery).
+:::
+
 export const cssVarsData = [
   {
     localVar: '--bg',
@@ -57,7 +62,7 @@ export const cssVarsData = [
   },
   {
     localVar: '--bg-checked',
-    globalVars: ['--switch-bg-checked'],
+    globalVars: ['--switch-bg-selected'],
     description:
       'The background color of the switch when it is in the on position.',
   },

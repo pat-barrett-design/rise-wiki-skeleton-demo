@@ -2,9 +2,20 @@
 title: Timeline
 ---
 
-<SourceLink name="Timeline" />
-
 <Summary>A visual representation of a set of events in series.</Summary>
+
+<ComponentMeta
+  name="Timeline"
+  library="ui-extended"
+  importList={[
+    'Timeline',
+    'TimelineItem',
+    'TimelineItemIcon',
+    'TimelineItemContent',
+    'TimelineItemHeader',
+    'TimelineItemDescription',
+  ]}
+/>
 
 ## API
 
@@ -12,11 +23,15 @@ The root Timeline component does not have any unique props.
 
 ### CSS Variables
 
+:::warning
+{<CssVarsWarning name="Timeline" />}
+:::
+
 <CssVarsTable
   data={[
     {
       localVar: '--line',
-      globalVars: ['--timeline-bg-default'],
+      globalVars: ['--input-border-default'],
       description: 'The color of the timeline border.',
     },
   ]}
@@ -59,11 +74,15 @@ The root Timeline component does not have any unique props.
 
 ##### CSS Variables
 
+:::warning
+{<CssVarsWarning name="TimelineItem" />}
+:::
+
 <CssVarsTable
   data={[
     {
       localVar: '--border',
-      globalVars: ['--timeline-item-border-default'],
+      globalVars: ['--separator-bg-default'],
       description: 'The border color of the timeline item.',
     },
   ]}

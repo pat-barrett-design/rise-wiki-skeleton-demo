@@ -2,17 +2,29 @@
 title: Select
 ---
 
-<SourceLink name="Select" />
-
 <Summary>An input that allows a user to choose from a list of options.</Summary>
+
+<ComponentMeta
+  name="Select"
+  importList={[
+    'Select',
+    'SelectTrigger',
+    'SelectValue',
+    'SelectContent',
+    'SelectGroup',
+    'SelectLabel',
+    'SelectItem',
+    'SelectSeparator',
+  ]}
+/>
 
 ## Accessibility
 
 <BulletedList
   items={[
     'Natively, `role` and `data` attributes are already added for screen readers.',
-    'Just like any other form component, this will need proper labelling. Make sure that a `<Label />` is added whether it is visible or not inside of a `<Field />` component.',
-    'See `Field` component for examples and further A11Y rules.',
+    'Just like any other form component, this will need proper labelling. Make sure that a `<label>` is added whether it is visible or not inside of a `<Field />` component.',
+    'See [Field](./field) component for examples and further A11Y rules.',
   ]}
 />
 
@@ -242,27 +254,3 @@ export const contentCssVarsData = [
 #### <Codename>SelectSeparator</Codename>
 
 <PropsTable data={[getCommonProp('asChild')]} />
-
-## Changelog
-
-<Changelog
-  releases={[
-    {
-      release: '',
-      changes: [
-        <>
-          <Codename>SelectTrigger</Codename>: previous <code>sm</code> size is
-          now <code>md</code>
-        </>,
-        <>
-          <Codename>SelectTrigger</Codename>: previous <code>md</code> size is
-          now <code>lg</code>
-        </>,
-        <>
-          <Codename>SelectTrigger</Codename>: default variant is now{' '}
-          <code>md</code>
-        </>,
-      ],
-    },
-  ]}
-/>

@@ -2,17 +2,22 @@
 title: Calendar
 ---
 
-<SourceLink name="Calendar" />
-
 <Summary>
   A customized calendar component that allows a user to select a date or a range
   of dates.
 </Summary>
 
+<ComponentMeta
+  name="Calendar"
+  library="ui-extended"
+  importList={['Calendar', 'CalendarFooter']}
+/>
+
 ## Examples
 
 <StorybookDemo
   storyId="calendar--example"
+  library="ui-extended"
   header="Title"
   iframeHeight={430}
 />
@@ -83,7 +88,7 @@ export const propsData = [
   },
   {
     name: 'classNames',
-    type: '<StyledElement<sdtring>>',
+    type: '<StyledElement<string>>',
     description:
       'Additional class names to apply to calendar elements. See [documentation](https://daypicker.dev/v8/api/interfaces/DayPickerBase#classnames) for more details.',
   },
@@ -93,40 +98,44 @@ export const propsData = [
 
 ### CSS Variables
 
+:::warning
+{<CssVarsWarning name="Calendar" />}
+:::
+
 export const cssVarsData = [
   {
     localVar: '--label',
-    globalVars: ['--calendar-label-default'],
+    globalVars: ['--text-color-dark'],
     description: 'The color of the month and day of the week labels.',
   },
   {
     localVar: '--day-bg-hover',
-    globalVars: ['--calendar-day-bg-hover'],
+    globalVars: ['--button-bg-hover-light-tertiary'],
     description: 'The background color of a day when hovered.',
   },
   {
     localVar: '--day-bg-selected',
-    globalVars: ['--calendar-day-bg-selected'],
+    globalVars: ['--switch-bg-checked'],
     description: 'The background color of a selected day.',
   },
   {
     localVar: '--day-bg-selected-hover',
-    globalVars: ['--calendar-day-bg-selected-hover'],
+    globalVars: ['--switch-bg-selected-hover'],
     description: 'The background color of a selected day when hovered.',
   },
   {
     localVar: '--day-text',
-    globalVars: ['--calendar-day-text-default'],
+    globalVars: ['--text-color-normal'],
     description: 'The text color of a day.',
   },
   {
     localVar: '--day-text-selected',
-    globalVars: ['--calendar-day-text-selected'],
+    globalVars: ['--color-white'],
     description: 'The text color of a selected day.',
   },
   {
     localVar: '--day-text-disabled',
-    globalVars: ['--calendar-day-text-disabled'],
+    globalVars: ['--text-color-disabled'],
     description:
       'The text color of disabled and outside of current month days.',
   },

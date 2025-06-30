@@ -1,0 +1,102 @@
+---
+title: TimeSelect
+---
+
+<Summary>A component that allows users to select a time.</Summary>
+
+<ComponentMeta name="TimeSelect" />
+
+## Accessibility
+
+The TimeSelect component is fully accessible:
+
+It uses ARIA roles such as listbox and option to ensure screen readers can interpret the component correctly.
+Keyboard navigation is supported with the Tab, Enter, and Space keys.
+
+## API
+
+<PropsTable
+  data={[
+    {
+      name: 'interval',
+      type: 'number',
+      default: '30',
+      description: 'The time interval between options, in minutes.',
+    },
+    {
+      name: 'startTime',
+      type: 'string',
+      description:
+        'The start time in either 24-hour (e.g., "14:00") or 12-hour format (e.g., "2:00 PM").',
+    },
+    {
+      name: 'endTime',
+      type: 'string',
+      description:
+        'The end time in either 24-hour (e.g., "14:00") or 12-hour format (e.g., "2:00 PM").',
+    },
+    {
+      name: 'selected',
+      type: 'string',
+      description: 'The currently selected time.',
+    },
+    {
+      name: 'onChange',
+      type: '(time: string) => void',
+      description:
+        'Callback function triggered when the selected time changes.',
+    },
+    {
+      name: 'timeFormatter',
+      type: '(minutes: number) => string',
+      description: 'Optional custom function to format time values.',
+    },
+    {
+      name: 'timeParser',
+      type: '(timeStr: string) => number | undefined',
+      description:
+        'Optional custom function to parse time strings into minutes.',
+    },
+  ]}
+/>
+
+### CSS Variables
+
+:::warning
+{<CssVarsWarning name="TimeSelect" />}
+:::
+
+<CssVarsTable
+  data={[
+    {
+      localVar: '--text',
+      globalVars: ['--text-color-default'],
+      description: 'Text color for unselected time slots.',
+    },
+    {
+      localVar: '--text-selected',
+      globalVars: ['--color-white'],
+      description: 'Text color for the selected time slot.',
+    },
+    {
+      localVar: '--bg-selected',
+      globalVars: ['--switch-bg-selected'],
+      description: 'Background color for the selected time slot.',
+    },
+    {
+      localVar: '--bg-hover',
+      globalVars: ['--button-bg-hover-light-tertiary'],
+      description: 'Background color for a time slot when hovered.',
+    },
+    {
+      localVar: '--focus',
+      globalVars: ['--button-focus-default'],
+      description: 'Color of the focus ring for a time slot.',
+    },
+    {
+      localVar: '--focus-offset',
+      globalVars: ['--switch-bg-selected'],
+      description: 'Offset color for the focus ring of a time slot.',
+    },
+  ]}
+/>

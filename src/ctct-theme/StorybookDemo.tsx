@@ -1,9 +1,10 @@
 import { Card, CardContent, CardHeader } from '@ctct-theme/Card';
 import * as Collapsible from '@radix-ui/react-collapsible';
 import { type SVGProps, useState } from 'react';
+import type { RiseLibrary } from './types';
 
 interface StorybookDemoProps extends React.ComponentPropsWithoutRef<'iframe'> {
-  library?: 'ui-core' | 'ui-extended';
+  library?: RiseLibrary;
   storyId?: string;
   header?: React.ReactNode;
   iframeHeight?: string;

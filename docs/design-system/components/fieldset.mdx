@@ -2,9 +2,12 @@
 title: Fieldset
 ---
 
-<SourceLink name="Fieldset" />
-
 <Summary>A container to group related form elements.</Summary>
+
+<ComponentMeta
+  name="Fieldset"
+  importList={['Fieldset', 'Legend', 'FieldsetDescription', 'FieldGroup']}
+/>
 
 ## Accessibility
 
@@ -90,7 +93,7 @@ title: Fieldset
       type: "'available' | 'disabled' | 'error'",
       defaultValue: 'available',
       description:
-        'The state of the `Field` components within the field group. Manually specifying here will override any contextual `state`.',
+        'The state of the [Field](./field) components within the field group. Manually specifying here will override any contextual `state`.',
     },
   ]}
 />

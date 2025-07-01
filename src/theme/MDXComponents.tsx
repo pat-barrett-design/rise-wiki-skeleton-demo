@@ -2,6 +2,7 @@ import MDXComponents from '@theme-original/MDXComponents';
 
 import {
   BulletedList,
+  ButtonLink,
   Card,
   Changelog,
   Codename,
@@ -9,6 +10,7 @@ import {
   CssVarsTable,
   CssVarsWarning,
   Exhibit,
+  FigmaLink,
   Guidelines,
   List,
   ListItem,
@@ -30,6 +32,7 @@ import {
 export default {
   ...MDXComponents,
   BulletedList,
+  ButtonLink,
   Card,
   Changelog,
   Codename,
@@ -37,6 +40,7 @@ export default {
   CssVarsTable,
   CssVarsWarning,
   Exhibit,
+  FigmaLink,
   Guidelines,
   List,
   ListItem,

@@ -1,4 +1,4 @@
-import { IconGit } from '@ctct-theme/Icons';
+import { MetaButtonLink } from './MetaButtonLink';
 import type { RiseLibrary } from './types';
 
 const gitUrl =
@@ -13,13 +13,9 @@ const SourceLink = ({
 } & React.ComponentPropsWithoutRef<'a'>) => {
   const href = `${gitUrl}/${library}/src/components/${name}`;
   return (
-    <a
-      href={href}
-      className="inline-flex items-center gap-2 text-sm !no-underline border border-slate-300 dark:border-slate-600 px-2.5 py-1.5 rounded-md"
-    >
-      <IconGit className="w-5 h-5" />
-      View source
-    </a>
+    <MetaButtonLink kind="git" href={href}>
+      Source
+    </MetaButtonLink>
   );
 };
 

@@ -1,12 +1,12 @@
 import { MetaButtonLink } from './MetaButtonLink';
 
 const figmaUrl =
-  'https://www.figma.com/design/sQTQoPOMEnfWOJbJgEhkgv/Rise-Design-System?node-id=4875-87539';
+  'https://www.figma.com/design/sQTQoPOMEnfWOJbJgEhkgv/Rise-Design-System';
 
 const FigmaLink = ({
   node,
 }: { node: string } & React.ComponentPropsWithoutRef<'a'>) => {
-  const href = `${figmaUrl}&node-id=${node}`;
+  const href = `${figmaUrl}?node-id=${node}`;
   return (
     <MetaButtonLink kind="figma" href={href}>
       Figma

@@ -49,7 +49,7 @@ const DemoForm = () => {
     console.log('you submitted');
   };
 
-  const demoInputField = {
+  const demoInputField: FormFieldConfig<TextInput> = {
     label: 'Demo field',
     inputField: TextInput,
     inputOpts: {
@@ -60,7 +60,7 @@ const DemoForm = () => {
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <FormField field={demoInputField} />
+        <FormField fieldConfig={demoInputField} />
         <Button type="submit">Submit</Button>
       </form>
     </FormProvider>
@@ -74,26 +74,65 @@ And thats it you now have a fully working form using `react-hook-form`!
 
 ## FormField
 
-A component that wraps the `Field` component from `@ctct/ui-core` to include the current fields state, label, input, and error message. The component takes in a `field` object with the shape below.
+A component that wraps the `Field` component from `@ctct/ui-core` to include the current fields state, label, input, and error message. The component takes in a `fieldConfig` object with the shape below.
 
 ```ts
-interface Field {
-  label: string;
-  inputField: ElementType;
-  inputOpts: InputOpts;
+interface FormFieldConfig<
+  InputField extends ElementType = ElementType,
+  FooterField extends ElementType = ElementType
+> {
+  label?: string | ReactNode;
+  inputField: InputField;
+  inputOpts: InputOpts & ComponentProps<InputField>;
+  footerField?: FooterField;
+  footerOpts?: InputOpts & ComponentProps<FooterField>;
   className?: string;
 }
 ```
 
+This type was made generic to support typescript validation on inputOpts and footerOpts. You can use the type like this:
+
+```tsx
+// Input only
+const nameField: FormFieldConfig<TextInput> = {
+  label: 'Name',
+  inputField: TextInput,
+  inputOpts: {
+    formKey: 'name',
+  },
+};
+
+// Input and Footer
+const emailField: FormFieldConfig<TextInput, CheckboxInput> = {
+  label: 'Email',
+  inputField: TextInput,
+  inputOpts: {
+    formKey: 'email',
+  },
+  footerField: CheckboxInput,
+  footerOpts: {
+    formKey: 'permission',
+  },
+};
+```
+
 **label**
 
-The label for the field
+The label for the field. This is optional and also accepts a react node for more styling.
 
 **inputField**
 
 The field you want to display. You can select any of the shared inputs from the library or build your own special input for the current field. Read more about it [here](#input-fields).
 
 **inputOpts**
+
+The options that react-hook-form needs to register your field. Read more about it [here](#inputopts).
+
+**footerField**
+
+A field you want to display under the error message from the input field. You can select any of the shared inputs from the library or build your own special input for the current field. Read more about it [here](#input-fields).
+
+**footerOpts**
 
 The options that react-hook-form needs to register your field. Read more about it [here](#inputopts).
 

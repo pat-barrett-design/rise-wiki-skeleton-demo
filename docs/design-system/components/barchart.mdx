@@ -1,0 +1,187 @@
+---
+title: BarChart
+---
+
+<Summary>
+  A bar chart component built using{' '}
+  <Codename>[Recharts](https://recharts.org/)</Codename>. It supports
+  customizable tooltips, axis formatting, and hover states.
+</Summary>
+
+<ComponentMeta name="BarChart" library="ui-extended" />
+
+## Example
+
+<StorybookDemo
+  storyId="barchart--example"
+  library="ui-extended"
+  header="Example"
+  iframeHeight={450}
+/>
+
+## Configuration
+
+The `BarChart` component uses a `chartConfig` object to define the appearance and behavior of the chart. This configuration object allows you to specify colors, hover states, and background hover colors for each data key.
+
+### `chartConfig`
+
+The `chartConfig` prop accepts an object (`Record`) that defines the shape and configuration of your chart data. This object drives the definition of the other required props `chartData`, `dataKey`, and `xAxisKey` (more below).
+
+```tsx
+const exampleConfig = {
+  yourDataKey: {
+    color: '#8884d8',
+    hoverColor: '#82ca9d',
+    bgHoverColor: '#f5f5f5',
+  },
+  anotherDataKey: {
+    color: '#ffc658',
+    hoverColor: '#ff7300',
+    bgHoverColor: '#fff0e1',
+  },
+};
+```
+
+Each key corresponds to a `dataKey` in the chart. Each entry in the configuration object can include:
+
+- **`color`**: The fill color of the bars for the corresponding `dataKey`.
+- **`hoverColor`**: The fill color of the bars when hovered.
+- **`bgHoverColor`**: The background color of the chart when a bar is hovered.
+
+### Interaction with `chartData`, `dataKey`, and `xAxisKey`
+
+- **`chartData`**: An array of objects representing the data to be displayed in the chart. Each object should include keys that match the `dataKey` and `xAxisKey` values.
+- **`dataKey`**: Specifies the key in the `chartData` objects that represents the bar values.
+- **`xAxisKey`**: Specifies the key in the `chartData` objects that represents the x-axis values.
+
+## Custom Tooltip
+
+The `BarChart` component supports a customizable tooltip through the `renderTooltipContent` prop. This prop allows you to pass in a custom renderer to handle the display of the tooltip when hovering over a bar.
+
+### Typing the `payload`
+
+When using a custom tooltip renderer, you must type the `payload` to ensure type safety To do so, use the `TooltipPayload<TData>` type provided by the `BarChart` component. Replace `TData` with the type of your chart data.
+
+It's recommended to include assistive text for screen readers within the tooltip content. This can be done by using the `r-sr-only` class to hide text visually while keeping it accessible to screen readers.
+
+```tsx
+import { BarChart, TooltipPayload } from '@ctct/ui-extended';
+
+type MyDataType = {
+  name: string;
+  value: number;
+};
+
+const tooltipRenderer = (payload: TooltipPayload<MyDataType>) => {
+  const { value, payload: data } = payload[0];
+  return (
+    <div>
+      <span className="r-sr-only">
+        This is the tooltip for {data?.name}. The value is {value}. This text is
+        read by screen readers only.
+      </span>
+      <span aria-hidden="true">
+        <p>{data?.name}</p>
+        <p>{value}</p>
+      </span>
+    </div>
+  );
+};
+
+<BarChart
+  // other props...
+  renderTooltipContent={tooltipRenderer}
+/>;
+```
+
+<StorybookDemo
+  storyId="barchart--custom-tooltip"
+  library="ui-extended"
+  header="Custom Tooltip Example"
+  iframeHeight={450}
+/>
+
+## Custom Y-tick
+
+The y-tick refers to the labels on the y-axis of the bar chart. You can customize how these labels are displayed using the `renderYTick` prop. This prop accepts a function that takes a numeric value and returns a formatted string.
+
+```tsx
+const formatYTick = (value: number) => {
+  return `$${value}`; // Format as currency
+};
+
+<BarChart
+  // other props...
+  renderYTick={formatYTick}
+/>;
+```
+
+<StorybookDemo
+  storyId="barchart--custom-y-tick"
+  library="ui-extended"
+  header="Custom Y-Tick Example"
+  iframeHeight={450}
+/>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'The chart uses ARIA roles and properties to ensure accessibility.',
+    'The `aria-label` prop can be used to provide a descriptive label for the chart.',
+    'Ensure that the tooltip content is descriptive and meaningful for screen readers.',
+  ]}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'chartConfig',
+    type: 'ChartConfig',
+    typeMore:
+      'Record<string, { color: string?; hoverColor?: string; bgHoverColor?: string; }>',
+    description:
+      'Configuration object for the chart, including colors and hover states.',
+  },
+  {
+    name: 'chartData',
+    type: 'TData[]',
+    description: 'The data to be displayed in the chart.',
+  },
+  {
+    name: 'dataKey',
+    type: 'keyof TData & string',
+    description: 'The key in the data object that represents the bar values.',
+  },
+  {
+    name: 'xAxisKey',
+    type: 'keyof TData & string',
+    description:
+      'The key in the data object that represents the x-axis values.',
+  },
+  {
+    name: 'renderYTick',
+    type: '(value: number) => string',
+    description: 'Optional function to format the y-axis tick values.',
+  },
+  {
+    name: 'renderTooltipContent',
+    type: '(payload: TooltipPayload<TData>) => React.ReactNode',
+    description: 'Optional function to customize the content of the tooltip.',
+  },
+  {
+    name: 'ariaLabel',
+    type: 'string',
+    description: 'Accessible label for the chart.',
+  },
+  {
+    name: 'barSize',
+    type: 'number',
+    description: 'The width of the bars in the chart.',
+  },
+];
+
+<PropsTable data={propsData} />

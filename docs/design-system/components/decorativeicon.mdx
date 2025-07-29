@@ -1,0 +1,187 @@
+---
+title: DecorativeIcon
+---
+
+<Summary>
+  A container for decorative icons that provides a consistent background and
+  size.
+</Summary>
+
+<ComponentMeta name="DecorativeIcon" />
+
+## Examples
+
+<StorybookDemo
+  storyId="decorativeicon--example"
+  library="ui-extended"
+  header="Decorative Icon Example"
+  iframeHeight={150}
+/>
+
+## Usage Guidelines
+
+export const dos = [
+  'Use DecorativeIcon to provide a consistent background and size for icons.',
+  'Pair DecorativeIcon with icons that need to stand out visually.',
+  'Use appropriate colors to match the context of the UI.',
+];
+
+export const donts = [
+  'Avoid using DecorativeIcon for interactive elements. Use buttons or links instead.',
+  'Do not use overly large icons that exceed the container size.',
+];
+
+<Guidelines dos={dos} donts={donts} />
+
+## Variants
+
+<BulletedList
+  items={[
+    '**Primary:** The default color for decorative icons.',
+    '**Neutral:** A neutral color for less prominent icons.',
+    '**Success:** Indicates a positive or successful state.',
+    '**Error:** Indicates an error or negative state.',
+    '**Warning:** Indicates a warning or caution.',
+    '**Accent:** A color for highlighting or emphasizing icons.',
+  ]}
+/>
+
+### Gradient
+
+Applying a gradient to the DecorativeIcon is done in two steps:
+
+1. **Background Gradient**: Pass the `r-ai-gradient-background` class to apply a gradient background to the component.
+2. **Icon Gradient**: Use the `withGradient` utility to apply a gradient to the icon within the DecorativeIcon component.
+
+:::info
+These will supersede any color specified by the `color` prop.
+:::
+
+```tsx
+import { DecorativeIcon, withGradient } from '@ctct/ui-core';
+import { SparklesIcon } from '@ctct/ui-icons';
+
+const GradientIcon = withGradient(SparklesIcon);
+
+const GradientExample = () => (
+  <DecorativeIcon className="r-ai-gradient-background">
+    <GradientIcon />
+  </DecorativeIcon>
+);
+```
+
+<StorybookDemo
+  storyId="decorativeicon--gradient"
+  library="ui-extended"
+  header="With Gradient"
+  iframeHeight={150}
+/>
+
+## Sizes
+
+<BulletedList
+  items={[
+    '**Small (sm):** Ideal for compact UI elements.',
+    '**Medium (md, default):** Suitable for most use cases.',
+    '**Large (lg):** Used for prominent icons in headers or key areas.',
+    '**Extra Large (xl):** For highly emphasized icons in spacious layouts.',
+  ]}
+/>
+
+## Behavior
+
+<BulletedList
+  items={[
+    'Non-interactive by default.',
+    'Focus styles are applied for accessibility when used in focusable contexts.',
+  ]}
+/>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'The `role="presentation"` attribute is applied to indicate that the DecorativeIcon is purely visual.',
+    'Ensure that any icon inside the DecorativeIcon has appropriate `aria-label` or `aria-hidden` attributes for accessibility.',
+  ]}
+/>
+
+## API
+
+### Props
+
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'color',
+    type: "'primary' | 'neutral' | 'success' | 'error' | 'warning' | 'accent'",
+    defaultValue: 'primary',
+    description: 'The colors of the background and icon.',
+  },
+  {
+    name: 'size',
+    type: "'sm' | 'md' | 'lg' | 'xl'",
+    defaultValue: 'md',
+    description: 'The sizes of the container and icon.',
+  },
+  getCommonProp('style'),
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: [
+      '--decorative-icon-bg-primary',
+      '--decorative-icon-bg-neutral',
+      '--decorative-icon-bg-success',
+      '--decorative-icon-bg-error',
+      '--decorative-icon-bg-warning',
+      '--decorative-icon-bg-accent',
+    ],
+    description: 'The background color of the decorative icon.',
+  },
+  {
+    localVar: '--icon-color',
+    globalVars: [
+      '--decorative-icon-color-primary',
+      '--decorative-icon-color-neutral',
+      '--decorative-icon-color-success',
+      '--decorative-icon-color-error',
+      '--decorative-icon-color-warning',
+      '--decorative-icon-color-accent',
+    ],
+    description: 'The color of the icon inside the decorative icon.',
+  },
+  {
+    localVar: '--size',
+    globalVars: [
+      '--decorative-icon-size-sm',
+      '--decorative-icon-size-md',
+      '--decorative-icon-size-lg',
+      '--decorative-icon-size-xl',
+    ],
+    description: 'The size of the decorative icon container.',
+  },
+  {
+    localVar: '--icon-size',
+    globalVars: [
+      '--decorative-icon-icon-sm',
+      '--decorative-icon-icon-md',
+      '--decorative-icon-icon-lg',
+      '--decorative-icon-icon-xl',
+    ],
+    description: 'The size of the icon inside the decorative icon.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--decorative-icon-focus-default'],
+    description: 'The outline color of the decorative icon when focused.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />

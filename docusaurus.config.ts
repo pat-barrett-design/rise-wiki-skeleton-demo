@@ -173,28 +173,10 @@ const config: Config = {
               docId: 'docs/deploying/index',
               label: 'Deploying',
             },
-          ],
-        },
-        {
-          type: 'dropdown',
-          label: 'Troubleshooting Guides',
-          position: 'left',
-          to: 'troubleshooting',
-          items: [
             {
               type: 'doc',
-              label: 'Rise UI',
-              docId: 'troubleshooting/rise-ui',
-            },
-            {
-              type: 'doc',
-              label: 'Rise Adapter',
-              docId: 'troubleshooting/rise-adapter',
-            },
-            {
-              type: 'doc',
-              label: 'Rise Gateway',
-              docId: 'troubleshooting/rise-gateway',
+              docId: 'docs/troubleshooting/index',
+              label: 'Troubleshooting',
             },
           ],
         },

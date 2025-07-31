@@ -7,13 +7,22 @@ pagination_prev: null
 
 # Rise - Troubleshooting guide
 
+:::info
+Oh no, something went wrong! You are in the right place this is a guide to help understand and resolve issues.
+:::
+
 ### Purpose
 
-The purpose of the document is to provide guidelines for identifying and resolving production issues.
+This document outlines some important troubleshooting steps to follow in case of a failure or alert from any of the the Rise components. For more detailed information about the application, see the application pages below
+
+- [Rise UI](../applications/rise-ui)
+- [Rise Adapter](../applications/rise-adapter)
+- [Rise Gateway](../applications/rise-gateway)
+
 
 ### Scope
 
-The scope involves any rise specific kubernetes clusters and rise deployable components listed below.
+The scope involves any Rise specific kubernetes clusters and rise deployable components listed below.
 
 - Kubernetes Clusters
 - [rise-ui](https://ctct.atlassian.net/compass/component/a27b56f6-8727-4c3c-b165-68c391e54b37)
@@ -32,44 +41,23 @@ This section describes the standard expected behavior at various levels of the a
 
 Functional expectation describes the high level functional behavior of the application to make sure the application is functioning as deployed.
 
-- All v2 apis are routed through rise-giteway
-- `Basic` auth is used between `app-gateway` and `rise-gateway` and uses `X-Account-Id, X-User-Id` headers in the request to set the AccountId & UserId respectively
-- Mobile view for `/home` page loads without any issues
+- All `/v2` APIs are routed through rise-giteway
+- `Basic` auth is used between `app-gateway` and `rise-gateway` and uses `X-Account-Id`, `X-User-Id`, `X-Partner-Id`  headers in the request to set the AccountId, UserId and PartnerId respectively
+- An `X-CSRF-Token` is used with API requests to prevent cross site request forgery.
 
 #### Configuration Expectations
 
-    This section desribes the feature switches or other config related information that is mandatory for the app to function.
-
-To enable rise through app-gateway use the below feature switch.
-
-```js
-window.DistUI.accountSettings.createAccountSetting(
-  'app-gateway',
-  'enable_rise_routing',
-  true
-);
-```
-
-    To enable the mobile web use the below feature switch.
-
-```js
-window.DistUI.accountSettings.createAccountSetting(
-  'app-gateway',
-  'enable_mobile_web_redirect_new_accounts',
-  true
-);
-```
+This section desribes the feature switches or other config related information that is mandatory for the app to function.
 
 #### Logging & Monitoring
 
-- [Rise UI Dashboard](https://grafana.prod.rise.ctct.io/d/rise-ui-dashboard/rise-ui)
-- [Rise Adapter Dashboard](https://grafana.prod.rise.ctct.io/d/rise-adapter-dashboard/rise-adapter)
-- [Rise Gateway Dashboard](https://grafana.prod.rise.ctct.io/d/rise-gateway-dashboard/rise-gateway)
+For details on logging, see the [monitoring guide](../docs/observability). A table of quick links is provided below
 
-#### HealthCheck URI
-
-- Rise UI - `<host>/api/healthz`
-- Rise Gateway - `<host>/_/healthz`
+| Item | Details |
+| ---- | ------- |
+| [Grafana](https://grafana.prod.rise.ctct.io/) | This is the set of Grafana dashboards for monitoring. |
+| [ArgoCD](https://argocd.prod.rise.ctct.io/applications) | Access to all of the ArgoCD applications. Search for the desired application to see the status. See the [deploy instructions](../docs/deploying#production) for full details. |
+| [Jenkins](https://jenkins.prod.tools.ctct.io/job/rise/job/rise-deploy) | Deploy a new application to the Rise production setup. |
 
 #### Restart Expectations/System Alerts
 

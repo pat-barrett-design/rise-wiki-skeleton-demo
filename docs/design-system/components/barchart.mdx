@@ -54,11 +54,13 @@ Each key corresponds to a `dataKey` in the chart. Each entry in the configuratio
 - **`dataKey`**: Specifies the key in the `chartData` objects that represents the bar values.
 - **`xAxisKey`**: Specifies the key in the `chartData` objects that represents the x-axis values.
 
-## Custom Tooltip
+## Customizations
+
+### Custom Tooltip
 
 The `BarChart` component supports a customizable tooltip through the `renderTooltipContent` prop. This prop allows you to pass in a custom renderer to handle the display of the tooltip when hovering over a bar.
 
-### Typing the `payload`
+#### Typing the `payload`
 
 When using a custom tooltip renderer, you must type the `payload` to ensure type safety To do so, use the `TooltipPayload<TData>` type provided by the `BarChart` component. Replace `TData` with the type of your chart data.
 
@@ -101,7 +103,7 @@ const tooltipRenderer = (payload: TooltipPayload<MyDataType>) => {
   iframeHeight={450}
 />
 
-## Custom Y-tick
+### Custom Y-tick
 
 The y-tick refers to the labels on the y-axis of the bar chart. You can customize how these labels are displayed using the `renderYTick` prop. This prop accepts a function that takes a numeric value and returns a formatted string.
 
@@ -120,6 +122,63 @@ const formatYTick = (value: number) => {
   storyId="barchart--custom-y-tick"
   library="ui-extended"
   header="Custom Y-Tick Example"
+  iframeHeight={450}
+/>
+
+### Custom X-tick Labels
+
+By default, recharts will use its own internal algorithm to selectively hide/show labels based on the available space for the chart. You can override this by specifying the exact labels to be used with the `xAxisTicks` prop.
+
+:::tip
+To ensure type safety, you should strongly type your x-axis labels in your `chartData` type definition. This helps to prevent a user from passing in incorrect labels in the `xAxisTicks` array.
+:::
+
+```tsx
+type Category = 'Alpha' | 'Beta' | 'Gamma' | 'Delta' | 'Epsilon' | 'Zeta';
+
+type SampleData = {
+  category: Category;
+  value: number;
+};
+
+const sampleData: SampleData[] = [...];
+
+<BarChart
+  // other props...
+  xAxisTicks={['Alpha', 'Oops', 'Epsilon']}
+  // typescript will flag `Oops` since it is not a valid `Category`
+/>
+```
+
+<StorybookDemo
+  storyId="barchart--custom-x-axis-labels"
+  library="ui-extended"
+  header="Custom X-Axis Labels Example"
+  iframeHeight={450}
+/>
+
+### Override Bar Color
+
+Bar colors are defined in the `chartConfig` object, but you can override the color for specific entries in the `chartData` using the `getBarColorOverride` prop. This prop accepts a function that takes an entry and its index, returning a color string based on your custom logic.
+
+```tsx
+const myOverride = (entry: SampleData) => {
+  if (entry.category === 'Gamma') {
+    return 'var(--color-warning-500)'; // override color for 'Gamma'
+  }
+  return undefined; // use default color from chartConfig
+};
+
+<BarChart
+  // other props...
+  getBarColorOverride={myOverride}
+/>;
+```
+
+<StorybookDemo
+  storyId="barchart--override-bar-color"
+  library="ui-extended"
+  header="Custom X-Axis Labels Example"
   iframeHeight={450}
 />
 
@@ -163,6 +222,11 @@ export const propsData = [
       'The key in the data object that represents the x-axis values.',
   },
   {
+    name: 'xAxisTicks',
+    type: '(TData[TXKey] & string)[]',
+    description: 'Optionally specify specific x-axis tick labels to display.',
+  },
+  {
     name: 'renderYTick',
     type: '(value: number) => string',
     description: 'Optional function to format the y-axis tick values.',
@@ -182,6 +246,12 @@ export const propsData = [
     type: 'number',
     description: 'The width of the bars in the chart.',
   },
+  {
+    name: 'getBarColorOverride',
+    type: 'function',
+    typeMore: '(entry: TData, index: number) => string | undefined',
+    description: 'Optional function to override the bar color for specific entries.',
+  }
 ];
 
 <PropsTable data={propsData} />

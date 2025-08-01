@@ -27,49 +27,74 @@ clusters:
 contexts:
   - context:
       cluster: eks-prod-rise.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-prod
     name: ctct-rise-prod
   - context:
       cluster: eks-prod-tools.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-prod
     name: ctct-tools-prod
   - context:
       cluster: eks-qa-rise.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-qa
     name: ctct-rise-qa
   - context:
       cluster: eks-qa-tools.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-qa
     name: ctct-tools-qa
   - context:
       cluster: eks-stage-rise.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-stage
     name: ctct-rise-stage
   - context:
       cluster: eks-stage-tools.us-east-1.eksctl.io
-      user: ctct-azure-user
+      user: ctct-azure-user-stage
     name: ctct-tools-stage
 current-context: ctct-rise-qa
 kind: Config
 preferences: {}
 users:
-  - name: ctct-azure-user
-    user:
-      exec:
-        apiVersion: client.authentication.k8s.io/v1beta1
-        args:
-          - get-token
-          - --environment
-          - AzurePublicCloud
-          - --login
-          - interactive
-          - --server-id
-          - 1fe1879e-6111-4ea4-b432-23f89d80b5f1
-          - --client-id
-          - 1fe1879e-6111-4ea4-b432-23f89d80b5f1
-          - --tenant-id
-          - 9173e107-2425-4cab-bb85-af79e926065a
-        command: kubelogin
-        env: null
-        interactiveMode: IfAvailable
-        provideClusterInfo: false
+- name: ctct-azure-user-qa
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - get-token
+      - --login=interactive
+      - --server-id=c318080f-f966-4394-8590-d841357c66d2
+      - --client-id=c318080f-f966-4394-8590-d841357c66d2
+      - --tenant-id=102895b1-70e4-43d8-8c36-de1779847932
+      - --cache-dir=~/.kube/cache/kubelogin/rise-qa
+      command: kubelogin
+      env: null
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: ctct-azure-user-stage
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - get-token
+      - --login=interactive
+      - --server-id=b524bfad-2fbb-4f02-8199-3aa1ba11351c
+      - --client-id=b524bfad-2fbb-4f02-8199-3aa1ba11351c
+      - --tenant-id=102895b1-70e4-43d8-8c36-de1779847932
+      - --cache-dir=~/.kube/cache/kubelogin/rise-stage
+      command: kubelogin
+      env: null
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: ctct-azure-user-prod
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - get-token
+      - --login=interactive
+      - --server-id=ebbfea2b-185b-485c-b732-dec8bdad3f64
+      - --client-id=ebbfea2b-185b-485c-b732-dec8bdad3f64
+      - --tenant-id=102895b1-70e4-43d8-8c36-de1779847932
+      - --cache-dir=~/.kube/cache/kubelogin/rise-prod
+      command: kubelogin
+      env: null
+      interactiveMode: IfAvailable
+      provideClusterInfo: false

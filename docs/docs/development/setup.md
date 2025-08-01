@@ -17,7 +17,7 @@ In order to access any of the shared infrastructure, you must be added to these 
     - Request access in the [#rise-dev](https://constantcontact.enterprise.slack.com/archives/C07N09S3KFS) Slack channel
 
 :::tip
-Do this first, since it will take ~2 hours to sync.
+Do this first, as it may take up to 2 hours to sync.
 :::
 
 ### Dependencies
@@ -39,7 +39,7 @@ Rise components are designed to be cloud first and run in containers. You will n
 
   - Make sure your credsStore is set to ‘osxkeychain’ in `~/.docker/config.json`
 
-    ```
+    ```json
     {
       "auths": {
         "artifactory.roving.com": {}
@@ -51,24 +51,14 @@ Rise components are designed to be cloud first and run in containers. You will n
 
   - For more details, see the [Confluence guide](https://ctct.atlassian.net/wiki/spaces/ProdDel/pages/11542823005/Replacing+Docker+Desktop+with+Lima+and+Colima)
 
-- [kubectl](https://kubernetes.io/docs/reference/kubectl/)
-  ```
-  brew install kubectl
-  ```
+- Install the following dependencies
+    - [kubectl](https://kubernetes.io/docs/reference/kubectl/)
+    - [helm](https://helm.sh/)
+    - [azure-cli](https://learn.microsoft.com/en-us/cli/azure/)
+    - [kube-login](https://azure.github.io/kubelogin/install.html)
 
-- [helm](https://helm.sh/)
-  ```
-  brew install helm
-  ```
-
-- [azure-cli](https://learn.microsoft.com/en-us/cli/azure/)
-  ```
-  brew install azure-cli
-  ```
-
-- [kube-login](https://azure.github.io/kubelogin/install.html)
-  ```
-  brew install Azure/kubelogin/kubelogin
+  ```sh
+  brew install kubectl helm azure-cli Azure/kubelogin/kubelogin
   ```
 
 
@@ -76,36 +66,9 @@ Rise components are designed to be cloud first and run in containers. You will n
 
 To access the Kubernetes clusters that Rise runs on, you need to first setup the required authentication commands.
 
-Start by downloading [`kube-config.yaml`](/assets/kube-config.yaml) and putting it in a directory.
-
-:::important
-We are currently using special, non-CTCT accounts to access the Rise clusters. To access these clusters, you need an Azure account under the `@dykhoffmhotmail.onmicrosoft.com` domain. If you do not have one of these accounts, please reach out to [Matt Maynes](https://constantcontact.enterprise.slack.com/archives/D06GTSGDHE3) on Slack.
-:::
-
-Next, we can run these commands in that directory to setup authentication.
-
-:::note
-You will need the Azure CLI installed to run the next ste of commands. You can install it directly with brew using the following command.
+Start by downloading [`kube-config.yaml`](/assets/kube-config.yaml) and putting it in a directory and run the following in the same directory.
 
 ```bash
-brew update
-brew install azure-cli
-brew install Azure/kubelogin/kubelogin
-```
-:::
-
-When you run the following commands, you will be asked to pick a subscription, select the following
-
-```
-Select subscription/Tenant:  9173e107-2425-4cab-bb85-af79e926065a  9173e107-2425-4cab-bb85-af79e926065a
-```
-
-```bash
-login_to_azure() {
-  az login --allow-no-subscriptions \
-    --tenant 9173e107-2425-4cab-bb85-af79e926065a
-}
-
 update_kube_config() {
   default_kubeconfig=~/.kube/config
   default_kubeconfig_backup="${default_kubeconfig}-bak-$(date +%Y%m%d%H%M%S)"
@@ -117,11 +80,10 @@ update_kube_config() {
   export KUBECONFIG=${new_kube_config}:${default_kubeconfig_backup}
   kubectl config view --flatten >"${default_kubeconfig}"
 
-  kubectl config use-context ctct-qa-rise
+  kubectl config use-context ctct-rise-qa
   kubectl config set-context --current --namespace rise
 }
 
-login_to_azure
 update_kube_config
 ```
 
@@ -140,6 +102,14 @@ CURRENT   NAME               CLUSTER             AUTHINFO          NAMESPACE
           ctct-tools-qa      ctct-tools-qa       ctct-azure-user
           ctct-tools-stage   ctct-tools-stage    ctct-azure-user
 ```
+
+Do a final test by running the following
+
+```bash
+kubectl get pods
+```
+
+This should launch your browser where you can use your `@constantcontact.com` email address to login via SSO. Note that the prompt to login will go through a Microsoft login flow, complete the flow to access the cluster.
 
 :::warning
 Production access is granted as part of this setup but must only be used for emergency purposes. Always ensure that you are pointed at the appropriate cluster before running a destructive command such as `kubectl delete` or `helm uninstall`.

@@ -1,13 +1,16 @@
-import { IconFigma, IconGit } from '@ctct-theme/Icons';
+import { IconFigma, IconGit, IconStorybook } from '@ctct-theme/Icons';
 import { cn } from '@utils/cn';
 
-type ButtonKind = 'git' | 'figma';
+type ButtonKind = 'git' | 'figma' | 'storybook';
 
 const ButtonIcon = ({
   kind,
   ...props
-}: { kind?: ButtonKind } & React.ComponentPropsWithoutRef<'svg'>) =>
-  kind === 'figma' ? <IconFigma {...props} /> : <IconGit {...props} />;
+}: { kind?: ButtonKind } & React.ComponentPropsWithoutRef<'svg'>) => {
+  if (kind === 'figma') return <IconFigma {...props} />;
+  if (kind === 'storybook') return <IconStorybook {...props} />;
+  return <IconGit {...props} />;
+};
 
 const MetaButtonLink = ({
   kind,

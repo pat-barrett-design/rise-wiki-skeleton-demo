@@ -2,6 +2,7 @@ import { cn } from '@utils/cn';
 import { FigmaLink } from './FigmaLink';
 import { MetaTable } from './MetaTable';
 import { SourceLink } from './SourceLink';
+import { StorybookLink } from './StorybookLink';
 import type { RiseLibrary } from './types';
 
 interface ComponentMetaProps extends React.ComponentPropsWithoutRef<'div'> {
@@ -9,6 +10,7 @@ interface ComponentMetaProps extends React.ComponentPropsWithoutRef<'div'> {
   library?: RiseLibrary;
   importList?: string[];
   figmaId?: string;
+  storyPath?: RiseLibrary;
 }
 
 const ComponentMeta = ({
@@ -16,6 +18,7 @@ const ComponentMeta = ({
   library = 'ui-core',
   importList = [name],
   figmaId,
+  storyPath,
   className,
   ...props
 }: ComponentMetaProps) => {
@@ -28,6 +31,7 @@ const ComponentMeta = ({
       <div className="flex gap-2">
         <SourceLink name={name} library={library} />
         {figmaId && <FigmaLink node={figmaId} />}
+        {storyPath && <StorybookLink library={library} path={storyPath} />}
       </div>
     </div>
   );

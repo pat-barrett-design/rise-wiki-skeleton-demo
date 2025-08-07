@@ -7,22 +7,22 @@ sidebar_position: 1
 
 10:00 am:
 
-- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying by posting a message like `Cutting and deploying <MR story link> to stage`
 - Cut deploys for related services
 - Push cuts to stage by running the Jenkins deploy job
-- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you have completed cutting and deploying
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you have completed cutting and deploying. Please send a new message like `<MR story link> deploy to stage complete`. Do not reply as a thread so that our stakeholders can receive a channel notification.
 - Notify the [#rise-qe](https://constantcontact.enterprise.slack.com/archives/C08HQGD4H5F) Slack channel that the new changes are now available on stage to be tested.
 
 4:00 pm:
 
-- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying by posting a message like `Deploying final version of <MR story link> to stage`
 - Cut official releases version
 - Push official cuts to stage by running the Jenkins deploy job
-- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-stage](https://constantcontact.enterprise.slack.com/archives/C01V20SN3BL) Slack channels you are cutting and deploying. Please send a new message like `<MR story link> deploy to stage complete`. Do not reply as a thread so that our stakeholders can receive a channel notification.
 
 9:00 pm:
 
-- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are deploying
+- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are deploying by posting a message like `Deploying <MR story link> to production`
 - Switch your context to prod by running `kubectl config use-context ctct-rise-prod` in your terminal
 - Push official cuts to prod by running the Jenkins deploy job
 - Check the ArgoCD deployment is in "Suspended" mode
@@ -31,7 +31,7 @@ sidebar_position: 1
 - Confirm Grafana logs
 - Validate prod is up
 - Perform any Statsig changes
-- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are finished deploying
+- Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are finished deploying. Please send a new message like `<MR story link> deploy to production complete`. Do not reply as a thread so that our stakeholders can receive a channel notification.
 - Switch your context back to QA by running `kubectl config use-context ctct-rise-qa` in your terminal
 - Close your MR story
 
@@ -64,10 +64,13 @@ Before deploying to stage, ensure you post in [#deploy-stage](https://constantco
 :::info[Links]
 
 - [Jenkins](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/)
+- [Jenkins Canary Job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-canary/build?delay=0sec)
 - [Argo](https://argocd.stage.rise.ctct.io/applications)
   :::
 
-To deploy a release to stage, launch the [Rise deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/) selecting the app you wish to deploy as the `project`, and your desired version as the `version`. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
+There are two options to deploy:
+1. Regular deploy: To deploy a release to stage, launch the [Rise deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/) selecting the app you wish to deploy as the `project`, and your desired version as the `version`. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
+2. Canary deploy: To deploy a release to stage, launch the [Rise canary deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-canary/build?delay=0sec) and the three versions (one version each for the ui, adapter, and gateway) you'd like to deploy. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
 
 ![Rise Deploy: deploying the adapter to QA](/img/deploy/deploy-to-qa.png)
 

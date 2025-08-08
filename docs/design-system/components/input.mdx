@@ -29,6 +29,13 @@ export const propsData = [
     description: 'The height of the input.',
   },
   getCommonProp('hasError'),
+  {
+    name: 'shouldHideStatusIcon',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Indicate if the icon displayed at the end of the input representing its status should be hidden.',
+  }
 ];
 
 <PropsTable data={propsData} />

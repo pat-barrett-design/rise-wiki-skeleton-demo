@@ -68,9 +68,7 @@ Before deploying to stage, ensure you post in [#deploy-stage](https://constantco
 - [Argo](https://argocd.stage.rise.ctct.io/applications)
   :::
 
-There are two options to deploy:
-1. Regular deploy: To deploy a release to stage, launch the [Rise deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-deploy/) selecting the app you wish to deploy as the `project`, and your desired version as the `version`. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
-2. Canary deploy: To deploy a release to stage, launch the [Rise canary deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-canary/build?delay=0sec) and the three versions (one version each for the ui, adapter, and gateway) you'd like to deploy. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
+To deploy a release to stage, launch the [Rise canary deploy job](https://jenkins.stage.tools.ctct.io/job/rise/job/rise-canary/build?delay=0sec) and the three versions (one version each for the ui, adapter, and gateway) you'd like to deploy. If you aren't able to locate the version that you cut, please select the `StageCharts` option, it allows you to view additional versions. Please only select `StageCharts` if you cannot find the version you are looking for.
 
 ![Rise Deploy: deploying the adapter to QA](/img/deploy/deploy-to-qa.png)
 

@@ -6,6 +6,42 @@ title: Input
 
 <ComponentMeta name="Input" figmaId="5162-31795" storyPath="input" />
 
+## Examples
+
+<StorybookDemo storyId="input--example" header="Example" iframeHeight={80} />
+
+:::info
+For general purpose inputs, it is recommended to use the Input component in combination with [Field](./field) and its child component to provide consistent and accessible layout and labeling.
+:::
+
+### Error State
+
+By default, if `hasError` is set to `true`, the input will display an error state with a colored border and icon to indicate to users that there is an issue with the input.
+
+<StorybookDemo storyId="input--error" header="Error State" iframeHeight={80} />
+
+If you'd rather not display the error icon, set the `shouldHideStatusIcon` prop on the component.
+
+### Password Input
+
+Password inputs can be created by setting the `type` prop to `password`. A toggle icon will be displayed at the end of the input to allow users to show or hide the password.
+
+<StorybookDemo storyId="input--password" header="Password" iframeHeight={80} />
+
+### Adornments
+
+Adornments are elements that can be placed at the start or end of the input via the `startAdornment` and `endAdornment` props, respectively. You can use icons, text, etc.
+
+<StorybookDemo
+  storyId="input--end-adornment"
+  header="Adornment"
+  iframeHeight={80}
+/>
+
+:::tip
+When using adornments, you will need to set the padding of the input to ensure that the text does not overlap with the adornments. You can do this by passing in an appropriate tailwind class to the `className` prop of Input.
+:::
+
 ## Accessibility
 
 <BulletedList
@@ -35,7 +71,21 @@ export const propsData = [
     defaultValue: 'false',
     description:
       'Indicate if the icon displayed at the end of the input representing its status should be hidden.',
-  }
+  },
+  {
+    name: 'startAdornment',
+    type: 'ReactNode',
+    defaultValue: 'null',
+    description:
+      'An element to be displayed at the start of the input, such as an icon or text.',
+  },
+  {
+    name: 'endAdornment',
+    type: 'ReactNode',
+    defaultValue: 'null',
+    description:
+      'An element to be displayed at the end of the input, such as an icon or text.',
+  },
 ];
 
 <PropsTable data={propsData} />

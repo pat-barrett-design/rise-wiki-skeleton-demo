@@ -10,6 +10,47 @@ title: Fieldset
   storyPath="fieldset"
 />
 
+## Examples
+
+<StorybookDemo
+  storyId="fieldset--state-available"
+  header="Example"
+  iframeHeight={270}
+/>
+
+### State
+
+You can set the `state` prop to synchronize the visual state of all fields within the fieldset. This is useful for indicating the overall state of a group of related fields.
+
+<StorybookDemo
+  storyId="fieldset--state-disabled"
+  header="State Example"
+  iframeHeight={270}
+/>
+
+:::tip
+`FieldGroup` components can also have their own `state` prop to apply the state to all child fields therein. This allows for more granular control over the state of individual groups within a fieldset.
+:::
+
+### Layout
+
+For building a multi-column layout, set your base number of columns on `FieldGroup`. If using tailwind, you can use its [grid template columns](https://tailwindcss.com/docs/grid-template-columns) classes.
+
+Once you establish the base number of columns on `FieldGroup`, you can then apply [column size classes](https://tailwindcss.com/docs/grid-column) to each `Field` component.
+
+```tsx
+<FieldGroup className="r-grid-rows-4">
+  <Field className="r-col-span-3" /> // This field will span 3/4
+  <Field className="r-col-span-1" /> // This field will span 1/4
+</FieldGroup>
+```
+
+<StorybookDemo
+  storyId="fieldset--example"
+  header="Layout Example"
+  iframeHeight={870}
+/>
+
 ## Accessibility
 
 <BulletedList

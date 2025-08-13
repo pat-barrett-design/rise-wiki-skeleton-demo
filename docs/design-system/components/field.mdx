@@ -11,6 +11,56 @@ title: Field
   storyPath="field"
 />
 
+## Examples
+
+<StorybookDemo storyId="field--example" header="Example" iframeHeight={110} />
+
+### Inline Labels
+
+By default, the `kind` prop is set to `stacked`, which displays the label above the input. You can change this to `inline` to have the label next to the input. This is useful for things like checkboxes and radio buttons.
+
+<StorybookDemo
+  storyId="field--kind-inline-checkbox"
+  header="Inline"
+  iframeHeight={60}
+/>
+
+### Hint Text
+
+You can add helper text below the input by using the `HintText` subcomponent. This is useful for providing additional context or instructions to the user.
+
+<StorybookDemo
+  storyId="field--with-hint-text"
+  header="Hint Text"
+  iframeHeight={140}
+/>
+
+### Option Description
+
+For checkboxes and radio buttons, you can use the `OptionDescription` subcomponent to provide additional text that describes the option.
+
+<StorybookDemo
+  storyId="field--with option-description"
+  header="Option Description"
+  iframeHeight={90}
+/>
+
+### State
+
+You can set the `state` prop to synchronize the visual state of the label, input, and optional hint text.
+
+<StorybookDemo storyId="field--state-error" header="State" iframeHeight={470} />
+
+:::info
+For radios and checkboxes, the error state is applied to the group, not the individual input. Therefore, there is no visual error state for individual radios/checkboxes
+:::
+
+State can also be set on `Fieldset` and `FieldGroup` components to apply the state to all child fields therein. See the [Fieldset](./fieldset) component for more details.
+
+:::tip
+If `state` is being set at multiple levels in the tree, the one closest to the Input will take precedence.
+:::
+
 ## Accessibility
 
 <BulletedList

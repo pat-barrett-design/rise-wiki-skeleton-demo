@@ -18,15 +18,7 @@ See https://www.conventionalcommits.org/en/v1.0.0/ for details
 
 <!-- What are you changing and why? -->
 
-## Links
-
-- 🚀 [JIRA](https://ctct.atlassian.net/browse/CPD-____)
-
-## Images
-
-<!-- If you work involves visual changes, please include screenshot(s) of the relevant Storybook pages. -->
-
 ## Checklist
 
-- [ ] I have performed a self-review of my code
+- [ ] I have performed a self-review of my documentation
 - [ ] I tested the wiki locally to ensure all updates work and render as expected

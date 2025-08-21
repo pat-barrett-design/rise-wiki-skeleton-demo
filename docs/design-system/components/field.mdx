@@ -128,6 +128,12 @@ export const propsData = [
       description:
         'The color of the label. Specifying a color here will manually override the color set by the contextual `state`, if any.',
     },
+    {
+      name: 'forInput',
+      type: 'string',
+      description:
+        "Allows the label to be explicitly associated with a form input. This takes precedence over the inputId provided by `FieldProvider` context. Useful when using Label outside of a `FieldProvider` or when you need to override the context's value.",
+    },
   ]}
 />
 

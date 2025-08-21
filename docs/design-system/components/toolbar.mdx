@@ -1,0 +1,135 @@
+---
+title: Toolbar
+---
+
+<Summary>
+  A container for grouping interactive elements of a related nature. Toolbars
+  are typically used to provide quick access to actions or controls that are
+  relevant to the current context or content.
+</Summary>
+
+<ComponentMeta
+  name="Toolbar"
+  importList={[
+    'Toolbar',
+    'ToolbarItem',
+    'ToolbarButton',
+    'ToolbarText',
+    'ToolbarSeparator',
+  ]}
+  figmaId="20634-14088"
+  storyPath="toolbar"
+/>
+
+## Examples
+
+<StorybookDemo
+  storyId="toolbar--default"
+  header="Default Toolbar"
+  iframeHeight={120}
+/>
+
+### Rounded Corners
+
+By default, the toolbar has rounded corners on all sides. You can change this via the `rounded` prop.
+
+<StorybookDemo
+  storyId="toolbar--rounded-left"
+  header="Rounded Left"
+  iframeHeight={120}
+/>
+
+<StorybookDemo
+  storyId="toolbar--rounded-right"
+  header="Rounded Right"
+  iframeHeight={120}
+/>
+
+<StorybookDemo
+  storyId="toolbar--rounded-none"
+  header="Rounded None"
+  iframeHeight={120}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'md' | 'lg'",
+    defaultValue: 'md',
+    description: 'The size of the toolbar. Matches `Input` sizes',
+  },
+  {
+    name: 'rounded',
+    type: "'all' | 'left' | 'right' | 'none'",
+    defaultValue: 'all',
+    description: 'Indicate which sides, if any, should have rounded corners.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--border',
+    globalVars: ['--input-border-default'],
+    description: 'The border color of the toolbar.',
+  },
+  {
+    localVar: '--text',
+    globalVars: ['--text-color-dark'],
+    description: 'The text color of toolbar content.',
+  },
+  {
+    localVar: '--height',
+    globalVars: ['--input-height-sm', '--input-height-md'],
+    description: 'The height of the toolbar. Matches input heights.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
+### Subcomponents
+
+<List>
+  <Subcomponent
+    name="ToolbarItem"
+    description="A wrapper for individual elements in the toolbar."
+  />
+  <Subcomponent
+    name="ToolbarButton"
+    description="A button styled for use within a toolbar."
+    level={2}
+    hasProps
+  />
+  <Subcomponent
+    name="ToolbarText"
+    description="Text content displayed within the toolbar. Use only when not using `ToolbarButton`."
+    level={2}
+  />
+  <Subcomponent
+    name="ToolbarSeparator"
+    description="A visual separator between toolbar items."
+  />
+</List>
+
+#### <Codename>ToolbarButton</Codename>
+
+export const cssVarsToolbarButton = [
+  {
+    localVar: '--bg-hover',
+    globalVars: ['--button-bg-hover-light-neutral'],
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--input-focus-default'],
+    description: 'The glow color around the button when focused.',
+  },
+];
+
+<CssVarsTable data={cssVarsToolbarButton} />

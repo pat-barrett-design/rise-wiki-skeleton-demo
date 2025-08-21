@@ -42,10 +42,10 @@ Use variants to establish a clear hierarchy and convey the meaning of actions, g
 <BulletedList
   items={[
     '**Primary:** Represents the most important action on a page. Limited to one per page and reserved for positive actions that drive the primary goal.',
-    '**Secondary:** Used for supplemental actions that support the primary task but are not the main focus.',
-    '**Tertiary:** Indicates less critical actions that are optional for users. These can appear multiple times on a page or experience. ',
-    '**Destructive Primary:** Represents actions that remove data or undo progress. Use only for destructive actions—not for error states that require corrective, positive actions. ',
-    '**Destructive Secondary:** Denotes a destructive action lower in hierarchy than the primary danger action. ',
+    '**accent:** Used for supplemental actions that support the primary task but are not the main focus.',
+    '**neutral:** Indicates less critical actions that are optional for users. These can appear multiple times on a page or experience. ',
+    '**danger Primary:** Represents actions that remove data or undo progress. Use only for danger actions—not for error states that require corrective, positive actions. ',
+    '**danger accent:** Denotes a danger action lower in hierarchy than the primary danger action. ',
     '**Featured:** Highlights actions involving premium or exclusive features, especially when an upgrade is needed. Always include the featured diamond icon with this variant.',
   ]}
 />
@@ -64,7 +64,7 @@ Use variants to establish a clear hierarchy and convey the meaning of actions, g
 <BulletedList
   items={[
     'When buttons are grouped, hierarchy flows from highest priority on the right to lowest on the left, or from top to bottom.',
-    "An affirmative action advances the user's progress (e.g., Save or Delete) and should occupy the primary position. A dismissive action, which reverts the user’s progress (e.g., Cancel), should be placed to the left or below the affirmative action. In some contexts, an affirmative action may also be destructive.",
+    "An affirmative action advances the user's progress (e.g., Save or Delete) and should occupy the primary position. A dismissive action, which reverts the user’s progress (e.g., Cancel), should be placed to the left or below the affirmative action. In some contexts, an affirmative action may also be danger.",
   ]}
 />
 
@@ -85,7 +85,7 @@ export const propsData = [
   },
   {
     name: 'color',
-    type: "'primary' | 'secondary' | 'tertiary' | 'destructive'",
+    type: "'primary' | 'accent' | 'neutral' | 'danger'",
     defaultValue: 'primary',
     description: 'The color of the button.',
   },
@@ -113,9 +113,9 @@ export const cssVarsData = [
     localVar: '--bg',
     globalVars: [
       '--button-bg-primary',
-      '--button-bg-secondary',
-      '--button-bg-tertiary',
-      '--button-bg-destructive',
+      '--button-bg-accent',
+      '--button-bg-neutral',
+      '--button-bg-danger',
     ],
     description: 'The background color of the button.',
   },
@@ -123,13 +123,13 @@ export const cssVarsData = [
     localVar: '--bg-hover',
     globalVars: [
       '--button-bg-hover-dark-primary',
-      '--button-bg-hover-dark-secondary',
-      '--button-bg-hover-dark-tertiary',
-      '--button-bg-hover-dark-destructive',
+      '--button-bg-hover-dark-accent',
+      '--button-bg-hover-dark-neutral',
+      '--button-bg-hover-dark-danger',
       '--button-bg-hover-light-primary',
-      '--button-bg-hover-light-secondary',
-      '--button-bg-hover-light-tertiary',
-      '--button-bg-hover-light-destructive',
+      '--button-bg-hover-light-accent',
+      '--button-bg-hover-light-neutral',
+      '--button-bg-hover-light-danger',
     ],
     description: 'The background color of the button on hover.',
   },
@@ -137,9 +137,9 @@ export const cssVarsData = [
     localVar: '--border',
     globalVars: [
       '--button-border-primary',
-      '--button-border-secondary',
-      '--button-border-tertiary',
-      '--button-border-destructive',
+      '--button-border-accent',
+      '--button-border-neutral',
+      '--button-border-danger',
     ],
     description: 'The border color of the button.',
   },
@@ -158,9 +158,9 @@ export const cssVarsData = [
     localVar: '--link-underline',
     globalVars: [
       '--button-underline-primary',
-      '--button-underline-secondary',
-      '--button-underline-tertiary',
-      '--button-underline-destructive',
+      '--button-underline-accent',
+      '--button-underline-neutral',
+      '--button-underline-danger',
     ],
     description: 'The underline color of the `link` button on hover.',
   },
@@ -168,9 +168,9 @@ export const cssVarsData = [
     localVar: '--text',
     globalVars: [
       '--button-text-primary',
-      '--button-text-secondary',
-      '--button-text-tertiary',
-      '--button-text-destructive',
+      '--button-text-accent',
+      '--button-text-neutral',
+      '--button-text-danger',
     ],
     description: 'The text color of the button.',
   },

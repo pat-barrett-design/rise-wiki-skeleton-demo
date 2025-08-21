@@ -30,7 +30,7 @@ Password inputs can be created by setting the `type` prop to `password`. A toggl
 
 ### Adornments
 
-Adornments are elements that can be placed at the start or end of the input via the `startAdornment` and `endAdornment` props, respectively. You can use icons, text, etc.
+Adornments are elements that can be placed at the start or end of the input via the `startAdornment` and `endAdornment` props, respectively.
 
 <StorybookDemo
   storyId="input--end-adornment"
@@ -39,8 +39,44 @@ Adornments are elements that can be placed at the start or end of the input via 
 />
 
 :::tip
-When using adornments, you will need to set the padding of the input to ensure that the text does not overlap with the adornments. You can do this by passing in an appropriate tailwind class to the `className` prop of Input.
+When using adornments, you will need to set the padding of the input to ensure that the text does not overlap the adornments.
 :::
+
+#### Complex Adornments
+
+Adornments can be more complex than just an icon or text. You can use any React node as an adornment, such as a [Button](./button) or [Toolbar](./toolbar).
+
+<StorybookDemo
+  storyId="input--button-adornment"
+  header="Button Adornment"
+  iframeHeight={80}
+/>
+
+Depending on the adornment, you may need to adjust some of the styles on the component to ensure that it displays correctly within the Input.
+
+For example, in the `Button` above, we had to adjust the border radius and color.
+
+```tsx
+<Button className="r-rounded-l-none r-border-[theme(input.border.default)]">
+  Action
+</Button>
+```
+
+Other components may be adjusted via their built-in props, such as the [Toolbar](./toolbar).
+
+<StorybookDemo
+  storyId="input--toolbar-adornment"
+  header="Toolbar Adornment"
+  iframeHeight={80}
+/>
+
+Here, we used the `rounded` prop.
+
+```tsx
+<Toolbar rounded="right">
+  {...}
+</Toolbar>
+```
 
 ## Accessibility
 
@@ -95,7 +131,7 @@ export const propsData = [
 :::danger
 Changing the global variable(s) for <Codename className="text-sm">Input</Codename> will affect all components that reference them.
 These include [Accordion](./accordion), [Badge](./badge), [Button](./button), [Card](./card), [Carousel](./carousel), [Checkbox](./checkbox), [ColorPicker](./colorpicker), [Combobox](./combobox),
-[Command](./command), [Dialog](./dialog), [FilePicker](./filepicker), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), [Textarea](./textarea), and [Timeline](./timeline).
+[Command](./command), [Dialog](./dialog), [FilePicker](./filepicker), [RadioGroupItem](./radiogroup), [SelectTrigger](./select), [Textarea](./textarea), [Timeline](./timeline), and [Toolbar](./toolbar).
 :::
 
 export const cssVarsInputBase = [

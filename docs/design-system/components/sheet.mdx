@@ -88,10 +88,9 @@ import { dialogContentProps } from './dialog.mdx';
   data={[
     {
       name: 'side',
-      type: 'string',
+      type: "'right' | 'left' | 'top' | 'bottom'",
       defaultValue: 'right',
-      description:
-        'The side the sheet should come from either `right`, `left`, `top`, or `bottom`',
+      description: 'The side the sheet will slide in from when opened.',
     },
     ...dialogContentProps,
     {

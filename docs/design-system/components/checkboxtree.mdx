@@ -1,0 +1,136 @@
+---
+title: CheckboxTree
+---
+
+<Summary>
+  A hierarchical tree structure with checkboxes that allows users to select one
+  or more items, including nested options.
+</Summary>
+
+<ComponentMeta
+  name="CheckboxTree"
+  library="ui-extended"
+  figmaId="20426-34173"
+  storyPath="checkboxtree"
+/>
+
+## Examples
+
+<StorybookDemo
+  storyId="checkboxtree--example"
+  header="Example"
+  library="ui-extended"
+  iframeHeight={600}
+/>
+
+## Behavior
+
+When a user interacts with a checkbox in the tree, the component updates the state of that checkbox and its parent and child checkboxes accordingly. This includes handling indeterminate states for parent checkboxes when some, but not all, of their child checkboxes are selected.
+
+## Data
+
+Tree data is provided to the component via the `treeData` prop, which is an array of type `TreeNode`. Each node should have an `id`, `label`, and an optional `children` array for nested nodes.
+
+```tsx
+interface TreeNode {
+  id: string;
+  label: ReactNode;
+  children?: TreeNode[];
+}
+```
+
+An example:
+
+```tsx
+const treeData: TreeNode[] = [
+  {
+    id: 'parent1',
+    label: 'Parent 1',
+    children: [
+      { id: 'child1', label: 'Child 1' },
+      { id: 'child2', label: 'Child 2' },
+    ],
+  },
+  {
+    id: 'parent2',
+    label: 'Parent 2',
+  },
+];
+```
+
+## State
+
+CheckboxTree is a controlled component, meaning it has no internal state. The state of currently checked and disabled nodes are managed by the parent via the `checkedNodes` and `disabledNodes` props, respectively. The component provides an `onCheckedChange` callback that is triggered whenever a checkbox is checked or unchecked, allowing the parent component to update the state accordingly based on user interaction.
+
+:::info
+Indeterminate states are automatically inferred by the component based on the state of child checkboxes.
+:::
+
+### Checked and Disabled Nodes
+
+To specify checked or disabled nodes, use the `checkedNodes` or `disabledNodes` props to pass in an object where each key corresponds to a node `id` defined in `treeData` and the values are booleans indicating whether the node is checked or disabled.
+
+```tsx
+// note that the ids correspond to those defined in treeData earlier
+const checkedNodes = {
+  parent1: true, // Parent 1 is checked
+  child1: true, // Child 1 is checked
+  child2: false, // Child 2 is unchecked
+  parent2: false, // Parent 2 is unchecked
+};
+```
+
+:::tip
+Omitting a node from the `checkedNodes` or `disabledNodes` object will default it to `false`.
+:::
+
+## Usage Guidelines
+
+export const dos = [
+  'Use `CheckboxTree` for hierarchical data where users need to select multiple options.',
+  'Ensure that the tree structure is clear and easy to navigate.',
+  'Provide meaningful labels for each node.',
+];
+
+export const donts = [
+  'Avoid using `CheckboxTree` for flat lists; use a standard checkbox group instead.',
+  'Do not overload the tree with too many levels of nesting, as it can become difficult to navigate.',
+];
+
+<Guidelines dos={dos} donts={donts} />
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'treeData',
+    type: 'TreeNode[]',
+    typeMore: '{ id: string; label: ReactNode; children?: TreeNode[]; }',
+    description: 'An array of nodes representing the tree structure.',
+  },
+  {
+    name: 'checkedNodes',
+    type: 'NodeStates',
+    typeMore: 'Record<string, boolean>',
+    description:
+      'An object representing the checked state of nodes keyed by `id`.',
+  },
+  {
+    name: 'disablededNodes',
+    type: 'NodeStates',
+    typeMore: 'Record<string, boolean>',
+    description:
+      'An object representing the disabled state of nodes keyed by `id`.',
+  },
+  {
+    name: 'onCheckedChange',
+    type: 'function',
+    typeMore: '(node: TreeNode, checked: boolean) => void',
+    description:
+      'Callback function that is called when a node is checked or unchecked.',
+  },
+];
+
+<PropsTable data={propsData} />

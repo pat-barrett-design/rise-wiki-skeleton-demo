@@ -122,6 +122,14 @@ export const propsData = [
     description:
       'An element to be displayed at the end of the input, such as an icon or text.',
   },
+  {
+    name: 'renderOrder',
+    type: 'InputSlot[]',
+    typeMore: "('start' | 'input' | 'end')[]",
+    defaultValue: "['start', 'input', 'end']",
+    description:
+      'An array defining the DOM rendering order of adornments in relation to the input field. Useful for customizing tab order for keyboard navigation.',
+  },
 ];
 
 <PropsTable data={propsData} />

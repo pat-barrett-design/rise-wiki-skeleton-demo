@@ -25,6 +25,14 @@ By default, the `kind` prop is set to `stacked`, which displays the label above 
   iframeHeight={60}
 />
 
+For switches, use the `inline-switch` option to align the label next to the switch.
+
+<StorybookDemo
+  storyId="field--kind-inline-switch"
+  header="Inline Switch"
+  iframeHeight={60}
+/>
+
 ### Hint Text
 
 You can add helper text below the input by using the `HintText` subcomponent. This is useful for providing additional context or instructions to the user.
@@ -84,7 +92,7 @@ export const propsData = [
   },
   {
     name: 'kind',
-    type: "'inline' | 'stacked'",
+    type: "'inline' | 'inline-switch' | 'stacked'",
     defaultValue: 'stacked',
     description:
       'The layout of the label and input in relation to one another.',

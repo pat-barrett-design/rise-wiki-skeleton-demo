@@ -164,5 +164,5 @@ WHERE
   (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
   AND (level = 'error')
   AND (body like '%SEARCH TEXT%')
-ORDER BY timestamp ASC LIMIT 1000
+ORDER BY Timestamp ASC LIMIT 1000
 ```

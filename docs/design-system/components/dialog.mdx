@@ -120,6 +120,13 @@ export const dialogTriggerProps = [getCommonProp('asChild')];
 #### <Codename>DialogContent</Codename>
 
 export const dialogContentProps = [
+  {
+    name: 'variant',
+    type: "'contained' | 'fullscreen'",
+    defaultValue: "'contained'",
+    description:
+      'The visual style of the dialog. `contained` is a centered dialog with a max-width, while `fullscreen` takes up the entire screen.',
+  },
   getCommonProp('asChild'),
   {
     name: 'onOpenAutoFocus',

@@ -32,6 +32,37 @@ title: Dialog
   sandbox="dialog"
 />
 
+## Variants
+
+By default, the `Dialog` component is rendered as a centered modal with a max-width as shown above.
+
+### Full-Screen
+
+The `Dialog` component can be rendered in a full-screen mode by setting the `variant` prop of `DialogContent` to `fullscreen`.
+
+<StorybookDemo
+  storyId="dialog--full-screen"
+  header="Full-Screen Dialog"
+  iframeHeight={630}
+/>
+
+:::tip
+To have the main content area fill the entire dialog, you may need to wrap it in a container with its height set to `100%`.
+:::
+
+```tsx
+<DialogContent variant="fullscreen">
+  <DialogHeader>
+    <DialogTitle>...</DialogTitle>
+    <DialogDescription>...</DialogDescription>
+  </DialogHeader>
+  <div className="r-h-full">
+    <!-- Main content goes here -->
+  </div>
+  <DialogFooter>...</DialogFooter>
+</DialogContent>
+```
+
 ## Accessibility
 
 <BulletedList

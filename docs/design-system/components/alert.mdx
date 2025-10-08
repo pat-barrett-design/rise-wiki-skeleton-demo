@@ -16,24 +16,18 @@ title: Alert
     'AlertTitle',
   ]}
   figmaId="4875-87532"
-  storyPath="alert"
+  hasStory
+  hasSandbox
 />
 
-## Examples
+## Example
 
 <StorybookDemo
-  storyId="alert--banner"
-  header="Global - Mobile"
-  iframeHeight={800}
+  storyId="alert--example"
+  header="Success Alert"
+  iframeHeight={180}
+  sandbox="alert"
 />
-
-<StorybookDemo
-  storyId="alert--inline"
-  header="Global - Desktop"
-  iframeHeight={680}
-/>
-
-<StorybookDemo storyId="alert--stacked" header="In-page" iframeHeight={810} />
 
 ## Anatomy
 
@@ -130,7 +124,7 @@ export const donts = [
 
 ## Use Case Examples
 
-#Alert Banner: Global Messages
+### Alert Banner: Global Messages
 
 <BulletedList
   items={[
@@ -144,9 +138,11 @@ export const donts = [
   ![Global Banner Use Case Examples](/img/components/alert/banners.svg)
 </Exhibit>
 
-#Alert Card: Inline Messages
-'**1. Error or Warning Messages:** Use to notify users of issues related to a specific page or section.',
-'Examples:',
+### Alert Card: Inline Messages
+
+**1. Error or Warning Messages:** Use to notify users of issues related to a specific page or section.
+
+Examples:
 
 <BulletedList
   items={[
@@ -154,7 +150,9 @@ export const donts = [
     'The system fails to load or retrieve data for the section.',
   ]}
 />
-'Behavior:',
+
+Behavior:
+
 <BulletedList
   items={[
     'Appears on page load or after a user action (e.g. form submission)',
@@ -166,8 +164,9 @@ export const donts = [
   ![Global Banner Use Case Examples](/img/components/alert/inline_errors.jpg)
 </Exhibit>
 
-'**2. Informational / New Feature Messages:** Use to draw attention to helpful tips, important recommendations, or new capabilities within the product.',
-'Examples:',
+**2. Informational / New Feature Messages:** Use to draw attention to helpful tips, important recommendations, or new capabilities within the product.
+
+Examples:
 
 <BulletedList
   items={[
@@ -176,7 +175,9 @@ export const donts = [
     'Announcement of a new capability or change in functionality',
   ]}
 />
-'Behavior:',
+
+Behavior:
+
 <BulletedList
   items={[
     'Should stand out more than regular content but not as prominently as a modal or global banner',
@@ -184,10 +185,14 @@ export const donts = [
     "Should be dismissible if it's not a persistent message",
   ]}
 />
-<Exhibit heading="Inline Info/New Feature Alert Examples">![Inline Info/New Use Case Examples](/img/components/alert/inline_infoandnew.jpg)</Exhibit>
+<Exhibit heading="Inline Info/New Feature Alert Examples">
+  ![Inline Info/New Use Case
+  Examples](/img/components/alert/inline_infoandnew.jpg)
+</Exhibit>
 
-'**3. Success Messages:** Use to confirm when an action related to the current section or page has completed successfully.',
-'Examples:',
+**3. Success Messages:** Use to confirm when an action related to the current section or page has completed successfully.
+
+Examples:
 
 <BulletedList
   items={[
@@ -195,7 +200,9 @@ export const donts = [
     'Information was successfully retrieved or updated',
   ]}
 />
-'Behavior:',
+
+Behavior:
+
 <BulletedList
   items={[
     'Should be shown in context, close to the related content or form',
@@ -203,9 +210,9 @@ export const donts = [
     "Should be dismissible if it's not a persistent message",
   ]}
 />
-<Exhibit heading="Inline Success Alert Examples">![Inline Success Use Case Examples](/img/components/alert/inline_success.jpg)</Exhibit>
-
-/>
+<Exhibit heading="Inline Success Alert Examples">
+  ![Inline Success Use Case Examples](/img/components/alert/inline_success.jpg)
+</Exhibit>
 
 ## Accessibility
 

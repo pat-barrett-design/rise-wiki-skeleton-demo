@@ -1,7 +1,7 @@
-import { IconFigma, IconGit, IconStorybook } from '@ctct-theme/Icons';
+import { IconCode, IconFigma, IconGit, IconStorybook } from '@ctct-theme/Icons';
 import { cn } from '@utils/cn';
 
-type ButtonKind = 'git' | 'figma' | 'storybook';
+type ButtonKind = 'git' | 'figma' | 'sandbox' | 'storybook';
 
 const ButtonIcon = ({
   kind,
@@ -9,6 +9,7 @@ const ButtonIcon = ({
 }: { kind?: ButtonKind } & React.ComponentPropsWithoutRef<'svg'>) => {
   if (kind === 'figma') return <IconFigma {...props} />;
   if (kind === 'storybook') return <IconStorybook {...props} />;
+  if (kind === 'sandbox') return <IconCode {...props} />;
   return <IconGit {...props} />;
 };
 

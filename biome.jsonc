@@ -34,6 +34,9 @@
   "css": {
     "formatter": {
       "quoteStyle": "single"
+    },
+    "parser": {
+      "cssModules": true
     }
   },
   "javascript": {
@@ -42,7 +45,7 @@
       "jsxQuoteStyle": "double",
       "quoteStyle": "single",
       "semicolons": "always",
-      "trailingCommas": "all"
+      "trailingCommas": "es5"
     }
   }
 }

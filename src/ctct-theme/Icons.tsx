@@ -1,5 +1,49 @@
 import type { SVGProps } from 'react';
 
+function IconPlus(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>plus</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M12 5v14m-7-7h14"
+      />
+    </svg>
+  );
+}
+
+function IconMinus(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>minus</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M5 12h14"
+      />
+    </svg>
+  );
+}
+
 function TablerBrandFigma(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -117,6 +161,50 @@ function TablerCircleMinus(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function TablerCode(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>code</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"
+      />
+    </svg>
+  );
+}
+
+function TablerExternalLink(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>external link</title>
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"
+      />
+    </svg>
+  );
+}
+
 function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -142,10 +230,14 @@ function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
 }
 
 export {
+  IconMinus,
+  IconPlus,
   TablerBrandFigma as IconFigma,
   TablerBrandGit as IconGit,
   TablerBrandStorybook as IconStorybook,
   TablerCircleCheck as IconCircleCheck,
   TablerCircleMinus as IconCircleMinus,
+  TablerCode as IconCode,
+  TablerExternalLink as IconExternalLink,
   TablerInfoCircle as IconInfoCircle,
 };

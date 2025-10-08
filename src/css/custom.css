@@ -75,6 +75,10 @@ mark {
   background-color: #ffc26b;
 }
 
+blockquote {
+  margin-bottom: var(--ifm-leading);
+}
+
 .hero {
   @apply dark:bg-sky-800;
 }
@@ -110,6 +114,15 @@ header > h1 {
 .markdown {
   @apply text-zinc-700;
   @apply dark:text-zinc-100;
+}
+
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  @apply flex;
+  @apply items-center;
 }
 
 .markdown h2 {

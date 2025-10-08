@@ -8,15 +8,16 @@ title: BarChart
   customizable tooltips, axis formatting, and hover states.
 </Summary>
 
-<ComponentMeta name="BarChart" library="ui-extended" storyPath="barchart" />
+<ComponentMeta name="BarChart" library="ui-extended" hasStory hasSandbox />
 
 ## Example
 
 <StorybookDemo
   storyId="barchart--example"
   library="ui-extended"
-  header="Example"
-  iframeHeight={450}
+  header="BarChart"
+  iframeHeight={480}
+  sandbox="barchart"
 />
 
 ## Configuration
@@ -250,8 +251,9 @@ export const propsData = [
     name: 'getBarColorOverride',
     type: 'function',
     typeMore: '(entry: TData, index: number) => string | undefined',
-    description: 'Optional function to override the bar color for specific entries.',
-  }
+    description:
+      'Optional function to override the bar color for specific entries.',
+  },
 ];
 
 <PropsTable data={propsData} />

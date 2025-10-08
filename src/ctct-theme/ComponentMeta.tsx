@@ -1,6 +1,7 @@
 import { cn } from '@utils/cn';
 import { FigmaLink } from './FigmaLink';
 import { MetaTable } from './MetaTable';
+import { SandboxLink } from './SandboxLink';
 import { SourceLink } from './SourceLink';
 import { StorybookLink } from './StorybookLink';
 import type { RiseLibrary } from './types';
@@ -10,7 +11,8 @@ interface ComponentMetaProps extends React.ComponentPropsWithoutRef<'div'> {
   library?: RiseLibrary;
   importList?: string[];
   figmaId?: string;
-  storyPath?: RiseLibrary;
+  hasStory?: boolean;
+  hasSandbox?: boolean;
 }
 
 const ComponentMeta = ({
@@ -18,10 +20,12 @@ const ComponentMeta = ({
   library = 'ui-core',
   importList = [name],
   figmaId,
-  storyPath,
+  hasStory,
+  hasSandbox,
   className,
   ...props
 }: ComponentMetaProps) => {
+  const lcName = name.toLowerCase();
   return (
     <div
       className={cn('w-4/5 inline-flex flex-col gap-3 pb-3', className)}
@@ -31,7 +35,8 @@ const ComponentMeta = ({
       <div className="flex gap-2">
         <SourceLink name={name} library={library} />
         {figmaId && <FigmaLink node={figmaId} />}
-        {storyPath && <StorybookLink library={library} path={storyPath} />}
+        {hasStory && <StorybookLink library={library} path={lcName} />}
+        {/* {hasSandbox && <SandboxLink path={lcName} />} */}
       </div>
     </div>
   );

@@ -2,7 +2,6 @@ import MDXComponents from '@theme-original/MDXComponents';
 
 import {
   BulletedList,
-  ButtonLink,
   Card,
   Changelog,
   Codename,
@@ -32,7 +31,6 @@ import {
 export default {
   ...MDXComponents,
   BulletedList,
-  ButtonLink,
   Card,
   Changelog,
   Codename,

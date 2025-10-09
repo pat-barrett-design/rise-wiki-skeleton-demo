@@ -15,6 +15,18 @@ In order to access any of the shared infrastructure, you must be added to the Mi
 Do this first, as it may take up to 2 hours to sync.
 :::
 
+### OpenSSL Certificate Store vs MacOS System Keychain
+
+MacOS manages its certificates using its own keychain system, and these certificates can be viewed by opening the `Keychain Access` application. Unfortunately, these certificates are not in-sync with those used by OpenSSL. OpenSSL has its own certificate store which does not integrate with MacOS's keychain certificate store. This can cause issues where despite having the required certificate authorities installed using `Keychain Access`, tools which use OpenSSL will fail to verify certificates which reference those certificate authorities.
+
+To address this issue, install [osx-ca-certs](https://github.com/raggi/openssl-osx-ca), a tool which periodically syncs trusted certificates from MacOS's keychain to OpenSSL.
+
+```sh
+brew tap raggi/ale
+brew install openssl-osx-ca
+brew services start openssl-osx-ca
+```
+
 ### Dependencies
 
 Rise components are designed to be cloud first and run in containers. You will need Docker and Kubernetes tools to build and test these components. Below is a list of dependencies you need to install to fully develop in Rise.

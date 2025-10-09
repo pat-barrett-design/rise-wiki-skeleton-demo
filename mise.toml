@@ -1,0 +1,3 @@
+[settings]
+# makes mise respect `.nvmrc` even if node version is set in global mise config
+idiomatic_version_file_enable_tools = ['node']

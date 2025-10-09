@@ -7,14 +7,9 @@ All services in the [Rise project](https://github.roving.com/rise) run in Kubern
 
 ## Setup
 
-### Google groups
+### Microsoft Entra groups
 
-In order to access any of the shared infrastructure, you must be added to these groups:
-
-- [aws-sso-provisioning@constantcontact.com](https://groups.google.com/a/constantcontact.com/g/aws-sso-provisioning)
-    - Request access in the [#help-cloudteam](https://constantcontact.enterprise.slack.com/archives/C02A6R4BZLK) Slack channel
-- [aws-qed-team@constantcontact.com](https://groups.google.com/a/constantcontact.com/g/aws-qed-team)
-    - Request access in the [#rise-dev](https://constantcontact.enterprise.slack.com/archives/C07N09S3KFS) Slack channel
+In order to access any of the shared infrastructure, you must be added to the Microsoft Entra group `aws-eks-dev-app-team`. You can request to be added to this group in the [#help-cloudteam](https://constantcontact.enterprise.slack.com/archives/C02A6R4BZLK) Slack channel.
 
 :::tip
 Do this first, as it may take up to 2 hours to sync.
@@ -74,8 +69,10 @@ update_kube_config() {
   default_kubeconfig_backup="${default_kubeconfig}-bak-$(date +%Y%m%d%H%M%S)"
   new_kube_config='kube-config.yaml'
 
-  echo "creating backup on ${default_kubeconfig_backup}"
-  cp "${default_kubeconfig}" "${default_kubeconfig_backup}" || true
+  touch "${default_kubeconfig}"
+
+  echo "creating backup of ${default_kubeconfig_backup}"
+  cp "${default_kubeconfig}" "${default_kubeconfig_backup}"
 
   export KUBECONFIG=${new_kube_config}:${default_kubeconfig_backup}
   kubectl config view --flatten >"${default_kubeconfig}"

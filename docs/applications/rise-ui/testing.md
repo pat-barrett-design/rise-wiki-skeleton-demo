@@ -45,21 +45,24 @@ Once in the testing playground you are able to click on the elements to produce 
 
 ## Integration testing
 
-We use [Playwright](https://playwright.dev/) for our integration tests.
+We use [Playwright](https://playwright.dev/) for our integration tests. See the [README.md](https://github.roving.com/rise/rise-ui/blob/main/apps/playwright/README.md) for information on how to install and run. See the [Work Agreement](https://docs.google.com/document/d/1OYemD3uXSf2AEl1x6hOvc0EIMyksL8fIpYNIRsiupWo/edit) for guidelines and best practices.
 
-### Running tests
+### Testing local changes
 
-To run the full suite of tests
-
-```
-npm run test:integration
-```
-
-To run an individual test
+- Run `npm run dev` as usual and copy the service override URL.
+- Add the following to the `test.beforeAll` method at the top of your test file, preferably after any other setup but before other `$page.goto` methods:
 
 ```
-npm run test:integration -- {testname}
+await $page.goto(<static override URL>)
 ```
+
+- Remember to remove this workaround before commiting your code.
+
+### Debugging
+
+Adding `await $page.pause();` to a test will pause execution and open an inspector which allows you to inspect selectors or perform manual steps while paused.
+
+![Playwright inspector](/img/rise-ui/testing/playwright-inspector.png)
 
 ### Using UI mode
 
@@ -88,3 +91,31 @@ Playwright also offers the locator tool. Here you can select elements on the scr
 :::info
 When updating Playwright tests the tests will update automatically but any changes to the code/mock server will not. In that case you will need to click the refresh button.
 :::
+
+### playwright-ui-automation
+
+Many tests use helpers from the `@ctct/playwright-ui-automation` package. See the [Github Repository](https://github.roving.com/NPM/playwright-ui-automation/tree/master) for more information on how to use these methods.
+
+## rise-ui-e2e
+
+:::warning
+These tests (found in the [apps/rise-ui-e2e folder](https://github.roving.com/rise/rise-ui/tree/main/apps/rise-ui-e2e)) predate our current [Playwright](https://playwright.dev/) integration tests. Please see [Integration testing](#integration-testing) for any new tests.
+:::
+
+### Running tests
+
+To run the full suite of tests
+
+```
+npm run test:integration
+```
+
+To run an individual test
+
+```
+npm run test:integration -- {testname}
+```
+
+### Debugging
+
+Because these tests also use Playwright, you can use the same techniques found in the [Integration testing](#integration-testing) section.

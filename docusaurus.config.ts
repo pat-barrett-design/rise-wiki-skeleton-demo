@@ -178,6 +178,11 @@ const config: Config = {
               docId: 'docs/troubleshooting/index',
               label: 'Troubleshooting',
             },
+            {
+              type: 'doc',
+              docId: 'docs/communication/index',
+              label: 'Communication',
+            },
           ],
         },
         {

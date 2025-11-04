@@ -14,7 +14,7 @@ All times are in EST.
 10:00 am:
 
 - Jenkins will automatically cut a release candidate (ending in `rc-.1`) and deploy it to stage.
-- If any critical fixes need to be added to the release after this point, they will need to be merged to both `main` and the respective `release/X.Y` branch. Manually create a new cut by following the instructions under [Cutting the version](#cutting-the-version).
+- If any critical fixes need to be added to the release after this point, they will need to be merged to both `main` and the respective `release/X.Y` branch. A new release candidate cut will automatically be created upon merging.
 
 2:30 pm:
 
@@ -100,4 +100,18 @@ A dedicated pipeline has not yet been defined. In the meantime, to quickly roll 
 4. In the Promoting Canary stage, replay the rise-gateway deploy pipeline.
 
 ![Canary Deploy Rollback Step 1](/img/deploy/canary-deploy-rollback-1.jpg)
+
 ![Canary Deploy Rollback Step 2](/img/deploy/canary-deploy-rollback-2.jpg)
+
+### Emergency rollback
+
+In the event of an emergency, when speed is a priority, we can use the [Emergency Restore job](https://jenkins.prod.tools.ctct.io/job/rise/job/rise-emergency-restore/build) to quickly revert the deployment to a known good state.
+
+:::warning
+Before running, make sure no canary deployments are running.
+:::
+
+- You must manually type in the version numbers for the rollback. Refer to the MR to find which version we should revert to.
+- This job cannot be run at the same time as the canary pipeline, otherwise the canary job will eventually overwrite the revert. Abort any active canary builds before starting this job.
+
+![Emergency Restore](/img/deploy/emergency-restore.jpg)

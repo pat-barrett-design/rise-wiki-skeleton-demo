@@ -245,7 +245,8 @@ hr {
   @apply dark:text-sky-300;
 }
 
-ol + .theme-admonition {
+ol + .theme-admonition,
+.theme-guidelines + .theme-admonition {
   @apply mt-5;
 }
 

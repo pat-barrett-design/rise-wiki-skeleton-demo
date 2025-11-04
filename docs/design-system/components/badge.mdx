@@ -2,7 +2,7 @@
 title: Badge
 ---
 
-<Summary>An emblem or tag to indicate status or group affiliation.</Summary>
+<Summary>An emblem to indicate status or group affiliation.</Summary>
 
 <ComponentMeta name="Badge" figmaId="11530-2881" hasStory hasSandbox />
 
@@ -41,6 +41,10 @@ export const donts = [
 
 <Guidelines dos={dos} donts={donts} />
 
+:::info
+If the badge is interactive, use a [Tag](./tag) instead.
+:::
+
 ## Variants
 
 <BulletedList
@@ -68,8 +72,8 @@ export const donts = [
 
 <BulletedList
   items={[
-    'Non interactive by default.',
-    'Should link to the main item it is a context of and live next to it.',
+    'Should be static and non-interactive.',
+    'Should relate to the main item it is a context of and live next to it.',
   ]}
 />
 
@@ -107,12 +111,6 @@ export const propsData = [
     type: "'filled' | 'outlined'",
     defaultValue: 'filled',
     description: 'The type of badge to render.',
-  },
-  {
-    name: 'shape',
-    type: "'pill' | 'box'",
-    defaultValue: 'pill',
-    description: 'The shape of the badge.',
   },
   {
     name: 'size',
@@ -184,6 +182,11 @@ export const cssVarsData = [
       '--badge-text-translucent',
     ],
     description: 'The text color of the badge.',
+  },
+  {
+    localVar: '--height',
+    globalVars: ['--badge-height-sm', '--badge-height-md', '--badge-height-lg'],
+    description: 'The height of the badge.',
   },
 ];
 

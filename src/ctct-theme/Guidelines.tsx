@@ -12,7 +12,7 @@ const Title = ({ ...props }: React.ComponentPropsWithoutRef<'h1'>) => (
 
 const Guidelines = ({ dos, donts, ...props }: GuidelinesProps) => {
   return (
-    <div className="flex space-x-6" {...props}>
+    <div className="theme-guidelines flex space-x-6" {...props}>
       <div className="w-1/2">
         <Title>When to use</Title>
         <List

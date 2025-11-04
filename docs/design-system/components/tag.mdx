@@ -1,0 +1,177 @@
+---
+title: Tag
+---
+
+<Summary>An interactive label to categorize or organize items.</Summary>
+
+<ComponentMeta name="Tag" figmaId="11530-2944" hasStory hasSandbox />
+
+## Example
+
+<StorybookDemo
+  storyId="tag--example"
+  header="Tag"
+  iframeHeight={60}
+  sandbox="tag"
+/>
+
+## Usage Guidelines
+
+export const dos = [
+  'Ensure that tags are concise and meaningful.',
+  'Use appropriate colors to indicate the tag’s purpose (e.g., neutral for general, success for positive states).',
+];
+
+export const donts = [
+  'Avoid using tags for long text strings.',
+  'Do not use tags for non-interactive purposes.',
+];
+
+<Guidelines dos={dos} donts={donts} />
+
+:::info
+If the tag is non-interactive, use a [Badge](./badge) instead.
+:::
+
+## Variants
+
+<BulletedList
+  items={[
+    '**Filled:** A solid background color with contrasting text.',
+    '**Outlined:** A transparent background with a colored border and text.',
+  ]}
+/>
+
+## Sizes
+
+<BulletedList
+  items={[
+    '**Small:** Ideal for compact UI elements.',
+    '**Medium (default):** Suitable for most use cases.',
+    '**Large:** Used for prominent tags in spacious layouts.',
+  ]}
+/>
+
+## Behavior
+
+<BulletedList
+  items={[
+    'Tags are intended to be interactive (e.g., clickable or removable).',
+    'Disabled tags are non-interactive and styled to indicate their disabled state.',
+  ]}
+/>
+
+## Content
+
+<BulletedList
+  items={[
+    'Keep tag content short and concise.',
+    'Avoid using long text strings that may truncate or overflow.',
+    'Use icons sparingly and only when they add value to the tag’s meaning.',
+  ]}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'variant',
+    type: "'filled' | 'outlined'",
+    defaultValue: 'filled',
+    description: 'The visual style of the tag.',
+  },
+  {
+    name: 'color',
+    type: "'primary' | 'neutral' | 'success' | 'error' | 'warning' | 'accent' | 'dark'",
+    defaultValue: 'neutral',
+    description: 'The color of the tag.',
+  },
+  {
+    name: 'isDisabled',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Indicates whether the tag is disabled.',
+  },
+  {
+    name: 'asChild',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Renders the tag as a child element, allowing custom components.',
+  },
+  {
+    name: 'style',
+    type: 'React.CSSProperties',
+    description: 'Custom inline styles for the tag.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+### CSS Variables
+
+export const cssVarsData = [
+  {
+    localVar: '--bg',
+    globalVars: [
+      '--tag-bg-primary',
+      '--tag-bg-neutral',
+      '--tag-bg-success',
+      '--tag-bg-error',
+      '--tag-bg-warning',
+      '--tag-bg-accent',
+      '--tag-bg-translucent',
+    ],
+    description: 'The background color of the badge.',
+  },
+  {
+    localVar: '--bg-hover',
+    globalVars: ['--tag-bg-hover-neutral', '--tag-bg-hover-dark'],
+    description:
+      'The background color of the tag when hovered. Note that this only applies to the `neutral` and `dark` colors.',
+  },
+  {
+    localVar: '--border',
+    globalVars: [
+      '--tag-border-primary',
+      '--tag-border-neutral',
+      '--tag-border-success',
+      '--tag-border-error',
+      '--tag-border-warning',
+      '--tag-border-accent',
+      '--tag-border-translucent',
+    ],
+    description: 'The border color of the badge.',
+  },
+  {
+    localVar: '--focus',
+    globalVars: ['--tag-focus-default'],
+    description: 'The outline color of the badge when focused.',
+  },
+  {
+    localVar: '--text',
+    globalVars: [
+      '--tag-text-primary',
+      '--tag-text-neutral',
+      '--tag-text-success',
+      '--tag-text-error',
+      '--tag-text-warning',
+      '--tag-text-accent',
+      '--tag-text-translucent',
+    ],
+    description: 'The text color of the badge.',
+  },
+  {
+    localVar: '--height',
+    globalVars: ['--tag-height-sm', '--tag-height-md', '--tag-height-lg'],
+    description: 'The height of the tag.',
+  },
+];
+
+<CssVarsTable data={cssVarsData} />
+
+## Related
+
+<BulletedList items={['[Badge](./badge)']} />

@@ -106,12 +106,12 @@ const config: Config = {
             {
               type: 'doc',
               label: 'Overview',
-              docId: 'design-system/getting-started/overview',
+              docId: 'design-system/getting-started',
             },
             {
               type: 'doc',
-              label: 'Theming',
-              docId: 'design-system/getting-started/theming',
+              label: 'Foundations',
+              docId: 'design-system/foundations',
             },
             {
               type: 'doc',
@@ -126,7 +126,7 @@ const config: Config = {
             {
               type: 'doc',
               label: 'Accessibility',
-              docId: 'design-system/resources/accessibility',
+              docId: 'design-system/resources',
             },
           ],
         },

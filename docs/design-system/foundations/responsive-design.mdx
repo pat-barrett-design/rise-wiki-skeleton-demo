@@ -1,0 +1,96 @@
+---
+title: Responsive Design
+---
+
+## Mobile-First approach
+
+We strive to use a mobile-first design philosophy. This means that default styles are intended for small viewports. As the viewport size increases, additional styles are layered on top using the defined breakpoints. This ensures that our experiences are optimized for mobile devices first, then progressively enhanced for larger screens.
+
+From a developer's perspective, being mobile-first simplifies the styling process by allowing you to build upon a solid foundation of styles that work well on smaller devices before enhancing them for larger screens.
+
+:::tip
+Think of each breakpoint as a layer that adds more detail and complexity to the design as the available screen real estate increases.
+:::
+
+Because mobile designs are generally simpler, it is also easier to progressively add and override styles as the viewport increases than it is trying to "undo" complex desktop styles for smaller screens when starting with a desktop-first approach.
+
+:::info
+This leads to cleaner, more maintainable code and a more consistent user experience that is less prone to bugs and layout issues across different devices.
+:::
+
+## Breakpoints
+
+Our design system uses a set of predefined breakpoints to ensure a consistent and responsive layout across different devices and screen sizes.
+
+### Definitions
+
+The following breakpoints are defined in our design system, which is maintained in [screens.json](https://github.roving.com/rise/rise-ui/blob/main/libs/shared/%40ctct/ui-core/src/theme/screens.json):
+
+| Breakpoint Name | Minimum Width |
+| --------------- | ------------- |
+| xs              | 480px         |
+| sm              | 640px         |
+| md              | 768px         |
+| lg              | 1024px        |
+| xl              | 1280px        |
+| 2xl             | 1480px        |
+
+### Usage
+
+As we use Tailwind CSS, these breakpoints can be utilized in your styles by prefixing your utility classes with the breakpoint name followed by a colon.
+
+```html
+<div class="r-w-full sm:r-w-4/5 md:r-w-1/2">...</div>
+```
+
+In the above example:
+
+- The element will take the full width (`r-w-full`) on viewports until 480px (`sm`), the first breakpoint that's used.
+- At 640px, it will take 80% of the width (`r-w-4/5`) until the next breakpoint of 768px (`md`).
+- At 768px, it will take 50% of the width (`r-w-1/2`). Since there are no further breakpoints defined, it will maintain this width for larger viewports.
+
+### Applying styles up to a breakpoint
+
+If you need to limit styles up to a certain breakpoint only, you can use the `max-` prefix in Tailwind CSS. This allows you to define styles that apply only when the viewport is below a specified width.
+
+```html
+<div class="max-md:r-bg-neutral-300">...</div>
+```
+
+In this example, the background color `r-bg-neutral-300` will be applied only when the viewport width is less than 768px (`md`). Beyond that breakpoint, the background color will revert to its default or previously defined styles.
+
+### Targeting a range
+
+To target styles within a specific range of viewport sizes, you can stack the prefixes.
+
+```html
+<div class="r-bg-neutral-200 md:max-lg:r-bg-danger-300">...</div>
+```
+
+In this case, the background color `r-bg-danger-300` will be applied only when the viewport width is between 768px (`md`) and 1024px (`lg`). Outside of this range, the background color will be neutral-200.
+
+### Custom breakpoints
+
+:::warning
+While custom breakpoints provide flexibility, they should be used sparingly to avoid complicating the responsive design and to maintain consistency across the application. In general, stick to the predefined breakpoints unless there is a compelling reason to deviate.
+:::
+
+If your design necessitates custom breakpoints beyond the
+standard ones provided, you can use Tailwind's arbitrary syntax feature to
+define them.
+
+```html
+<div class="r-w-full min-[400px]:r-w-3/4 max-[900px]:r-bg-neutral-300">...</div>
+```
+
+Here we define custom breakpoints that:
+
+- Apply a width of 75% (`r-w-3/4`) when the viewport is at least 400px wide.
+- Set the background color to neutral-300 (`r-bg-neutral-300`) when the viewport is at most 900px wide.
+
+## Best practices
+
+- Always start with mobile-first styles and progressively enhance for larger screens.
+- Use predefined breakpoints whenever possible to maintain consistency across the application.
+- Leverage custom breakpoints sparingly and only when necessary to address specific design requirements.
+- Test your designs across various devices and screen sizes to ensure a seamless user experience.

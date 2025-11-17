@@ -1,0 +1,246 @@
+---
+title: MetricCard
+---
+
+<Summary>A component to display key metrics with trend indicators.</Summary>
+
+<ComponentMeta name="Metric Card" library="ui-extended" hasStory hasSandbox />
+
+## Example
+
+<StorybookDemo
+  storyId="metriccard--example"
+  library="ui-extended"
+  header="MetricCard"
+  sandbox="metriccard"
+/>
+
+## Sizes
+
+The `MetricCard` component supports three sizes via the `size` prop: `sm`, `md`, and `lg`.
+
+<StorybookDemo
+  storyId="metriccard--sizes"
+  library="ui-extended"
+  header="Sizes"
+/>
+
+## Title and tooltip
+
+The `title` prop allows you to set a label for the metric being displayed.
+
+You can provide an optional tooltip via the `infoText` prop. This content will appear as a tooltip on an info icon next to the title text.
+
+<StorybookDemo
+  storyId="metriccard--title-with-tooltip"
+  library="ui-extended"
+  header="Title with tooltip"
+/>
+
+## Metric Data
+
+The `MetricValue` interface defines the shape of the data that the MetricCard component consumes to display metrics. It is designed to provide flexibility for both numeric and percentage values, optional change indicators, currency formatting, and clickable links.
+
+```ts
+interface MetricValue {
+  value?: number; // the main metric value
+  isPercentage?: boolean; // appends a '%' sign to the value
+  change?:
+    | number
+    | {
+        delta: number;
+        tooltip?: ReactNode;
+      }; // the change value and optional tooltip
+  currencyCode?: string; // use to format the value with currency symbol
+  href?: string; // use to provide a link for the metric value when clicked
+}
+```
+
+:::info
+A `0` value will be displayed as `-` _unless_ a non-zero `change` value is provided.
+:::
+
+### Delta with tooltip
+
+The `change` property can either be a simple number or an object containing both a `delta` and an optional `tooltip`. This allows the ability to provide additional context for the delta value via a tooltip.
+
+Negative values will be displayed with a downward arrow, while positive values will show an upward arrow.
+
+<StorybookDemo
+  storyId="metriccard--with-change"
+  library="ui-extended"
+  header="With change and tooltip"
+/>
+
+### Displaying currency symbol
+
+If the `currencyCode` property is provided, the metric value will be formatted with the appropriate currency symbol based on the [ISO 4217 currency code](https://en.wikipedia.org/wiki/ISO_4217#List_of_ISO_4217_currency_codes).
+
+<StorybookDemo
+  storyId="metriccard--with-currency-code"
+  library="ui-extended"
+  header="With currency symbol"
+/>
+
+### Linking
+
+If the `href` property is provided, the metric value will be rendered as a clickable link that navigates to the specified URL.
+
+:::info
+If the `isInteractive` prop on the MetricCard is `true`, then the whole card will be clickable to the provided `href`.
+:::
+
+<StorybookDemo
+  storyId="metriccard--with-link"
+  library="ui-extended"
+  header="With link"
+/>
+
+## `onMetricClick` callback
+
+The `onMetricClick` prop allows you to pass a callback function that is invoked when the metric value is clicked.
+
+:::info
+You must set `isInteractive` to `true` to have the callback rendered with the card.
+:::
+
+<StorybookDemo
+  storyId="metriccard--with-on-metric-click"
+  library="ui-extended"
+  header="With onMetricClick callback"
+/>
+
+The callback function is of the type `MetricOnClick`, allowing you access to the `title` and `metric` being clicked, along with the mouse event.
+
+```ts
+type MetricOnClick = (
+  metricInfo: { title: string; metric: MetricValue },
+  e: React.MouseEvent<HTMLAnchorElement | HTMLDivElement>
+) => void;
+```
+
+## Actions
+
+The `action` prop accepts a `MetricAction` of the following shape:
+
+```ts
+interface MetricAction {
+  name: string;
+  href: string;
+  icon: ReactNode;
+  onClick?: MetricActionOnClick;
+}
+```
+
+The element will be visible at viewports `xl` and above. (See the [Responsive Design](../foundations/responsive-design.mdx#breakpoints) documentation for more information on breakpoints.)
+
+<StorybookDemo
+  storyId="metriccard--with-action"
+  library="ui-extended"
+  header="With action element"
+/>
+
+The `onClick` property is optional and allows you to provide a callback function that is invoked when the action element is clicked. The callback function is of the type `MetricActionOnClick`, which provides access to the `action` being clicked along with the mouse event.
+
+```ts
+type MetricActionOnClick = (
+  actionInfo: MetricAction,
+  e: React.MouseEvent<HTMLAnchorElement>
+) => void;
+```
+
+### Custom Action
+
+To pass a completely custom action element, use the `customAction` prop instead. This prop accepts a `ReactNode`, allowing you to provide any custom JSX element as the action.
+
+:::warning
+When using `customAction`, the `action` prop is ignored even if present. You are responsible for ensuring that your custom action element functions as intended.
+:::
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'title',
+    type: 'string',
+    description: 'The title or label describing the metric.',
+  },
+  {
+    name: 'infoText',
+    type: 'string',
+    description: 'Optional tooltip for the title.',
+  },
+  {
+    name: 'metric',
+    type: 'MetricValue',
+    typeMore: (
+      <pre>
+        {`{
+  value?: number;
+  isPercentage?: boolean;
+  change?:
+    | number
+    | {
+        delta: number;
+        tooltip?: ReactNode;
+      };
+  currencyCode?: string;
+  href?: string;
+}`}
+      </pre>
+    ),
+    description: 'The main metric data to display.',
+  },
+  {
+    name: 'size',
+    type: "'sm' | 'md' | 'lg'",
+    defaultValue: 'lg',
+    description: 'The size of the metric card.',
+  },
+  {
+    name: 'isInteractive',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'If true, the entire card becomes clickable if a link is provided in the metric.',
+  },
+  {
+    name: 'isLoading',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'If true, displays a loading state for the metric card.',
+  },
+  {
+    name: 'onMetricClick',
+    type: 'function',
+    typeMore:
+      '(metricInfo: { title: string; metric: MetricValue }, e: React.MouseEvent) => void',
+    description: 'Callback function invoked when the metric value is clicked.',
+  },
+  {
+    name: 'action',
+    type: 'MetricAction',
+    typeMore: (
+      <pre>
+        {`{
+  name: string;
+  href: string;
+  icon: ReactNode;
+  onClick?: (metricInfo: MetricAction, e: React.MouseEvent) => void;
+}`}
+      </pre>
+    ),
+    description:
+      'Optional action element to display in the top-right corner of the card on xl+ viewports.',
+  },
+  {
+    name: 'customAction',
+    type: 'ReactNode',
+    description:
+      'Optional custom action element to display in the top-right corner of the card on xl+ viewports. Overrides the `action` prop if both are provided.',
+  },
+];
+
+<PropsTable data={propsData} />

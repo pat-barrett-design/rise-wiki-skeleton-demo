@@ -1,0 +1,79 @@
+---
+title: MetricCardGroup
+---
+
+<Summary>Groups multiple MetricCard components together.</Summary>
+
+<ComponentMeta
+  name="Metric Card Group"
+  library="ui-extended"
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="metriccardgroup--example"
+  library="ui-extended"
+  header="MetricCardGroup"
+  sandbox="metriccardgroup"
+  height={250}
+/>
+
+The `MetricCardGroup` component is used to group multiple [`MetricCard`](./metriccard.mdx) components together -- useful for displaying a set of related metrics in a dashboard or summary view.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'metrics',
+    type: 'MetricGroupdItem[]',
+    typeMore: (
+      <pre>
+        {`Array<{
+  title: string;
+  metric: MetricValue;
+  action?: MetricAction;
+  infoText?: string;
+  isInteractive?: boolean;
+  customAction?: ReactNode;
+}>`}
+      </pre>
+    ),
+    required: true,
+    description:
+      'An array of individual MetricCard data to be displayed within the group. See [MetricCard](./metriccard) for more details.',
+  },
+  {
+    name: 'size',
+    type: '`sm` | `md` | `lg`',
+    required: false,
+    defaultValue: 'lg',
+    description: 'Sets the size of all MetricCard components within the group.',
+  },
+  {
+    name: 'isAllInteractive',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'If true, equivalent to setting `isInteractive` to `true` on all MetricCard components within the group.',
+  },
+  {
+    name: 'isLoading',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'If true, displays loading placeholders for all MetricCard components in the group.',
+  },
+  {
+    name: 'onMetricClick',
+    type: 'function',
+    description:
+      'A callback function that is invoked when any metric card in the group is clicked. Receives the same parameters as the `onMetricClick` prop of individual MetricCard components.',
+  },
+];
+
+<PropsTable data={propsData} />

@@ -127,42 +127,195 @@ Table name: `otel_traces`
 | StatusCode | `String` | |
 | StatusMessage | `String` | |
 
+### Log Attributes
+
+#### Rise UI
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `accountId` | Account identifier | `1103963303741` |
+| `gitCommit` | Git commit hash | `none` |
+| `partnerId` | Partner identifier | `1125444580237` |
+| `userId` | User identifier | `a2bb1815-dcfb-4c05-8502-ddf074e25c8d` |
+
+#### Rise Adapter
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `accountId` | Account identifier | `1142285267451` |
+| `component` | Component name | `com.ctct.rise.middleware.pre.RequestLogFilter` |
+| `log.file.path` | Path to log file | `/var/log/pods/rise_rise-adapter-a-5985b8dc8-h262s_ad4dce5a-3ea8-4d8a-87b2-39ec48dfd62b/rise-adapter/0.log` |
+| `log.iostream` | Log stream type | `stdout` |
+| `logtag` | Log tag | `F` |
+| `method` | HTTP method | `GET` |
+| `time` | Timestamp | `2025-11-27T19:29:16.002913815Z` |
+| `url` | Request URL | `/v2/accounts/1142285267451/settings/campaigns/enable_mcf_switcher` |
+
+#### Rise Gateway
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `accountId` | Account identifier | `1142178712546` |
+| `component` | Component name | `gateway` |
+| `log.file.path` | Path to log file | `/var/log/pods/rise_rise-gateway-a-67d7996676-rmqcw_64771610-f2e9-4041-992c-1a9104a5ff83/rise-gateway/0.log` |
+| `log.iostream` | Log stream type | `stdout` |
+| `logtag` | Log tag | `F` |
+| `method` | HTTP method | `GET` |
+| `partnerId` | Partner identifier | `1011321587023` |
+| `statusCode` | HTTP status code | `200` |
+| `time` | Timestamp | `2025-11-27T19:31:10.003090959Z` |
+| `url` | Request URL | `rise-gateway-a/v2/partners/1011321587023/properties` |
+| `userId` | User identifier | `` |
+
+### Span Attributes
+
+#### Rise UI
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `http.client.name` | HTTP client name | `fetch` |
+| `http.host` | HTTP host | `rise-gateway-a` |
+| `http.method` | HTTP method | `GET` |
+| `http.response_content_length_uncompressed` | Uncompressed response content length | `21` |
+| `http.response_time` | HTTP response time | `36` |
+| `http.scheme` | HTTP scheme | `http` |
+| `http.status_code` | HTTP status code | `404` |
+| `http.url` | HTTP URL | `http://rise-gateway-a/v2/accounts/1139469588019/settings/rise/home.should_see_vertical_dash_split` |
+| `net.peer.name` | Network peer name | `rise-gateway-a` |
+| `net.peer.port` | Network peer port | `` |
+| `operation.name` | Operation name | `fetch.GET` |
+| `resource.name` | Resource name | `http://rise-gateway-a/v2/accounts/1139469588019/settings/rise/home.should_see_vertical_dash_split` |
+
+#### Rise Adapter
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `client.address` | Client IP address | `10.20.188.138` |
+| `code.function` | Code function name | `getIntegrationStats` |
+| `code.namespace` | Code namespace | `com.ctct.rise.api.resource.Integrations.IntegrationsResource` |
+| `error.type` | Error type | `500` |
+| `http.request.method` | HTTP request method | `GET` |
+| `http.response.body.size` | HTTP response body size | `43` |
+| `http.response.status_code` | HTTP response status code | `500` |
+| `http.route` | HTTP route | `/v2/integrations/{accountId}/stats` |
+| `server.address` | Server address | `rise-adapter-a.rise.svc.cluster.local` |
+| `server.port` | Server port | `8080` |
+| `url.path` | URL path | `/v2/integrations/1104150309060/stats` |
+| `url.query` | URL query string | `startAt=2025-10-28T19:39:22.934Z&endAt=2025-11-27T19:39:22.934Z` |
+| `url.scheme` | URL scheme | `https` |
+| `user_agent.original` | Original user agent | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1.1 Safari/605.1.15` |
+
+#### Rise Gateway
+
+| Key | Description | Example |
+| --- | ----------- | ------- |
+| `http.flavor` | HTTP version | `1.1` |
+| `http.method` | HTTP method | `GET` |
+| `http.request_content_length` | HTTP request content length | `0` |
+| `http.response_content_length` | HTTP response content length | `43` |
+| `http.route` | HTTP route | `/v2/` |
+| `http.scheme` | HTTP scheme | `http` |
+| `http.status_code` | HTTP status code | `500` |
+| `http.target` | HTTP target URL | `/v2/integrations/1104150309060/stats?startAt=2025-10-28T19%3A39%3A22.934Z&endAt=2025-11-27T19%3A39%3A22.934Z` |
+| `http.user_agent` | HTTP user agent | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1.1 Safari/605.1.15` |
+| `net.host.name` | Network host name | `rise-gateway` |
+| `net.host.port` | Network host port | `8080` |
+| `net.sock.peer.addr` | Network socket peer address | `10.224.25.138` |
+| `net.sock.peer.port` | Network socket peer port | `43676` |
+
+
 ## Quick queries
 
 If there is an active production issue, open [Grafana](https://grafana.prod.rise.ctct.io/) and start looking at the main dashboards. Start a new [query on the explore tab](https://grafana.prod.rise.ctct.io/explore)
 
 
+There are some general "best practices" to follow when crafting your own query
+
+1. Always have a condition based on timestamps. Clickhouse is a timeseries database and if you omit a time condition, you will be punished.
+2. When writing these kinds of queries, use `=` over `LIKE` whenever possible, it will be much faster because it avoids a full text scan.
+3. Add as many extra filter criteria with `=` as possible to limit data before getting to a `LIKE` expression.
+
 ### Get summary of errors
 
-To get counts of users and accounts impacted by an issue, you can run the following query in table mode.
+To get counts of users and accounts impacted by an issue, you can run the following query in the **Table** query type mode.
 
 ```sql
 SELECT
   count(*) as Total,
-  count(distinct JSONExtractString(Body, 'accountId')) as UniqueAccounts,
-  count(distinct JSONExtractString(Body, 'partnerId')) as UniquePartners,
-  count(distinct JSONExtractString(Body, 'userId')) as UniqueUsers
+  count(distinct LogAttributes['accountId']) as UniqueAccounts,
+  count(distinct LogAttributes['partnerId'])) as UniquePartners,
+  count(distinct LogAttributes['userId'])) as UniqueUsers
 FROM otel_logs
 WHERE
   (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
   AND lower(SeverityText) = 'error'
 ```
 
-### Searching for errors
+### Search errors from a service
 
-Use the **Logs** view in the explore tab and run the following query, substituting in the search for the body text.
+Use the **Logs** query type in the explore tab and run the following query, substituting in the search for the body text.
 
 ```sql
 SELECT
-  Timestamp as "timestamp",
-  Body as "body",
-  lower(SeverityText) as "level",
-  LogAttributes as "labels",
-  TraceId as "traceID"
+  Timestamp,
+  Body,
+  SeverityText
 FROM otel_logs
 WHERE
   (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
-  AND (level = 'error')
-  AND (body like '%SEARCH TEXT%')
+  AND ServiceName = 'rise-adapter'
+  AND lower(SeverityText) = 'error'
+  AND Body like '%SEARCH TEXT%'
 ORDER BY Timestamp ASC LIMIT 1000
+```
+
+### Searching for errors from a specific account
+
+Use the **Logs** query type in the explore tab and run the following query, substituting in the search for the body text.
+
+```sql
+SELECT
+  Timestamp,
+  Body,
+  SeverityText
+FROM otel_logs
+WHERE
+  (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
+  AND lower(SeverityText) = 'error'
+  LogAttributes['accountId'] = '1142285267451'
+ORDER BY Timestamp ASC LIMIT 1000
+```
+
+### Visualizing errors by URL
+
+Use the **Time Series** query type and run the following to see a visual of the error per different http route
+
+```sql
+SELECT
+  toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
+  SpanAttributes['http.route'] as route,
+  count(*) as "#"
+FROM otel_traces
+WHERE
+  (time >= $__fromTime AND time <= $__toTime)
+  AND StatusCode = 'STATUS_CODE_ERROR'
+GROUP BY time, route
+ORDER BY time ASC LIMIT 1000
+```
+
+### Visualizing a single route
+
+Use the **Time Series** query type and run the following to see a visual of the error per different http route
+
+```sql
+SELECT
+  toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
+  SpanAttributes['http.route'] as route,
+  COUNT(*) as "#"
+FROM otel_traces
+WHERE
+  (time >= $__fromTime AND time <= $__toTime)
+  AND route like '/v2/contacts%'
+GROUP BY time, route
+ORDER BY time ASC
 ```

@@ -25,6 +25,18 @@ title: IconOnlyButton
 <Codename className="text-sm">IconOnlyButton</Codename> is a wrapper around the [Button](./button)
 component, and as such, it shares all of its props.
 
-import { propsData } from './button.mdx';
+import { propsData as buttonProps } from './button.mdx';
 
-<PropsTable data={propsData} />
+export const iconOnlyPropsData = [
+  {
+    name: 'aria-label',
+    type: 'string',
+    required: true,
+    default: '',
+    description:
+      'A label that describes the action of the button for screen readers.',
+  },
+  ...buttonProps,
+];
+
+<PropsTable data={iconOnlyPropsData} />

@@ -1,0 +1,132 @@
+---
+title: CalendarWeek
+---
+
+<Summary>
+  A weekly calendar view that allows users to see and select days within a week.
+  The `CalendarWeek` component supports navigation between weeks, marking
+  specific days, and disabling date ranges.
+</Summary>
+
+<ComponentMeta name="CalendarWeek" library="ui-extended" hasStory hasSandbox />
+
+## Examples
+
+<StorybookDemo
+  storyId="calendarweek--example"
+  library="ui-extended"
+  header="CalendarWeek"
+  iframeHeight={200}
+  sandbox="calendarweek"
+/>
+
+### Marked Days
+
+The `CalendarWeek` allows you to mark specific days by passing in an array of dates via the `markedDays` prop. Marked days have a visual marker to indicate that there is an event on that day.
+
+<StorybookDemo
+  storyId="calendarweek--marked-days"
+  library="ui-extended"
+  header="Marked Days"
+/>
+
+### Disabled Days
+
+You can disable specific days by passing in an array of dates via the `disabledDays` prop. Disabled days are non-selectable and styled to indicate their state.
+
+<StorybookDemo
+  storyId="calendarweek--disabled-days"
+  library="ui-extended"
+  header="Disabled Days"
+/>
+
+### Min and Max dates
+
+`CalendarWeek` allows you to limit the range of selectable dates by using the `minDate` and `maxDate` props. Dates outside of the min or max will be disabled.
+
+:::info
+You can pass either a `minDate`, `maxDate`, or both to restrict date selection.
+:::
+
+<StorybookDemo
+  storyId="calendarweek--min-max-dates"
+  library="ui-extended"
+  header="Min/Max Dates"
+/>
+
+### Multi-Week View
+
+By default, `CalendarWeek` will display a single 7-day week at a time. You can configure it to show multiple weeks at once by setting the `weekCount` prop.
+
+<StorybookDemo
+  storyId="calendarweek--week-count"
+  library="ui-extended"
+  header="Multi-Week"
+/>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'The `CalendarWeek` uses ARIA roles such as `grid` and `gridcell` to ensure accessibility.',
+    'Disabled days are marked with `aria-disabled="true"`.',
+    'Keyboard navigation is supported using arrow keys for day-to-day movement and week-to-week navigation.',
+  ]}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'weekDate',
+    type: 'Date',
+    required: true,
+    description: 'The date of the week to display.',
+  },
+  {
+    name: 'onWeekChange',
+    type: '(weekDate: Date) => void',
+    required: true,
+    description: 'Callback triggered when the week changes.',
+  },
+  {
+    name: 'selectedDate',
+    type: 'Date',
+    description: 'The currently selected date.',
+  },
+  {
+    name: 'onDateSelect',
+    type: '(date: Date) => void',
+    description: 'Callback triggered when a date is selected.',
+  },
+  {
+    name: 'markedDays',
+    type: 'Date[]',
+    description: 'An array of dates to visually mark.',
+  },
+  {
+    name: 'disabledDays',
+    type: 'Date[]',
+    description: 'An array of dates to disable.',
+  },
+  {
+    name: 'minDate',
+    type: 'Date',
+    description: 'The earliest selectable date.',
+  },
+  {
+    name: 'maxDate',
+    type: 'Date',
+    description: 'The latest selectable date.',
+  },
+  {
+    name: 'weekCount',
+    type: 'number',
+    defaultValue: '1',
+    description: 'The number of weeks to display.',
+  },
+];
+
+<PropsTable data={propsData} />

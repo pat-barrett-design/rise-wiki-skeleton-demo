@@ -5,7 +5,9 @@ import { useState } from 'react';
 import type { RiseLibrary } from './types';
 
 const STORYBOOK_URL =
-  'https://rise-storybook.qa.rise.ctct.io/iframe.html?viewMode=story&id=';
+  process.env.NODE_ENV === 'development'
+    ? 'http://localhost:6006/iframe.html?viewMode=story&id='
+    : 'https://rise-storybook.qa.rise.ctct.io/iframe.html?viewMode=story&id=';
 
 const SANDBOX_URL = 'http://localhost:4200';
 

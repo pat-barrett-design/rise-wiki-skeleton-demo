@@ -1,0 +1,132 @@
+---
+title: TagInput
+---
+
+<Summary>
+  Allows users to input and manage multiple tags in a single input field.
+</Summary>
+
+<ComponentMeta
+  name="TagInput"
+  library="ui-extended"
+  figmaId="20425-19373"
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="taginput--example"
+  library="ui-extended"
+  header="TagInput"
+  sandbox="taginput"
+/>
+
+## Sizes
+
+`TagInput` comes in two variant sizes: `md` and `lg`. These sizes correspond to the same heights of the [`Input`](./input) component.
+
+<StorybookDemo
+  storyId="taginput--sizes"
+  library="ui-extended"
+  header="Sizes"
+  iframeHeight={200}
+/>
+
+## Tag data
+
+The `TagInput` component accepts an array of tag objects via the `tags` prop. These tags should be of the `TagInputItem` type, which is defined as:
+
+```ts
+type TagInputItem = {
+  id: string;
+  label: string;
+  hasError?: boolean;
+};
+```
+
+### Tags with errors
+
+You can indicate that a tag has an error by passing an `hasError` property on the tag object. This will style the tag and input to indicate an error state.
+
+<StorybookDemo
+  storyId="taginput--with-error"
+  library="ui-extended"
+  header="Tags with Errors"
+  iframeHeight={80}
+/>
+
+:::warning
+The TagInput component does not perform any validation on tags by itself. It is up to the component user to manage tag validation and pass in the appropriate `hasError` state for each tag.
+:::
+
+:::info
+If any tag within the `tags` array has `hasError` set to true, the input container will automatically display in an error state. There is no separate prop to set the input error state.
+:::
+
+### Validating and managing tags
+
+`TagInput` is a fully controlled component. As a component user, you manage the validation and removal of tags in your application code according to your business logic. The `onAddTag` and `onRemoveTag` callbacks provide hooks to for you to pass in how you'd like to handle each respective user action.
+
+See the [API](#api) section for more details on these props.
+
+## Disabled state
+
+You can disable the entire `TagInput` component by setting the `isDisabled` prop to `true`. This will prevent user interaction and style the component accordingly.
+
+<StorybookDemo
+  storyId="taginput--disabled"
+  library="ui-extended"
+  header="Disabled State"
+  iframeHeight={80}
+/>
+
+## API
+
+export const propsData = [
+  {
+    name: 'onAddTag',
+    type: '(text: string) => void',
+    required: true,
+    description: 'Callback function invoked when a new tag is entered.',
+  },
+  {
+    name: 'onRemoveTag',
+    type: '(tagId: string) => void',
+    required: true,
+    description:
+      'Callback function invoked when a user clicks on the remove button of a tag.',
+  },
+  {
+    name: 'tags',
+    type: 'TagInputItem[]',
+    typeMore: (
+      <pre>
+        {`{
+  id: string;
+  label: string;
+  hasError?: boolean;
+}`}
+      </pre>
+    ),
+    defaultValue: '[]',
+    description: 'Array of tag objects to be displayed in the TagInput.',
+  },
+  {
+    name: 'variant',
+    type: "'md' | 'lg'",
+    required: false,
+    defaultValue: "'md'",
+    description: 'Size of the TagInput component. Aligns with `Input` sizes.',
+  },
+  {
+    name: 'isDisabled',
+    type: 'boolean',
+    required: false,
+    defaultValue: 'false',
+    description: 'Disables the TagInput component when set to true.',
+  },
+];
+
+<PropsTable data={propsData} />

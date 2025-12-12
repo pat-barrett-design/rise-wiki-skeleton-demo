@@ -28,6 +28,10 @@ const Page = () => {
 export default Page;
 ```
 
+This will create a page on the route `/your-feature` based on the folder name you defined.
+
+Note: During development, before making the necessary updates to app gateway, you will only be able to view this page by visiting `/_rise/your-feature`, a special L1-only redirect.
+
 ### 2. Create the Page Component
 
 Create a new directory in `apps/web/components/` for your page components:

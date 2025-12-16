@@ -1,0 +1,123 @@
+---
+title: TagBox
+---
+
+<Summary>Allows users to input and manage multiple tags in a single input field.</Summary>
+
+<ComponentMeta name="TagBox" library="ui-extended" figmaId="20425-18774" hasStory hasSandbox />
+ 
+## Example
+
+
+<StorybookDemo
+  storyId="tagbox--example"
+  library="ui-extended"
+  header="TagBox"
+  sandbox="tagbox"
+  iframeHeight={320}
+/>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'Natively, proper attributes are already added for screen readers. No additional input needed from the user.',
+  ]}
+/>
+
+## API
+
+### Props
+
+import { Codename } from '@ctct-theme/Codename';
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const propsData = [
+  {
+    name: 'availableData',
+    type: 'TagBoxItemValues[]',
+    typeMore: (
+      <pre>
+        {`Array<{
+  label: string;
+  value: string;
+  hasError?: boolean;
+  shouldCreate?: boolean;
+}>`}
+  </pre>
+    ),
+    required: true,
+    description:
+      'Data array.',
+  },
+  {
+    name: 'selectedItems',
+    type: 'TagBoxItemValues[]',
+    typeMore: (
+      <pre>
+        {`Array<{
+  label: string;
+  value: string;
+  hasError?: boolean;
+  shouldCreate?: boolean;
+}>`}
+  </pre>
+    ),
+    required: true,
+    description:
+      'The current selected items. This makes the component fully controlled.',
+  },
+  {
+    name: 'onSelectedItemsChange',
+    type: 'function',
+    typeMore: '(tags: TagBoxItemValues[]) => void',
+    description: 'Callback for selecting or unselecting items.',
+  },
+  {
+    name: 'hasClearAll',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Boolean for showing the clear all button.',
+  },
+  {
+    name: 'hasError',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Boolean for if the field is in an error state.',
+  },
+   {
+      name: 'onValidation',
+      type: 'function',
+      typeMore: '(inputValue: string) => string | null',
+      description: 'Optional validation callback for new item creation.',
+    },
+  getCommonProp('style'),
+  {
+    name: 'hasCreate',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'Boolean for showing the create option.',
+  },
+  {
+    name: 'placeholder',
+    type: 'string',
+    description: 'Input placeholder text.',
+  },
+  {
+    name: 'variant',
+    type: "'md' | 'lg'",
+    defaultValue: 'md',
+    description: 'Variant size to match Input size.',
+  },
+  {
+    name: 'maxDropdownHeight',
+    type: "number",
+    defaultValue: '240',
+    description: 'Optional maximum height for the dropdown in pixels. Defaults to 240 (r-max-h-60).',
+  },
+];
+
+<PropsTable data={propsData} />

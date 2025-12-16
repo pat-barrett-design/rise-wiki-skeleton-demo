@@ -61,6 +61,14 @@ If the tag is non-interactive, use a [Badge](./badge) instead.
   ]}
 />
 
+### Removable tags
+
+When the `actionMode` prop is set to `remove`, a close icon will be displayed on the tag. Clicking this icon will trigger the `onRemove` callback, allowing you to handle the removal of the tag from your data.
+
+:::warning
+When using the `remove` action mode, ensure that the `onRemove` callback is provided. The `onClick` callback will be ignored. Only the close icon is interactive.
+:::
+
 ## Content
 
 <BulletedList
@@ -87,6 +95,24 @@ export const propsData = [
     type: "'primary' | 'neutral' | 'success' | 'error' | 'warning' | 'accent' | 'dark'",
     defaultValue: 'neutral',
     description: 'The color of the tag.',
+  },
+  {
+    name: 'actionMode',
+    type: "'click' | 'remove'",
+    defaultValue: 'click',
+    description: 'Defines the action behavior of the tag.',
+  },
+  {
+    name: 'onClick',
+    type: '() => void',
+    description:
+      'Callback function invoked when the tag is clicked. Applied only if `actionMode` is set to `click`.',
+  },
+  {
+    name: 'onRemove',
+    type: '() => void',
+    description:
+      'Callback function invoked when the remove icon is clicked. Applied only if `actionMode` is set to `remove`.',
   },
   {
     name: 'isDisabled',

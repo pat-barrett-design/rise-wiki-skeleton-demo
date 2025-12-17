@@ -30,7 +30,7 @@ pagination_prev: null
 
 ## Instrumentation
 
-To make a system observable, it must be *instrumented*. That is, the code must emit traces, metrics, or logs. The instrumented data must then be sent to an observability backend.
+To make a system observable, it must be _instrumented_. That is, the code must emit traces, metrics, or logs. The instrumented data must then be sent to an observability backend.
 
 Luckily by using Otel all of our Service Frameworks offer a module, to simplify this process.
 
@@ -41,3 +41,11 @@ Luckily by using Otel all of our Service Frameworks offer a module, to simplify 
 > Metrics are only being sent for the rise-adapter using [micrometer](https://quarkus.io/guides/telemetry-micrometer) dependency.
 
 > Logs main source it's Kubernetes File Logs, which means that a Collector instance is running on each Cluster's node and reading, parsing and exporting log entries for the 3 services.
+
+## Span Attribute Normalization
+
+By default, the instrumentation in the Rise Adapter, Rise Gateway, and Rise UI each emit spans with their own attribute names. For example, the span attribute for recording the server's domain name is `server.address` in the Adapter, `net.peer.name` in the UI, and `net.host.name` in the Gateway. In order to make querying these spans based on their attributes easier, we'd ideally like these span attributes to be uniform.
+
+To achieve this, we make use of the [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/). Specifically, we use the [attributes processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/attributesprocessor/README.md) to rename span attributes such that all Rise services use common span attributes. For the new span attribute names, we try to follow the [semantic conventions for HTTP spans](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) as closely as we can.
+
+To see a complete list of which spans are renamed, see the [configuration for `attributes/span_attribute_normalization` in `argo-registry`](https://github.roving.com/rise/argo-registry/blob/main/infra-core-services/default-values/observability/otelc.yaml).

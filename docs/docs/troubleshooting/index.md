@@ -175,16 +175,16 @@ Table name: `otel_traces`
 | --- | ----------- | ------- |
 | `http.client.name` | HTTP client name | `fetch` |
 | `http.host` | HTTP host | `rise-gateway-a` |
-| `http.method` | HTTP method | `GET` |
+| `http.request.method` | HTTP request method | `GET` |
 | `http.response_content_length_uncompressed` | Uncompressed response content length | `21` |
 | `http.response_time` | HTTP response time | `36` |
-| `http.scheme` | HTTP scheme | `http` |
-| `http.status_code` | HTTP status code | `404` |
-| `http.url` | HTTP URL | `http://rise-gateway-a/v2/accounts/1139469588019/settings/rise/home.should_see_vertical_dash_split` |
-| `net.peer.name` | Network peer name | `rise-gateway-a` |
+| `http.response.status_code` | HTTP response status code | `404` |
 | `net.peer.port` | Network peer port | `` |
 | `operation.name` | Operation name | `fetch.GET` |
 | `resource.name` | Resource name | `http://rise-gateway-a/v2/accounts/1139469588019/settings/rise/home.should_see_vertical_dash_split` |
+| `server.address` | Server domain name | `rise-gateway-a` |
+| `url.full` | Full HTTP URL | `http://rise-gateway-a/v2/accounts/1139469588019/settings/rise/home.should_see_vertical_dash_split` |
+| `url.scheme` | HTTP scheme | `http` |
 
 #### Rise Adapter
 
@@ -210,18 +210,18 @@ Table name: `otel_traces`
 | Key | Description | Example |
 | --- | ----------- | ------- |
 | `http.flavor` | HTTP version | `1.1` |
-| `http.method` | HTTP method | `GET` |
 | `http.request_content_length` | HTTP request content length | `0` |
+| `http.request.method` | HTTP request method | `GET` |
 | `http.response_content_length` | HTTP response content length | `43` |
+| `http.response.status_code` | HTTP response status code | `500` |
 | `http.route` | HTTP route | `/v2/` |
-| `http.scheme` | HTTP scheme | `http` |
-| `http.status_code` | HTTP status code | `500` |
-| `http.target` | HTTP target URL | `/v2/integrations/1104150309060/stats?startAt=2025-10-28T19%3A39%3A22.934Z&endAt=2025-11-27T19%3A39%3A22.934Z` |
 | `http.user_agent` | HTTP user agent | `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1.1 Safari/605.1.15` |
 | `net.host.name` | Network host name | `rise-gateway` |
 | `net.host.port` | Network host port | `8080` |
 | `net.sock.peer.addr` | Network socket peer address | `10.224.25.138` |
 | `net.sock.peer.port` | Network socket peer port | `43676` |
+| `url.path` | URL path | `/v2/integrations/1104150309060/stats?startAt=2025-10-28T19%3A39%3A22.934Z&endAt=2025-11-27T19%3A39%3A22.934Z` |
+| `url.scheme` | HTTP scheme | `http` |
 
 
 ## Quick queries

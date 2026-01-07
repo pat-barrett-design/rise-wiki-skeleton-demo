@@ -127,7 +127,7 @@ All errors should be handled with the helper `handleApiError`. You should still 
 
 ### How to build a query
 
-In this project we use [@lukemorales/query-key-factory](https://github.com/lukemorales/query-key-factory/blob/main/README.md) to organize our queries. This helps to automatically build query keys for us and make our queries reusable on the server and client.
+In this project we use [queryOptions](https://tanstack.com/query/v5/docs/framework/react/guides/query-options) combined with [createQueryKeys](https://github.roving.com/rise/rise-ui/blob/main/libs/shared/%40ctct/data-query/src/utils/createQueryKeys.ts) to organize our queries. This helps to automatically build query keys for us and make our queries reusable on the server and client.
 
 #### Creating query keys
 
@@ -135,41 +135,39 @@ You will want to recreate the export object you created in the api step.
 
 ```ts
 const accounts = createQueryKeys('accounts', {
-  retrieve: (accountId: number) => ({
-    queryKey: [accountId],
-    queryFn: () => api.accounts.retrieve(accountId),
+  retrieve: (retrieveParams: RetrieveAccountParams) => ({
+    queryFn: () => api.accounts.retrieve(retrieveParams),
   }),
-  list: {
-    queryKey: null,
+  list: () => ({
     queryFn: () => api.accounts.list(),
+  }),
+  plan: {
+    retrieve: (retrieveParams: RetrievePlanParams) => ({
+      queryFn: () => api.accounts.plan.retrieve(retrieveParams),
+    }),
   },
-  plans: {
-    queryKey: null,
-    contextQueries: {
-      retrieve: (accountId: number) => ({
-        queryKey: [accountId],
-        queryFn: () => api.accounts.plans.retrieve(accountId),
-      }),
-    },
-  },
-}
+});
 ```
-
-**queryKey**
-
-This key is what helps the Query Client determine if the data is stale or not. You need to include any parameters you are passing to the `queryFn`. If your `queryFn` does not take in any parameters you can set the query up as an object instead of a function and set the `queryKey` to `null`.
 
 **queryFn**
 
 This is the function that the query will call. It comes from the `api` object.
 
-**contextQueries**
+**queryKey (optional)**
 
-This is used to created nested keys. In the above example for `accounts.plans._ctx.retrieve(123)` you would have the `queryKey` `[accounts, plans, retrieve, accountId]`
+The `queryKey` is automatically generated from the function parameters, so you typically don't need to set it explicitly. However, you can override it when you need custom cache key behavior:
 
-:::note
-You use `._ctx` to nest into the `contextQueries` of a query
-:::
+```ts
+list: (listParams: ListContactsParams) => ({
+  queryKey: [
+    listParams.sort,
+    listParams.pageSize,
+    listParams.searchTerm,
+    listParams.cursor,
+  ],
+  queryFn: () => api.contacts.list(listParams),
+}),
+```
 
 ### How to build a query hook
 
@@ -180,7 +178,7 @@ Every query we build will pull in the query object we built above and also pass 
 ```tsx
 const useRetrieveDemo = (queryProp: string, opts?: object) =>
   useQuery({
-    ...query.demo.retrieve(queryProp)
+    ...query.demo.retrieve(queryProp),
     ...opts,
   });
 ```
@@ -194,9 +192,9 @@ An optional parameter so a consumer can pass along additional options to customi
 Each query will start with the `use` prefix to denote that it is a hook. The subsequent nouns should follow the api object naming patterns
 
 ```tsx
-const useRetrieveAccountPlan = (accountId?: number, opts?: object) =>
+const useRetrieveAccountPlan = (retrieveParams: RetrievePlanParams, opts?: object) =>
   useQuery({
-    ...query.accounts.plans._ctx.retrieve(accountId)
+    ...query.accounts.plan.retrieve(retrieveParams),
     ...opts,
   });
 ```
@@ -204,9 +202,9 @@ const useRetrieveAccountPlan = (accountId?: number, opts?: object) =>
 Queries that call api functions that end in `retrieve` should be singular
 
 ```tsx
-const useRetrieveAccount = (accountId?: number, opts?: object) =>
+const useRetrieveAccount = (retrieveParams: RetrieveAccountParams, opts?: object) =>
   useQuery({
-    ...query.accounts.retrieve(accountId)
+    ...query.accounts.retrieve(retrieveParams),
     ...opts,
   });
 ```
@@ -216,7 +214,7 @@ Queries that call api functions that end in `list` should be plural
 ```tsx
 const useListAccounts = (opts?: object) =>
   useQuery({
-    ...query.accounts.list
+    ...query.accounts.list(),
     ...opts,
   });
 ```
@@ -337,11 +335,10 @@ accounts.ts
 
 ```ts
 const accounts = createQueryKeys('accounts', {
-  retrieve: (accountId: number) => ({
-    queryKey: [accountId],
-    queryFn: () => api.accounts.retrieve(accountId),
+  retrieve: (retrieveParams: RetrieveAccountParams) => ({
+    queryFn: () => api.accounts.retrieve(retrieveParams),
   }),
-}
+});
 ```
 
 8. At the bottom of the file export your newly created query key object
@@ -367,9 +364,9 @@ accounts.ts
 11. Create your hook wrapper. The name should go along with our [naming standards](#naming-1). You should also always allow an optional `opts` parameter so consumers can add additional customization to the hook.
 
 ```tsx
-const useRetreiveAccount = (accountId?: number, opts?: object) =>
+const useRetrieveAccount = (retrieveParams: RetrieveAccountParams, opts?: object) =>
   useQuery({
-    ...query.accounts.retrieve(accountId),
+    ...query.accounts.retrieve(retrieveParams),
     ...opts,
   });
 ```

@@ -58,6 +58,43 @@ Rise components are designed to be cloud first and run in containers. You will n
 
   - For more details, see the [Confluence guide](https://ctct.atlassian.net/wiki/spaces/ProdDel/pages/11542823005/Replacing+Docker+Desktop+with+Lima+and+Colima)
 
+  :::warning[Corporate Network Certificate Issues]
+  If you're behind a corporate proxy/firewall that performs SSL inspection, you may encounter certificate verification errors when Docker tries to pull images:
+
+  ```
+  Get "https://registry.example.com/v2/...": tls: failed to verify certificate: x509: certificate signed by unknown authority
+  ```
+
+  **For Colima users on macOS:**
+
+  1. Find the registry hostname in your error message (it's the domain after `https://` and before the first `/`), then extract the corporate CA certificate:
+
+      ```shell
+      REGISTRY_HOST="docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com"
+      openssl s_client -connect ${REGISTRY_HOST}:443 -showcerts < /dev/null 2>&1 | \
+        sed -n '/BEGIN CERTIFICATE/,/END CERTIFICATE/p' | \
+        tail -n +$(openssl s_client -connect ${REGISTRY_HOST}:443 -showcerts < /dev/null 2>&1 | \
+        sed -n '/BEGIN CERTIFICATE/,/END CERTIFICATE/p' | grep -n 'BEGIN CERTIFICATE' | tail -1 | cut -d: -f1) \
+        > /tmp/corporate-ca.crt
+      ```
+
+  2. Install the certificate in Colima VM:
+
+      ```shell
+      cat /tmp/corporate-ca.crt | colima ssh -- sudo tee /usr/local/share/ca-certificates/corporate-ca.crt
+      colima ssh -- sudo update-ca-certificates
+      colima ssh -- sudo systemctl restart docker
+      ```
+
+  3. Verify it works:
+
+      ```shell
+      docker pull python:3.11-bookworm
+      ```
+
+  **Note:** You'll need to repeat these steps if you recreate/delete your Colima VM.
+  :::
+
 - Install the following dependencies
     - [kubectl](https://kubernetes.io/docs/reference/kubectl/)
     - [helm](https://helm.sh/)

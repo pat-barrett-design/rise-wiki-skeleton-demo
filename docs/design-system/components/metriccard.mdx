@@ -51,6 +51,7 @@ interface MetricValue {
         delta: number;
         tooltip?: ReactNode;
       }; // the change value and optional tooltip
+  changeDisplay?: 'both' | 'value' | 'icon'; // controls how the change is displayed
   currencyCode?: string; // use to format the value with currency symbol
   href?: string; // use to provide a link for the metric value when clicked
 }
@@ -60,17 +61,37 @@ interface MetricValue {
 A `0` value will be displayed as `-` _unless_ a non-zero `change` value is provided.
 :::
 
-### Delta with tooltip
+### Delta
 
 The `change` property can either be a simple number or an object containing both a `delta` and an optional `tooltip`. This allows the ability to provide additional context for the delta value via a tooltip.
-
-Negative values will be displayed with a downward arrow, while positive values will show an upward arrow.
 
 <StorybookDemo
   storyId="metriccard--with-change"
   library="ui-extended"
   header="With change and tooltip"
 />
+
+#### Display modes
+
+By default, the delta value will be displayed as a raw number along with an up or down arrow indicating positive or negative change.
+
+You can customize this to display the delta as a `value` only or as an `icon` only via `changeDisplay`.
+
+<StorybookDemo
+  storyId="metriccard--with-icon-only-change"
+  library="ui-extended"
+  header="With icon-only change display"
+/>
+
+<StorybookDemo
+  storyId="metriccard--with-value-only-change"
+  library="ui-extended"
+  header="With value-only change display"
+/>
+
+:::info
+When `changeDisplay` is set to `both` (default), negative delta values are shown without a `-` sign since the arrow icon will indicate the negative change. When set to `value` only, negative delta values will include the `-` sign.
+:::
 
 ### Displaying currency symbol
 
@@ -186,6 +207,7 @@ export const propsData = [
         delta: number;
         tooltip?: ReactNode;
       };
+  changeDisplay?: 'both' | 'value' | 'icon';
   currencyCode?: string;
   href?: string;
 }`}

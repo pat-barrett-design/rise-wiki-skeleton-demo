@@ -205,6 +205,31 @@ function TablerExternalLink(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function TablerGitPullRequest(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>pull request</title>
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      >
+        <path d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0m12 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6 8v8" />
+        <path d="M11 6h5a2 2 0 0 1 2 2v8" />
+        <path d="m14 9l-3-3l3-3" />
+      </g>
+    </svg>
+  );
+}
+
 function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
@@ -229,6 +254,31 @@ function TablerInfoCircle(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+function TablerFileSymlink(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <title>file link</title>
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      >
+        <path d="M4 21v-4a3 3 0 0 1 3-3h5" />
+        <path d="m9 17l3-3l-3-3m5-8v4a1 1 0 0 0 1 1h4" />
+        <path d="M5 11V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7.5" />
+      </g>
+    </svg>
+  );
+}
+
 export {
   IconMinus,
   IconPlus,
@@ -239,5 +289,7 @@ export {
   TablerCircleMinus as IconCircleMinus,
   TablerCode as IconCode,
   TablerExternalLink as IconExternalLink,
+  TablerFileSymlink as IconFileLink,
+  TablerGitPullRequest as IconGitPullRequest,
   TablerInfoCircle as IconInfoCircle,
 };

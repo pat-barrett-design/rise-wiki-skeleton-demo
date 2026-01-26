@@ -105,7 +105,7 @@ const config: Config = {
           items: [
             {
               type: 'doc',
-              label: 'Overview',
+              label: 'Getting Started',
               docId: 'design-system/getting-started',
             },
             {
@@ -115,17 +115,17 @@ const config: Config = {
             },
             {
               type: 'doc',
-              label: 'FEKit to Rise',
-              docId: 'design-system/getting-started/fekit-to-rise',
-            },
-            {
-              type: 'doc',
               label: 'Components',
               docId: 'design-system/components',
             },
             {
               type: 'doc',
-              label: 'Accessibility',
+              label: 'Updates',
+              docId: 'design-system/updates',
+            },
+            {
+              type: 'doc',
+              label: 'Resources',
               docId: 'design-system/resources',
             },
           ],

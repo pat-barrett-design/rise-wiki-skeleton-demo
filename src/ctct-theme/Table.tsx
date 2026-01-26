@@ -38,7 +38,7 @@ const THeadCell = ({
         `rounded-tl-none rounded-tr-none border-none text-sm text-left
           first:min-w-36 first:lg:min-w-48 first:whitespace-nowrap
           first:rounded-tl-md last:rounded-tr-md`,
-        className,
+        className
       )}
       {...props}
     >
@@ -55,7 +55,7 @@ const TBody = ({
   <tbody
     className={cn(
       'text-sm [&_tr:last-child>td:first-child]:rounded-bl-md [&_tr:last-child>td:last-child]:rounded-br-md',
-      className,
+      className
     )}
     {...props}
   >
@@ -84,7 +84,7 @@ const TBodyCell = ({
   <td
     className={cn(
       'bg-white dark:bg-neutral-800 group-hover:bg-gray-50 dark:group-hover:bg-neutral-700 border-none px-4 py-3',
-      className,
+      className
     )}
     {...props}
   >

@@ -8,7 +8,7 @@ const Summary = ({
   <div
     className={cn(
       '-mx-5 mb-10 px-5 text-lg text-gray-500 dark:text-gray-300',
-      className,
+      className
     )}
     {...props}
   >

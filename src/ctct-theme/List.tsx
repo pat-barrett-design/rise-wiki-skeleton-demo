@@ -73,7 +73,7 @@ const List = ({
       <Comp
         className={cn(
           'ctct-list flex flex-col gap-y-1 [&.ctct-list]:ml-0 [&.ctct-list]:list-none',
-          className,
+          className
         )}
       >
         {items ? ListContent(items) : children}

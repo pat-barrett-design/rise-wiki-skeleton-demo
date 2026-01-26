@@ -2,7 +2,7 @@ import { IconInfoCircle } from '@ctct-theme/Icons';
 import * as Popover from '@radix-ui/react-popover';
 
 const MoreInfo = (
-  props: React.PropsWithChildren<React.ComponentPropsWithoutRef<'div'>>,
+  props: React.PropsWithChildren<React.ComponentPropsWithoutRef<'div'>>
 ): React.ReactElement => {
   const popoverStyles = `
     min-w-max max-w-min rounded-md p-3 text-left shadow-[0_0_5px_rgba(0,0,0,0.3)] font-normal

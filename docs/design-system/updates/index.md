@@ -8,6 +8,18 @@ This page highlights consumer-relevant updates to the design system libraries (`
 
 ## January 2026
 
+<PullRequestSummary title="Rename boolean prop" pr={3943} />
+
+<ChangeSummary scope="GridGalleryItemContent" change="Rename `indicatorOutline` to `hasIndicatorOutline`" risk="high" docs="components/gridgallery" />
+
+---
+
+<PullRequestSummary title="Add responsive positioning of indicator" pr={3947} />
+
+<ChangeSummary scope="GridGalleryItemContent" change="Add `r-@container` class" risk="medium" docs="components/gridgallery" />
+
+---
+
 <PullRequestSummary title="Introduce i18n" pr={3728} />
 
 <ChangeSummary scope="PerformanceChart" change="Export `PerformanceChartTooltipField` and `PerformanceChartTooltipProps`" risk="low" />

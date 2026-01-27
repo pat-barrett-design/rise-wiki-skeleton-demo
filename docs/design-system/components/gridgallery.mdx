@@ -28,6 +28,194 @@ title: GridGallery
   sandbox="gridgallery"
 />
 
+## Grid layout
+
+### Column count
+
+The simplest method to specify your desired grid layout is to indicate the number of columns your grid should be.
+
+Here we are specifying an 8-column grid by setting the Tailwind `r-grid-cols-8` classname on the `GridGallery` component.
+
+<StorybookDemo
+  storyId="gridgallery--col-set"
+  header="Grid Gallery with 8 Columns"
+  library="ui-extended"
+  iframeHeight={300}
+  sandbox="gridgallery"
+/>
+
+### Inline grid
+
+In the example above, you'll notice that the `GridGallery` component takes up the full width of its container. If you want the grid to only take up as much space as it needs, use the `r-inline-grid` classname on the `GridGallery` component.
+
+<StorybookDemo
+  storyId="gridgallery--col-set-inline"
+  header="Inline Grid Gallery"
+  library="ui-extended"
+  iframeHeight={300}
+  sandbox="gridgallery"
+/>
+
+### Single row
+
+To have the grid display in a single row, use the `r-grid-flow-col` classname on the `GridGallery` component.
+
+<StorybookDemo
+  storyId="gridgallery--single-row"
+  header="Single Row Grid Gallery"
+  library="ui-extended"
+  iframeHeight={100}
+  sandbox="gridgallery"
+/>
+
+### Auto fill
+
+To have the grid automatically fill the available space with as many columns as will fit, indicate your minimum column size using the Tailwind utility class `r-auto-fill-[minColSize]` on the `GridGallery` component (where `minColSize` is the minimum size you want each column to be).
+
+Once the browser determines that no additional columns can fit, it will automatically wrap the remaining items to a new row.
+
+<StorybookDemo
+  storyId="gridgallery--auto-fill"
+  header="Auto Fill Grid Gallery"
+  library="ui-extended"
+  iframeHeight={300}
+  sandbox="gridgallery"
+/>
+
+## Grid items
+
+The `GridGallery` component is comprised of `GridGalleryItem` child components that constitute the indivisdual items in the grid.
+
+Within each `GridGalleryItem`, you can use the `GridGalleryItemContent` component to wrap the main content of the item, and optionally include a `GridGalleryItemCaption` component to provide a caption below the content.
+
+The basic structure of a grid gallery item looks like this:
+
+```tsx
+<GridGalleryItem>
+  <GridGalleryItemContent>
+    {/* Main content goes here */}
+  </GridGalleryItemContent>
+  <GridGalleryItemCaption>
+    {/* Optional caption goes here */}
+  </GridGalleryItemCaption>
+</GridGalleryItem>
+```
+
+### Selection state
+
+You can indicate whether a grid gallery item is selectable or selected by using the `selectionState` prop on the `GridGalleryItemContent` component.
+
+Mouse over the items below to see how the selection states appear:
+
+<StorybookDemo
+  storyId="gridgallery--selection-states"
+  header="Selection States"
+  library="ui-extended"
+  iframeHeight={170}
+  sandbox="gridgallery"
+/>
+
+:::info
+You can set the position of the selection indicator using the `indicatorPosition` prop on the `GridGalleryItemContent` component. The default position is `top`, but you can also set it to `center` to have the indicator vertically centered on the item.
+:::
+
+### Selection indicator
+
+The indicator's positioning is responsive based on the item's width. At larger widths, the offset of the indicator from the container's edges is increased.
+
+<StorybookDemo
+  storyId="gridgallery--responsive"
+  header="Responsive Positioning of Indicator"
+  library="ui-extended"
+  iframeHeight={300}
+  sandbox="gridgallery"
+/>
+
+#### Outline
+
+By default, a selectable item will only render the indicator in its selected state. This means that in the unselected state, there is no visual indicator. However, you can choose to render an outline on the indicator by setting the `hasIndicatorOutline` prop on `GridGalleryItemContent`.
+
+```tsx
+<GridGalleryItemContent
+  selectionState="selectable"
+  hasIndicatorOutline
+/>
+```
+
+<StorybookDemo
+  storyId="gridgallery--indicator-outline"
+  header="Indicator Outline"
+  library="ui-extended"
+  iframeHeight={130}
+  sandbox="gridgallery"
+/>
+
+#### Custom indicator
+
+You can customize the indicator icon by passing in your own icon to the `indicatorIcon` prop on the `GridGalleryItemContent` component.
+
+```tsx
+import { indicatorVariants } from '@ctct/ui-core';
+import { HeartIcon } from '@ctct/ui-icons';
+
+...
+
+<GridGalleryItemContent
+  indicatorIcon={<HeartIcon className={indicatorVariants({ position: 'top' })} />}
+  selectionState="selected"
+  className="r-h-20"
+/>
+```
+
+<StorybookDemo
+  storyId="gridgallery--custom-indicator"
+  header="Using a Custom Indicator"
+  library="ui-extended"
+  iframeHeight={130}
+  sandbox="gridgallery"
+/>
+
+## Managing state
+
+The `GridGallery` series of components are stateless and do not have the concept of single vs multi-select. `GridGalleryItemContent`'s `selectionState` prop is only responsible for rendering the selection state of the item. It is up to you to manage the state of your gallery within your own application.
+
+Here is an example of how you might manage the state of a multi-select gallery. The code is simplified to show only the relevant parts.
+
+```tsx
+const MultiSelectGallery = () => {
+  const [selectedItems, setSelectedItems] = useState<boolean[]>(
+    Array.from(Array(5), () => false)
+  );
+
+  const handleSelect = (index: number) => {
+    setSelectedItems((prev) => {
+      const newSelectedItems = [...prev];
+      newSelectedItems[index] = !newSelectedItems[index];
+      return newSelectedItems;
+    });
+  };
+
+  return (
+    <GridGallery>
+      <GridGalleryItem>
+        <GridGalleryItemContent
+          selectionState={selectedItems[idx] ? 'selected' : 'selectable'}
+          onClick={() => handleSelect(idx)}
+        />
+      </GridGallryItem>
+    </GridGallery>
+  )
+};
+```
+
+<StorybookDemo
+  storyId="gridgallery--multi-select"
+  header="Multi-select Grid Gallery Example"
+  library="ui-extended"
+  iframeHeight={450}
+  sandbox="gridgallery"
+/>
+
 ## API
 
 The root component does not have any unique props.
@@ -82,9 +270,17 @@ import { getCommonProp } from '@utils/getCommonProp';
       type: 'ReactNode',
       description:
         'Optionally pass in a custom indicator for when an item is selected.',
+      },
+    {
+      name: 'hasIndicatorOutline',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Whether to show an outline around the selectable indicator icon. This is passed through to the underlying `GridGalleryIndicator` component.',
     },
     getCommonProp('style'),
-  ]}
+
+]}
 />
 
 ##### CSS Variables
@@ -134,7 +330,14 @@ import { getCommonProp } from '@utils/getCommonProp';
     {
       name: 'indicatorPosition',
       type: "'top' | 'center'",
+      defaultValue: 'top',
       description: 'Position of the selected indicator.',
+    },
+    {
+      name: 'hasOutline',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Whether to show an outline around the indicator icon.',
     },
   ]}
 />

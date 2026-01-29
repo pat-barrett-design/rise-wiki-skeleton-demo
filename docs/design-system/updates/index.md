@@ -8,6 +8,12 @@ This page highlights consumer-relevant updates to the design system libraries (`
 
 ## January 2026
 
+<PullRequestSummary title="Create tags on `onBlur` event" pr={3965} />
+
+<ChangeSummary scope="TagInput" change="Create tags when `onBlur` event fires on TagInput" risk="low" docs="components/taginput" />
+
+---
+
 <PullRequestSummary title="Rename boolean prop" pr={3943} />
 
 <ChangeSummary scope="GridGalleryItemContent" change="Rename `indicatorOutline` to `hasIndicatorOutline`" risk="high" docs="components/gridgallery" />

@@ -1,21 +1,20 @@
 import { Card, CardContent, CardHeader } from '@ctct-theme/Card';
 import { IconExternalLink, IconMinus, IconPlus } from '@ctct-theme/Icons';
 import * as Collapsible from '@radix-ui/react-collapsible';
+import { getStorybookUrl } from '@utils/getStorybookUrl';
 import { useState } from 'react';
 import type { RiseLibrary } from './types';
 
-const STORYBOOK_URL =
-  process.env.NODE_ENV === 'development'
-    ? 'http://localhost:6006/iframe.html?viewMode=story&id='
-    : 'https://rise-storybook.qa.rise.ctct.io/iframe.html?viewMode=story&id=';
-
 const SANDBOX_URL = 'http://localhost:4200';
+
+const storybookUrl = `${getStorybookUrl()}/iframe.html?viewMode=story&id=`;
 
 interface StorybookDemoProps extends React.ComponentPropsWithoutRef<'iframe'> {
   library?: RiseLibrary;
   storyId?: string;
   header?: React.ReactNode;
-  iframeHeight?: string;
+  iframeHeight?: string | number;
+  iframeWidth?: string | number;
   sandbox?: string;
 }
 
@@ -24,10 +23,11 @@ const StorybookDemo = ({
   storyId,
   header,
   iframeHeight,
+  iframeWidth = '100%',
   sandbox,
   ...props
 }: StorybookDemoProps) => {
-  const url = `${STORYBOOK_URL}components-${library}-${storyId}`;
+  const url = `${storybookUrl}components-${library}-${storyId}`;
   const [open, setOpen] = useState(true);
   const tooltip = open ? 'collapse' : 'expand';
 
@@ -56,8 +56,7 @@ const StorybookDemo = ({
             <CardContent className="px-1 bg-white">
               <iframe
                 src={url}
-                className="w-full"
-                style={{ height: iframeHeight }}
+                style={{ height: iframeHeight, width: iframeWidth }}
                 {...props}
               />
             </CardContent>

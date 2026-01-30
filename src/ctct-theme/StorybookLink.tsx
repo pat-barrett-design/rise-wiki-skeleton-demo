@@ -1,7 +1,8 @@
+import { getStorybookUrl } from '@utils/getStorybookUrl';
 import { MetaButtonLink } from './MetaButtonLink';
 import type { RiseLibrary } from './types';
 
-const storybookUrl = 'https://rise-storybook.qa.rise.ctct.io/';
+const storybookUrl = getStorybookUrl();
 
 const StorybookLink = ({
   library,

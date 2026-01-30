@@ -1,0 +1,128 @@
+---
+title: Callouts
+---
+
+<Summary>
+  A component to highlight a list of specific information or messages.
+</Summary>
+
+<ComponentMeta name="Callouts" library="ui-extended" hasStory hasSandbox />
+
+## Example
+
+<StorybookDemo
+  storyId="callouts--example"
+  header="Callouts"
+  library="ui-extended"
+  iframeHeight={400}
+  sandbox="callouts"
+/>
+
+## Layout
+
+The `Callouts` component displays a list of callout items in a grid layout with spacing between each item. Each callout item consists of an icon, title, and details.
+
+The `heading` and `description` text are rendered above the grid of callout items as seen in the above example.
+
+### Responsive behavior
+
+The `Callouts` component is responsive and adjusts the number of columns based on the screen size. It defaults to a single column on small screens and increases to two columns after `360px`.
+
+<StorybookDemo
+  storyId="callouts--example"
+  header="Callouts"
+  library="ui-extended"
+  iframeHeight={650}
+  iframeWidth={320}
+/>
+
+### Ordering
+
+Callout items are ordered from left to right, top to bottom. An odd number of callout items will be rendered as shown below.
+
+<StorybookDemo
+  storyId="callouts--odd-number-of-items"
+  header="Odd Number of Callout Items"
+  library="ui-extended"
+  iframeHeight={400}
+/>
+
+## Callout items
+
+The `Callouts` component accepts an array of callout item objects via the `items` prop. Each callout item should be of the following shape:
+
+```ts
+interface CalloutItemProps = {
+  title: string;
+  details: string;
+  icon: ComponentType<IconProps>; // an Icon component
+  iconColor?: DecorativeIconProps['color']; // color for the icon background
+}
+```
+
+### Icon colors
+
+You can customize the color of the icon in each callout item by passing a `iconColor` property on the callout item object as indicated above. This will style the icon's background accordingly.
+
+```tsx
+{
+  title: '24/7 Support',
+  details: 'Our support team is available around the clock.',
+  icon: PhoneIcon,
+  iconColor: 'accent',
+}
+```
+
+:::info
+For a list of available colors, see the `DecorativeIcon` component's [API](./decorativeicon#api).
+:::
+
+<StorybookDemo
+  storyId="callouts--icon-colors"
+  header="Icon Colors"
+  library="ui-extended"
+  iframeHeight={450}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+    {
+      name: 'heading',
+      type: 'string',
+      required: true,
+      description: 'Heading text displayed above the callouts.',
+    },
+    {
+      name: 'description',
+      type: 'string',
+      required: true,
+      description:
+        'Description text displayed below the heading and above the callouts.',
+    },
+    {
+      name: 'items',
+      type: 'CalloutItemProps[]',
+    typeMore: (
+      <pre>
+        {`[
+  { 
+    title: string;
+    details: string;
+    icon: ComponentType<IconProps>;
+    iconColor?: DecorativeIconProps['color'];
+  }
+],
+`}
+      </pre>
+    ),
+
+      required: true,
+      description: 'An array of callout item objects to display.',
+    },
+
+];
+
+<PropsTable data={propsData} />

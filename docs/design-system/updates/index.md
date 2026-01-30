@@ -8,9 +8,19 @@ This page highlights consumer-relevant updates to the design system libraries (`
 
 ## January 2026
 
+<PullRequestSummary title="Refactor for clarity and structure" pr={4003} />
+
+<ChangeSummary scope="Callouts" risk="high" docs="components/callouts">
+  - Update `CalloutItem` API for clarity
+  - Add responsive rendering of items in `Callouts`
+  - Add semantic structure to callout items
+</ChangeSummary>
+
+---
+
 <PullRequestSummary title="Create tags on `onBlur` event" pr={3965} />
 
-<ChangeSummary scope="TagInput" change="Create tags when `onBlur` event fires on TagInput" risk="low" docs="components/taginput" />
+<ChangeSummary scope="TagInput" change="Create tags when `onBlur` event fires on `TagInput`" risk="low" docs="components/taginput" />
 
 ---
 

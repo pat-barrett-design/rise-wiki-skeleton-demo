@@ -42,6 +42,10 @@ Luckily by using Otel all of our Service Frameworks offer a module, to simplify 
 
 > Logs main source it's Kubernetes File Logs, which means that a Collector instance is running on each Cluster's node and reading, parsing and exporting log entries for the 3 services.
 
+## Adding Dashboards and Alerts to Grafana
+
+Our dashboards and alerts in Grafana are managed in the [argo-registry repository](https://github.roving.com/rise/argo-registry). For documentation on adding new dashboard and alerts, see the [observability README in argo-registry](https://github.roving.com/rise/argo-registry/blob/main/infra-core-services/default-values/observability/README.md).
+
 ## Span Attribute Normalization
 
 By default, the instrumentation in the Rise Adapter, Rise Gateway, and Rise UI each emit spans with their own attribute names. For example, the span attribute for recording the server's domain name is `server.address` in the Adapter, `net.peer.name` in the UI, and `net.host.name` in the Gateway. In order to make querying these spans based on their attributes easier, we'd ideally like these span attributes to be uniform.

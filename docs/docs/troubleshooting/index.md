@@ -243,11 +243,10 @@ To get counts of users and accounts impacted by an issue, you can run the follow
 SELECT
   count(*) as Total,
   count(distinct LogAttributes['accountId']) as UniqueAccounts,
-  count(distinct LogAttributes['partnerId'])) as UniquePartners,
-  count(distinct LogAttributes['userId'])) as UniqueUsers
-FROM otel_logs
-WHERE
-  (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
+  count(distinct LogAttributes['partnerId']) as UniquePartners,
+  count(distinct LogAttributes['userId']) as UniqueUsers 
+  FROM "observability"."otel_logs" 
+  WHERE (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
   AND lower(SeverityText) = 'error'
 ```
 
@@ -260,7 +259,7 @@ SELECT
   Timestamp,
   Body,
   SeverityText
-FROM otel_logs
+FROM "observability"."otel_logs"
 WHERE
   (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
   AND ServiceName = 'rise-adapter'
@@ -278,7 +277,7 @@ SELECT
   Timestamp,
   Body,
   SeverityText
-FROM otel_logs
+FROM "observability"."otel_logs"
 WHERE
   (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
   AND lower(SeverityText) = 'error'
@@ -295,7 +294,7 @@ SELECT
   toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
   SpanAttributes['http.route'] as route,
   count(*) as "#"
-FROM otel_traces
+FROM "observability"."otel_traces"
 WHERE
   (time >= $__fromTime AND time <= $__toTime)
   AND StatusCode = 'STATUS_CODE_ERROR'
@@ -312,7 +311,7 @@ SELECT
   toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
   SpanAttributes['http.route'] as route,
   COUNT(*) as "#"
-FROM otel_traces
+FROM "observability"."otel_traces"
 WHERE
   (time >= $__fromTime AND time <= $__toTime)
   AND route like '/v2/contacts%'

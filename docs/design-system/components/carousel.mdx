@@ -95,6 +95,12 @@ export const propsData = [
     defaultValue: 'center',
     description: 'The alignment of the active carousel item on scroll.',
   },
+  {
+    name: 'axis',
+    type: "'x' | 'y'",
+    defaultValue: "'x'",
+    description: "The scrolling direction of the carousel. 'x' scrolls horizontally; 'y' scrolls vertically (stacking items)."
+  }
 ];
 
 <PropsTable data={propsData} />

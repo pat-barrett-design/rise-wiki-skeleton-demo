@@ -1,0 +1,184 @@
+---
+title: Stepper
+---
+
+<Summary>Displays a sequence of steps in a process.</Summary>
+
+<ComponentMeta name="Stepper" library="ui-extended" hasStory hasSandbox />
+
+## Example
+
+<StorybookDemo
+  storyId="stepper--example"
+  library="ui-extended"
+  header="Stepper"
+  sandbox="stepper"
+  iframeHeight={230}
+/>
+
+## Steps
+
+The `Stepper` component allows you to display a sequence of steps in a process. Each step is represented by an indicator, a heading, and an optional description.
+
+Steps are passed to the component via the `steps` prop. These steps should be an array of `StepItem` objects and be of the following shape:
+
+```ts
+{
+  heading: string;
+  indicator?: ReactNode;
+  color?: DecorativeIconProps['color'];
+  description?: string;
+  isLoading?: boolean;
+}
+```
+
+The `Stepper` component renders the steps in the order that they are provided in the `steps` array.
+
+### Indicators
+
+For each step, if no `indicator` is specified, it will render with the step number that corresponds to its position in the `steps` array.
+
+:::info
+This means that the first step in the array will have an indicator of `1`, the second step will have an indicator of `2`, and so on.
+:::
+
+```tsx
+[
+  {
+    heading: 'The first step', // rendered with indicator "1"
+  },
+  {
+    heading: 'The second step', // rendered with indicator "2"
+  },
+  {
+    heading: 'The third step', // rendered with indicator "3"
+  },
+];
+```
+
+#### Colors
+
+The colors used for the background of the indicator are controlled by the `color` property on each step object. If no color is specified, it will default to `primary`.
+
+:::tip
+You can see the list of available colors in the `DecorativeIcon` component's [API](./decorativeicon#api).
+:::
+
+```tsx
+{
+  heading: 'Step with accent color',
+  color: 'accent',
+}
+```
+
+<StorybookDemo
+  storyId="stepper--color-variants"
+  library="ui-extended"
+  header="Color variants"
+  iframeHeight={230}
+/>
+
+#### Custom indicators
+
+##### Primitive
+
+You can override the default indicator number via the `indicator` prop on each step object.
+
+```tsx
+[
+  {
+    heading: 'A custom number indicator',
+    indicator: 14, // can be a number ...
+  },
+  {
+    heading: 'A custom string indicator',
+    indicator: 'AB', // ... or a string
+  },
+];
+```
+
+:::info
+A primitive like a string or number will be rendered inside the indicator circle as-is.
+:::
+
+<StorybookDemo
+  storyId="stepper--custom-indicators"
+  library="ui-extended"
+  header="Custom Indicators"
+  iframeHeight={230}
+/>
+
+##### Complex
+
+You can also provide a React component like an SVG icon or other element as a custom indicator.
+
+```tsx
+const MyIndicator = <CustomIcon className="r-w-5 r-h-5 r-text-success-500" />;
+
+const steps = [
+  {
+    heading: 'Step with custom icon indicator',
+    indicator: MyIndicator, // This will replace the default step number indicator
+  },
+];
+```
+
+:::warning
+If you provide a custom indicator component, it is your responsibility to ensure that it is styled appropriately.
+:::
+
+:::danger
+When using custom indicators, be aware of the constraints of the indicator container's size, which corresponds to the `sm` size of [`DecorativeIcon`](./decorativeicon). Ensure that your custom indicator fits well within this space to maintain visual consistency.
+:::
+
+### Loading
+
+You can indicate that a step is loading or in-progress by setting the `isLoading` property on the step object to `true`. This will override any default or custom indicator and display the [`Spinner`](./spinner) component instead.
+
+```tsx
+{
+  heading: 'Step that is loading',
+  indicator: <MyIcon />, // this will be ignored
+  isLoading: true,
+}
+```
+
+<StorybookDemo
+  storyId="stepper--loading-indicator"
+  library="ui-extended"
+  header="Loading Indicator"
+  iframeHeight={200}
+/>
+
+## Accessibility
+
+The `Stepper` component uses semantic HTML elements to ensure accessibility. Each step is rendered as a list item within an ordered list, providing a clear structure for screen readers.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'steps',
+    type: 'StepItem[]',
+    typeMore: (
+      <pre>
+        {`[
+  {
+    heading: string;
+    indicator?: ReactNode;
+    color?: DecorativeIconProps['color'];
+    description?: string;
+    isLoading?: boolean;
+  }
+],`}
+      </pre>
+    ),
+    required: true,
+    description:
+      'An array of step objects that define the steps in the process.',
+  },
+];
+
+<PropsTable data={propsData} />

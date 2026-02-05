@@ -6,6 +6,27 @@ title: System Updates
 
 This page highlights consumer-relevant updates to the design system libraries (`ui-core` and `ui-extended`) as they land in the monorepo. Updates are organized by pull request, with individual entries for each affected component. Each entry includes a brief summary, a risk assessment, and links to supporting documentation where applicable.
 
+## February 2026
+
+<PullRequestSummary title="Update Stepper API and internals" pr={4072} />
+
+<ChangeSummary scope="Stepper" risk="high" docs="components/stepper">
+  - Rename `items` prop to `steps`
+  - Within `StepItem` type (formerly `StepContentItem`):
+    - Rename `step` to `indicator`
+    - Make `indicator` and `color` optional
+    - Default indicator to array index position if `indicator` is not provided for a step
+</ChangeSummary>
+
+---
+
+<PullRequestSummary title="Add loading state and custom icons to Stepper" pr={4037} />
+
+<ChangeSummary scope="Stepper" risk="low" docs="components/stepper">
+  - Add `isLoading` prop to `StepContentItem` type
+  - Allow rendering of custom icon components for step indicator
+</ChangeSummary>
+
 ## January 2026
 
 <PullRequestSummary title="Refactor for clarity and structure" pr={4003} />

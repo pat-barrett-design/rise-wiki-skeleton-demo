@@ -178,6 +178,11 @@ h6 > code {
   @apply mt-0;
 }
 
+li > ul,
+li > ol {
+  @apply mt-1;
+}
+
 em {
   @apply tracking-wide;
   @apply text-zinc-500;

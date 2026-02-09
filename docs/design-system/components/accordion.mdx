@@ -29,6 +29,22 @@ title: Accordion
   sandbox="accordion"
 />
 
+## Usage guidelines
+
+export const dos = [
+  'Use accordions to group related content that is optional or secondary.',
+  'Keep item labels short and descriptive so users can scan quickly.',
+  'Limit to 3–7 items and split into sections if there are more.',
+  'Use the `single` type for focused tasks; use `multiple` when comparison helps.',
+];
+
+export const donts = [
+  'Do not nest accordions because it increases cognitive load.',
+  'Do not use accordions for primary content that should be visible by default.',
+];
+
+<Guidelines dos={dos} donts={donts} />
+
 ## Accessibility
 
 <BulletedList

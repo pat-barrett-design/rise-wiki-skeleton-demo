@@ -1,0 +1,57 @@
+---
+description: Core project standards and conventions
+alwaysApply: true
+---
+
+# Project Standards
+
+## Technology Stack
+
+This is a Docusaurus-based documentation site using:
+- **Docusaurus**: Static site generator
+- **React**: UI components
+- **TypeScript**: Type safety
+- **Tailwind CSS**: Styling
+- **Biome**: Linting and formatting
+- **Node**: Runtime environment (see `package.json` and `.nvmrc` for versions)
+
+## Commit Standards
+
+All commit messages MUST follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) format:
+
+```
+<type>(<scope>): <description>
+
+[optional body]
+
+[optional footer]
+```
+
+**Types**: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+
+**Examples**:
+- `feat(docs): add deployment guide`
+- `fix(component): resolve props table rendering issue`
+- `docs: update installation instructions`
+
+## Code Quality
+
+- Use **Biome** for linting: `npm run lint:fix`
+- Pre-commit hooks automatically lint staged files
+- All code must pass type checking: `npm run typecheck`
+
+## Path Aliases
+
+Use TypeScript path aliases for cleaner imports:
+- `@site/*` → `src/*`
+- `@ctct-theme/*` → `src/ctct-theme/*`
+- `@utils/*` → `src/utils/*`
+
+```typescript
+// ✅ GOOD
+import { Card } from '@ctct-theme/Card';
+import { cn } from '@utils/cn';
+
+// ❌ BAD
+import { Card } from '../../ctct-theme/Card';
+```

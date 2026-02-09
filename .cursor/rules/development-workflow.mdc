@@ -1,0 +1,77 @@
+---
+description: Development workflow and commands
+alwaysApply: false
+---
+
+# Development Workflow
+
+## Local Development
+
+Start the development server:
+```bash
+npm start
+```
+
+Server runs on `http://localhost:3333` with live reload.
+
+## Building
+
+Generate static content for production:
+```bash
+npm run build
+```
+
+Output is in the `build/` directory.
+
+## Testing the Build
+
+Serve the production build locally:
+```bash
+npm run serve
+```
+
+## Type Checking
+
+Run TypeScript type checking:
+```bash
+npm run typecheck
+```
+
+Always run before committing TypeScript changes.
+
+## Linting
+
+Fix linting issues automatically:
+```bash
+npm run lint:fix
+```
+
+Lint staged files (runs automatically in pre-commit hook):
+```bash
+npm run lint:staged
+```
+
+## Pre-commit Checks
+
+Husky runs these checks before each commit:
+1. **Lint staged files** - Biome checks with errors on warnings
+2. **Commit message validation** - Must follow Conventional Commits
+
+If checks fail, the commit is blocked. Fix issues and try again.
+
+## Common Tasks
+
+**Clear Docusaurus cache**:
+```bash
+npm run clear
+```
+
+**Generate translation files**:
+```bash
+npm run write-translations
+```
+
+**Generate heading IDs**:
+```bash
+npm run write-heading-ids
+```

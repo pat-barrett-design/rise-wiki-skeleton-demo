@@ -1,0 +1,93 @@
+---
+description: React and TypeScript patterns for components
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# React & TypeScript Patterns
+
+## Component Structure
+
+Use functional components with TypeScript interfaces:
+
+```typescript
+// ✅ GOOD
+interface CardProps {
+  title: string;
+  description?: string;
+  children?: React.ReactNode;
+}
+
+export const Card: React.FC<CardProps> = ({ title, description, children }) => {
+  return (
+    <div className="card">
+      <h3>{title}</h3>
+      {description && <p>{description}</p>}
+      {children}
+    </div>
+  );
+};
+
+// ❌ BAD - Missing types
+export const Card = ({ title, description, children }) => {
+  // ...
+};
+```
+
+## Import Order
+
+Organize imports in this order:
+1. React imports
+2. Third-party libraries
+3. Internal imports (using path aliases)
+4. Relative imports
+5. Styles
+
+```typescript
+// ✅ GOOD
+import React from 'react';
+import { useDocusaurusContext } from '@docusaurus/core';
+import { Card } from '@ctct-theme/Card';
+import { cn } from '@utils/cn';
+import './styles.module.css';
+```
+
+## Props Naming
+
+- Use descriptive prop names
+- Boolean props should use `is`, `has`, `should` prefixes
+- Event handlers should use `on` prefix
+
+```typescript
+// ✅ GOOD
+interface ButtonProps {
+  isDisabled?: boolean;
+  hasIcon?: boolean;
+  onClick?: () => void;
+}
+
+// ❌ BAD
+interface ButtonProps {
+  disabled?: boolean;
+  icon?: boolean;
+  click?: () => void;
+}
+```
+
+## Type Safety
+
+- Avoid `any` - use `unknown` if type is truly unknown
+- Prefer interfaces over types for object shapes
+- Export types/interfaces when used by consumers
+
+```typescript
+// ✅ GOOD
+interface UserData {
+  id: string;
+  name: string;
+  email: string;
+}
+
+// ❌ BAD
+const userData: any = {};
+```

@@ -1,0 +1,77 @@
+---
+description: Docusaurus-specific conventions and patterns
+globs: "**/*.{md,mdx}"
+alwaysApply: false
+---
+
+# Docusaurus Conventions
+
+## MDX Files
+
+MDX files support JSX components within Markdown. Import components at the top:
+
+```mdx
+---
+sidebar_position: 1
+---
+
+import { Card } from '@ctct-theme/Card';
+import { StorybookDemo } from '@ctct-theme/StorybookDemo';
+
+# Page Title
+
+<Card title="Example">
+  Content goes here
+</Card>
+```
+
+## Frontmatter Standards
+
+Always include relevant frontmatter:
+
+```yaml
+---
+sidebar_position: 2
+sidebar_label: "Short Name"
+title: "Full Page Title"
+description: "Page description for SEO"
+---
+```
+
+## Custom Theme Components
+
+Use the custom theme components from `@ctct-theme/*`:
+
+Available components:
+- `<Card>` - Content cards
+- `<StorybookDemo>` - Embed Storybook examples
+- `<StorybookLink>` - Link to Storybook
+- `<FigmaLink>` - Link to Figma designs
+- `<PropsTable>` - Component props documentation
+- `<CssVarsTable>` - CSS variables documentation
+- `<ComponentMeta>` - Component metadata display
+- `<Changelog>` - Version history
+- `<Guidelines>` - Design guidelines
+- And more in `src/ctct-theme/`
+
+## Asset References
+
+Reference static assets from the `static/` directory:
+
+```markdown
+![Diagram](/img/overview/rise-architecture.png)
+```
+
+## Code Blocks
+
+Use language-specific syntax highlighting:
+
+````markdown
+```typescript
+const example: string = "code here";
+```
+
+```bash
+npm install
+```
+````

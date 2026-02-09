@@ -20,6 +20,12 @@ This page highlights consumer-relevant updates to the design system libraries (`
 
 ---
 
+<PullRequestSummary title="Add `axis` prop to Carousel component" pr={4014} />
+
+<ChangeSummary scope="Carousel" risk="low" docs="components/carousel" change="Add new `axis` prop to allow for horizontal or vertical layout of carousel" />
+
+---
+
 <PullRequestSummary title="Add loading state and custom icons to Stepper" pr={4037} />
 
 <ChangeSummary scope="Stepper" risk="low" docs="components/stepper">

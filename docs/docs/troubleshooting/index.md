@@ -12,7 +12,7 @@ Oh no, something went wrong! You are in the right place this is a guide to help 
 :::
 
 :::danger
-If there is an active issue, jump to the [quick queries](#quick-queries) section to help diagnose the issue.
+If there is an active issue, jump to the [Querying in Grafana](#querying-in-grafana) section to help diagnose the issue. In particular, the [Saved Queries](#saved-queries) and [Query How-Tos](#query-how-tos) sections are especially helpful for quickly diagnosing issues.
 :::
 
 ### Purpose
@@ -224,97 +224,42 @@ Table name: `otel_traces`
 | `url.scheme` | HTTP scheme | `http` |
 
 
-## Quick queries
+## Querying in Grafana
 
-If there is an active production issue, open [Grafana](https://grafana.prod.rise.ctct.io/) and start looking at the main dashboards. Start a new [query on the explore tab](https://grafana.prod.rise.ctct.io/explore)
+If there is an active production issue, open [Grafana](https://grafana.prod.rise.ctct.io/) and start looking at the main dashboards. Start a new [query on the explore tab](https://grafana.prod.rise.ctct.io/explore). From here, you can start off with a saved queries by clicking `Replace with saved query` in the upper-right of the query panel, or begin writing your own query from scratch.
 
-
-There are some general "best practices" to follow when crafting your own query
+There are some general "best practices" to follow when crafting your own query:
 
 1. Always have a condition based on timestamps. Clickhouse is a timeseries database and if you omit a time condition, you will be punished.
-2. When writing these kinds of queries, use `=` over `LIKE` whenever possible, it will be much faster because it avoids a full text scan.
-3. Add as many extra filter criteria with `=` as possible to limit data before getting to a `LIKE` expression.
+2. Always include a limit for your query (`LIMIT 1000` is a good default). Otherwise, your query will likely return an unreasonable number of rows.
+3. When writing these kinds of queries, use `=` over `LIKE` whenever possible, it will be much faster because it avoids a full text scan.
+4. Add as many extra filter criteria with `=` as possible to limit data before getting to a `LIKE` expression.
 
-### Get summary of errors
+### Saved Queries
 
-To get counts of users and accounts impacted by an issue, you can run the following query in the **Table** query type mode.
+We have a library of useful saved queries in Grafana that can be invaluable in quickly digging into an ongoing issue. These saved queries should be your go-to option when troubleshooting, at least as a jumping off point for your query. You can even star queries that you find particularly useful to make them easier to find in the future.
 
-```sql
-SELECT
-  count(*) as Total,
-  count(distinct LogAttributes['accountId']) as UniqueAccounts,
-  count(distinct LogAttributes['partnerId']) as UniquePartners,
-  count(distinct LogAttributes['userId']) as UniqueUsers 
-  FROM "observability"."otel_logs" 
-  WHERE (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
-  AND lower(SeverityText) = 'error'
-```
+Below is a list of common saved queries along with a brief description of the query and what it's useful for. This list is not exhaustive.
 
-### Search errors from a service
+| Saved Query Name | Description |
+| ---------------- | ----------- |
+| All Logs | Lists the most recent logs from all services in the Rise ecosystem. Useful as a starting point for more tailored querying. |
+| All Traces | Lists the most recent traces from all services in the Rise ecosystem. Useful as a starting point for more tailored querying. |
+| Error Traces | Lists the most recent errored traces from all services in the Rise ecosystem. Useful as a starting point when diagnosing an things like an increased number of errored requests. |
+| \<Service Name> Logs | Lists the most recent logs for a specific service. If no such query exists for the service you're looking for, you can easily modify one of these queries to work for your service by changing the `ServiceName = ...` statement. |
+| \<Service Name> Traces | Lists the most recent logs for a specific service. If no such query exists for the service you're looking for, you can easily modify one of these queries to work for your service by changing the `ServiceName = ...` statement. |
+| \<Service Name> Error Traces | Lists the most recent errored traces for a specific service. Useful when diagnosing an increase in errored requests for a specific service. If no such query exists for the service you're looking for, you can easily modify one of these queries to work for your service by changing the `ServiceName = ...` statement. |
+| Rise Adapter Client Errors by Service Domain | Lists the number of errored requests made by the Rise Adapter, grouped by the domain name that the requests were made to. Extremely useful for diagnosing issues in the Rise Adapter which are caused by underlying service failures. |
 
-Use the **Logs** query type in the explore tab and run the following query, substituting in the search for the body text.
+### Query How-Tos
 
-```sql
-SELECT
-  Timestamp,
-  Body,
-  SeverityText
-FROM "observability"."otel_logs"
-WHERE
-  (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
-  AND ServiceName = 'rise-adapter'
-  AND lower(SeverityText) = 'error'
-  AND Body like '%SEARCH TEXT%'
-ORDER BY Timestamp ASC LIMIT 1000
-```
-
-### Searching for errors from a specific account
-
-Use the **Logs** query type in the explore tab and run the following query, substituting in the search for the body text.
-
-```sql
-SELECT
-  Timestamp,
-  Body,
-  SeverityText
-FROM "observability"."otel_logs"
-WHERE
-  (Timestamp >= $__fromTime AND Timestamp <= $__toTime)
-  AND lower(SeverityText) = 'error'
-  LogAttributes['accountId'] = '1142285267451'
-ORDER BY Timestamp ASC LIMIT 1000
-```
-
-### Visualizing errors by URL
-
-Use the **Time Series** query type and run the following to see a visual of the error per different http route
-
-```sql
-SELECT
-  toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
-  SpanAttributes['http.route'] as route,
-  count(*) as "#"
-FROM "observability"."otel_traces"
-WHERE
-  (time >= $__fromTime AND time <= $__toTime)
-  AND StatusCode = 'STATUS_CODE_ERROR'
-GROUP BY time, route
-ORDER BY time ASC LIMIT 1000
-```
-
-### Visualizing a single route
-
-Use the **Time Series** query type and run the following to see a visual of the error per different http route
-
-```sql
-SELECT
-  toStartOfInterval(Timestamp, INTERVAL 1 minute) AS time,
-  SpanAttributes['http.route'] as route,
-  COUNT(*) as "#"
-FROM "observability"."otel_traces"
-WHERE
-  (time >= $__fromTime AND time <= $__toTime)
-  AND route like '/v2/contacts%'
-GROUP BY time, route
-ORDER BY time ASC
-```
+| How do I ...? | Query Change | Notes |
+| ------------- | ------------ | ----- |
+| Filter results to a specific service | Add `ServiceName = '<service>'` to `WHERE` clause | |
+| Filter trace results to errored spans | Add `StatusCode = 'Error'` to `WHERE` clause  | |
+| Find the HTTP response status code of a span | Add `SpanAttributes['http.response.status_code'] as http_status_code` to `SELECT` clause | |
+| Find the HTTP request method of a span | Add `SpanAttributes['http.request.method'] as http_method` to `SELECT` clause | |
+| Filter trace results to spans representing a service handling an incoming request | Add `SpanKind = 'Server'` to `WHERE` clause  | A span with `SpanKind = 'Server'` is called a server span. |
+| Filter trace results to spans representing a service sending an outgoing request | Add `SpanKind = 'Client'` to `WHERE` clause  | A span with `SpanKind = 'Client'` is called a client span. |
+| Find the request URL path for a span representing an incoming request | Add `SpanAttributes['url.path'] as url_path` to `SELECT` clause for the full path, and/or add `SpanAttributes['http.route'] as http_route` for the route that the request is being run against. | The SpanAttributes `url.path` and `http.route` are only set for incoming requests (i.e. for server spans). See [Semantic Conventions for HTTP spans](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) for a full breakdown of the differences between server and client HTTP spans. |
+| Find the request URL for a span representing an outgoing request | Add `SpanAttributes['url.full'] as url_full` to `SELECT` clause | The SpanAttribute `url.full` is only set for outgoing requests (i.e. for client spans). See [Semantic Conventions for HTTP spans](https://opentelemetry.io/docs/specs/semconv/http/http-spans/) for a full breakdown of the differences between server and client HTTP spans. |

@@ -1,0 +1,120 @@
+---
+title: IconLabelButton
+---
+
+<Summary>
+  IconLabelButton is a specialized component used primarily in navigation contexts, combining a centered icon with a concise text label. It automatically switches between a button and a link based on the presence of an `href`.
+</Summary>
+
+<ComponentMeta
+  name="IconLabelButton"
+  importList={['IconLabelButton']}
+  figmaId="14419-5190"
+  library="ui-extended"
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="iconlabelbutton--example"
+  header="Icon Button"
+  iframeHeight={210}
+  sandbox="iconlabelbutton"
+  library="ui-extended"
+/>
+
+## Usage guidelines
+
+export const buttonDos = [
+  'Use for primary mobile or bottom-bar navigation items.',
+  'Keep the label to a single word whenever possible.',
+  'Use the `href` prop for standard navigation and `onClick` for state-based triggers.',
+];
+
+export const buttonDonts = [
+  'Do not use this for standard inline actions within a form; use the base Button component instead.',
+  'Avoid long labels that might wrap or cause overflow in tight flex containers.',
+];
+
+<Guidelines dos={buttonDos} donts={buttonDonts} />
+
+## Indicator
+
+<BulletedList
+  items={[
+    'Use **Badge** in XS size for notifications or counts.',
+  ]}
+/>
+
+## Thumb Zones
+
+<BulletedList
+  items={[
+    'Min touch target: 44×44 px.',
+    'Primary actions in Comfort Zone.',
+    'Avoid critical actions in Dead Zone.',
+  ]}
+/>
+
+### Rules:
+
+<BulletedList
+  items={[
+    'All primary nav items must fall within Comfort Zone.',
+    'No tap targets smaller than 44 px.',
+    'Labels must not reduce tap area.',
+    'Must remain fully visible and tappable regardless of browser chrome state.',
+  ]}
+/>
+
+## API
+
+### Props
+
+import { Codename } from '@ctct-theme/Codename';
+import { getCommonProp } from '@utils/getCommonProp';
+
+export const buttonPropsData = [
+  {
+    name: 'icon',
+    type: 'React.ReactNode',
+    description: 'The icon element to display above the label.',
+  },
+  {
+    name: 'label',
+    type: 'string',
+    description: 'The text label displayed below the icon.',
+  },
+  {
+    name: 'isActive',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Applies active styling and overrides default colors.',
+  },
+  {
+    name: 'indicator',
+    type: 'React.ReactNode',
+    description: 'Optional element (like a notification dot) rendered over the icon.',
+  },
+  {
+    name: 'href',
+    type: 'string',
+    description: 'If provided, the component renders as a Link using `asChild`.',
+  },
+  {
+    name: 'onClick',
+    type: '() => void',
+    description: 'Callback function triggered when the button is clicked.',
+  },
+  getCommonProp('disabled'),
+  {
+    name: 'asChild',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Managed automatically when `href` is present, but can be used for custom compositions.',
+  },
+];
+
+<PropsTable data={buttonPropsData} />

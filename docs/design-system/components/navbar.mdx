@@ -1,0 +1,118 @@
+---
+title: NavBar
+---
+
+<Summary>
+  The NavBar component provides a sticky, high-visibility navigation bar typically positioned at the bottom of the viewport that should only be visible up to desktop viewport size.
+</Summary>
+
+<ComponentMeta
+  name="NavBar"
+  importList={['NavBar', 'NavBarItem']}
+  figmaId="14419-5190"
+  library="ui-extended"
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="navbar--example"
+  header="Main Navigation"
+  iframeHeight={200}
+  sandbox="navbar"
+  library="ui-extended"
+/>
+
+## Usage guidelines
+
+export const navDos = [
+  'There are 3–5 primary destinations.',
+  'Users need persistent access across screens.',
+  'Navigation is task-oriented, not hierarchical.',
+];
+
+export const navDonts = [
+  'There are fewer than 3 destinations.',
+  'The flow is linear (onboarding, checkout).',
+  'The page is modal or full-screen immersive.',
+];
+
+<Guidelines dos={navDos} donts={navDonts} />
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'Uses the `<nav>` landmark for easy navigation by screen readers.',
+    'Automatically applies `aria-current="page"` to the active item.',
+    'Keyboard navigation follows standard tab order for links and buttons.',
+  ]}
+/>
+
+## API
+
+### Props
+
+export const navPropsData = [
+  {
+    name: 'items',
+    type: 'NavBarItem[]',
+    description: 'An array of navigation items. Supports both links (href) and buttons (onClick).',
+  },
+  {
+    name: 'ariaLabel',
+    type: 'string',
+    defaultValue: "'Main navigation'",
+    description: 'Accessible label for the navigation landmark.',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    description: 'Additional classes for the inner nav container.',
+  },
+];
+
+<PropsTable data={navPropsData} />
+
+### Subcomponent
+
+#### <Codename>NavBarItem</Codename>
+
+`NavBarItem` is a discriminated union. It ensures that an item has either an `href` (rendering as a Link) or an `onClick` (rendering as a Button), but never both.
+
+<PropsTable
+  data={[
+    {
+      name: 'icon',
+      type: 'React.ReactNode',
+      description: 'The icon for the nav item (prescribed 24x24).',
+    },
+    {
+      name: 'label',
+      type: 'string',
+      description: 'Text label for the nav item.',
+    },
+    {
+      name: 'isActive',
+      type: 'boolean',
+      description: 'Whether the item is the current active route. Applies distinct visual styling.',
+    },
+    {
+      name: 'indicator',
+      type: 'React.ReactNode',
+      description: 'Optional element, such as a Badge, rendered over the icon.',
+    },
+    {
+      name: 'href',
+      type: 'string',
+      description: 'The destination URL. Presence of this prop forces Link rendering.',
+    },
+    {
+      name: 'onClick',
+      type: '() => void',
+      description: 'Action to perform on click. Presence of this prop forces Button rendering.',
+    },
+  ]}
+/>

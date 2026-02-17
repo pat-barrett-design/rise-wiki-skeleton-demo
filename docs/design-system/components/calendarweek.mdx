@@ -127,6 +127,12 @@ export const propsData = [
     defaultValue: '1',
     description: 'The number of weeks to display.',
   },
+  {
+    name: 'timezone',
+    type: 'string',
+    description:
+      'IANA timezone (e.g. "America/Los_Angeles"). When set, week and date logic run in this zone; otherwise the browser timezone is used.',
+  },
 ];
 
 <PropsTable data={propsData} />

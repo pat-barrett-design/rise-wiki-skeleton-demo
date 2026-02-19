@@ -1,5 +1,5 @@
-# Design System documentation
-/docs/design-system/ @rise/rise-ds
-
 # Catch-all default
 * @rise/rise-owners
+
+# Design System documentation (more specific rule comes after catch-all)
+/docs/design-system/** @rise/rise-ds

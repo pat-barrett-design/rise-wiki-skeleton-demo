@@ -4,27 +4,53 @@ sidebar_position: 1
 ---
 
 <Summary>
-  A Library of React components that encapsulate our design language in code.
+  A library of React components that encapsulate our design language in code.
 </Summary>
 
-The Rise design system is a collection of components that are the building blocks to **kickstart development** of your application interface, reducing development time and effort by providing the scaffolding and boilerplate that often comes with spinning up a new UI (think buttons, inputs, tables, etc).
+The Rise design system is a collection of components that helps teams **kickstart UI development**. It reduces development time and effort by providing the scaffolding and boilerplate that often come with building common interface patterns (think buttons, inputs, and tables).
 
 The consistency that comes with using a common, shared set of UI components across our products helps to create a **solid, reliable user experience** for our customers. This includes a defined color palette, typography system, consistent sizing and spacing, and more. Our components are also built with accessibility in mind, incorporating keyboard and screen-reader friendly features.
 
-To **provide maximum freedom and re-use**, these components are intentionally free of business logic. This separation of concerns allows for greater flexibility. Teams can easily wrap our core components in their own custom components, adding the specific business logic required for their application. (For example, you might use our core `Button` component and create a `SubmitButton` component within your application that handles form submission logic.) This approach allows teams to tailor the behavior of components to fit their specific needs without having to modify the core design system.
+To **provide maximum flexibility and reuse**, these components are intentionally free of business logic. Teams can wrap core components in their own custom components to add application-specific behavior. For example, you might use our core `Button` component and create a `SubmitButton` in your application that handles form submission logic. This separation of concerns lets teams tailor behavior without modifying the core design system.
 
 ## Technical Details
 
 Our components are built using [TypeScript](https://www.typescriptlang.org/), providing robust type safety. This helps prevent common errors during development and improves the developer experience, especially within TypeScript-aware IDEs.
 
-We use [Tailwind CSS](https://tailwindcss.com/) for styling. You'll see that all of our tailwind classes are prefixed with `r-` to avoid any potential namespace collisions with your own application's CSS.
+We use [Tailwind CSS](https://tailwindcss.com/) for styling. Our Tailwind classes are prefixed with `r-` to avoid namespace collisions with your application's CSS.
+
+### Library Packages
+
+Rise is published as two libraries:
+
+- `@ctct/ui-core`: foundational building blocks (tokens, primitives, and broadly reusable components).
+- `@ctct/ui-extended`: higher-level and more specialized components built for richer product use cases.
+
+Many `ui-extended` components build on top of `ui-core`, so most teams start with `ui-core` and adopt `ui-extended` as needed.
+
+Teams are encouraged to create application-specific components by composing `ui-core` building blocks in feature code (for example, custom form sections, list items, or page-specific cards).
+
+A component is usually a good candidate to move from feature code into `ui-extended` when it:
+
+- solves a shared problem across multiple products or teams,
+- has a stable API and clear accessibility expectations,
+- benefits from centralized maintenance and documentation.
 
 ## What Next?
 
-To get started on using the library, check out our comprehensive [component docs](../components/), which includes **API references and usage guidelines**. Head over to our Storybook to find examples of our [components in action](https://rise-storybook.qa.rise.ctct.io/?path=/docs/components-accordion--docs).
+To get started with the library, check out our comprehensive [component docs](../components/), including **API references and usage guidelines**. You can also browse [components in Storybook](https://rise-storybook.qa.rise.ctct.io/).
 
-Need to **tweak component styling** beyond what we provide via props? See our guide to [Theming](./theming) for information on customizations, overrides, and other styling options.
+Need to **tweak component styling** beyond what we provide via props? See [Theming](./theming) for customization, overrides, and other styling options.
 
-For more information on **accessibility and why it's important**, [see this document](../resources/accessibility).
+For more information on **accessibility and why it matters**, [see this document](../resources/accessibility).
 
-Want to **contribute**? Take a look at our [contribution guidelines](https://github.roving.com/rise/rise-ui/blob/main/CONTRIBUTING.md) to familiarize yourself with our processes and standards. Then take a peak at our [source code](https://github.roving.com/rise/rise-ui/tree/main/libs/shared/@ctct/ui-core).
+## Contribute or Request Work
+
+Want to **contribute** to Rise directly? Review our [contribution guidelines](https://github.roving.com/rise/rise-ui/blob/main/libs/shared/%40ctct/ui-core/CONTRIBUTING.md) to familiarize yourself with our standards and workflow. Then explore the source code for [ui-core](https://github.roving.com/rise/rise-ui/tree/main/libs/shared/@ctct/ui-core) and [ui-extended](https://github.roving.com/rise/rise-ui/tree/main/libs/shared/@ctct/ui-extended).
+
+Need new design system work from the core team (for example, a new component, enhancement, or support request)? Submit a request through the [CPD Jira intake form](https://ctct.atlassian.net/jira/software/c/projects/CPD/form/12534).
+
+For ongoing collaboration and design references:
+
+- Join the [Design System Slack channel](https://constantcontact.enterprise.slack.com/archives/C08PR69N1HV).
+- Browse the [Rise Design System Figma library](https://www.figma.com/design/sQTQoPOMEnfWOJbJgEhkgv/Rise-Design-System?m=auto).

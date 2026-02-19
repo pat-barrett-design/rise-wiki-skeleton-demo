@@ -30,6 +30,10 @@ All times are in EST.
 - Notify [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) and [#deploy-prod](https://constantcontact.enterprise.slack.com/archives/C01UM8JDRE3) Slack channels you are finished deploying. Please send a new message like `<MR story link> deploy to production complete`. Do not reply as a thread so that our stakeholders can receive a channel notification.
 - Close your MR story
 
+:::note
+If the deploy must be skipped, follow the steps outlined under [Skipping deploys](#skipping-deploys).
+:::
+
 ## Cutting the version
 
 The Rise applications are built using [Jenkins](https://jenkins.qa.tools.ctct.io/) and follow the [Rise versioning strategy](development/versioning). To build a new release, open the [Jenkins Rise release job](https://jenkins.qa.tools.ctct.io/job/rise/job/rise-release/build), select the branch to build from, give it a tag and run a build. When building from main, you should always be building a release candidate (`-rc.X` suffix) and you should not push this directly to the production container registry.
@@ -115,3 +119,14 @@ Before running, make sure no canary deployments are running.
 - This job cannot be run at the same time as the canary pipeline, otherwise the canary job will eventually overwrite the revert. Abort any active canary builds before starting this job.
 
 ![Emergency Restore](/img/deploy/emergency-restore.jpg)
+
+
+## Skipping deploys
+
+If a deploy must be skipped (e.g., critical issues or other blockers unresolved by 5:00 pm), complete the following steps:
+
+- Schedule a patch to be deployed the following morning, or schedule an investigation if needed.
+- Notify the [#rise-release](https://constantcontact.enterprise.slack.com/archives/C080LLWS15K) Slack channel that the deploy will be skipped and include any planned next steps. 
+  - For example: `Deploy <MR story link> will be skipped. Planning a patch deploy tomorrow morning.` 
+  - Send a new message instead of replying in a thread so that our stakeholders can receive a channel notification.
+- Close the MR story with a note that it was not deployed.

@@ -26,6 +26,52 @@ title: Calendar
   sandbox="calendar"
 />
 
+### Range Selection
+
+<StorybookDemo
+  storyId="calendar--range-selection"
+  library="ui-extended"
+  header="Range Selection"
+/>
+
+### Range Selection (Multiple Months)
+
+<StorybookDemo
+  storyId="calendar--range-selection-multiple-months"
+  library="ui-extended"
+  header="Range Selection (Multiple Months)"
+/>
+
+### Footer Actions
+
+<StorybookDemo
+  storyId="calendar--with-footer"
+  library="ui-extended"
+  header="Footer Actions"
+/>
+
+### Date Boundaries
+
+Use `disabled`, `startMonth`, and `endMonth` together so users cannot navigate
+or select dates outside the allowed range.
+
+```tsx
+const minDate = new Date(2024, 0, 1);
+const now = new Date();
+const maxDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+<Calendar
+  mode="range"
+  numberOfMonths={2}
+  disabled={{ before: minDate, after: maxDate }}
+  startMonth={minDate}
+  endMonth={maxDate}
+/>;
+```
+
+Form-level validation should enforce the same `minDate` and `maxDate` rules
+before submit.
+
 ## Accessibility
 
 <BulletedList
@@ -37,9 +83,9 @@ title: Calendar
 ## API
 
 The Calendar component is a customized wrapper around the
-[react-day-picker](https://daypicker.dev/v8) library. The Calendar component
-accepts all props that `react-day-picker` accepts. For a full list of props, see
-the [react-day-picker documentation](https://react-day-picker.js.org/api).
+[react-day-picker](https://daypicker.dev/) library. The Calendar component
+accepts all props that `react-day-picker` accepts. For a full list of props,
+see the [react-day-picker documentation](https://daypicker.dev/docs/selection-modes).
 
 Additionally, we've added a `markedDays` prop to support showing an indicator for certain days.
 
@@ -69,7 +115,7 @@ export const propsData = [
   {
     name: 'onSelect',
     type: 'function',
-    typeMore: '(date: Date | Date[]) => void',
+    typeMore: '(value: Date | Date[] | { from?: Date; to?: Date } | undefined) => void',
     description: 'Callback function when a date is selected.',
   },
   {
@@ -83,6 +129,28 @@ export const propsData = [
     type: 'function',
     typeMore: '(date: Date) => void',
     description: 'Callback function when the month changes.',
+  },
+  {
+    name: 'numberOfMonths',
+    type: 'number',
+    defaultValue: '1',
+    description: 'The number of months to display at once.',
+  },
+  {
+    name: 'disabled',
+    type: 'Matcher | Matcher[]',
+    description:
+      'Disabled days. For example, use `{ before: minDate, after: maxDate }` to prevent selecting out-of-range dates. See [documentation](https://daypicker.dev/v8/api/interfaces/DayPickerBase#disabled) for more details.',
+  },
+  {
+    name: 'startMonth',
+    type: 'Date',
+    description: 'The earliest month that can be navigated to.',
+  },
+  {
+    name: 'endMonth',
+    type: 'Date',
+    description: 'The latest month that can be navigated to.',
   },
   {
     name: 'footer',

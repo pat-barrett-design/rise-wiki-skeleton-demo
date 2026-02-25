@@ -3,7 +3,7 @@
 pipeline {
   agent {
     kubernetes {
-      inheritFrom 'node-20'
+      inheritFrom 'node-22'
       defaultContainer 'build'
     }
   }

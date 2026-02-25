@@ -165,6 +165,11 @@ const config: Config = {
             },
             {
               type: 'doc',
+              docId: 'docs/infrastructure/index',
+              label: 'Infrastructure',
+            },
+            {
+              type: 'doc',
               docId: 'docs/observability/index',
               label: 'Observability',
             },

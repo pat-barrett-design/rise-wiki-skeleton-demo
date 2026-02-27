@@ -153,9 +153,11 @@ When the overlay is positioned at the bottom of the scrollable area and `shouldA
 
 Two props are available to pass additional class names to the scrollable content and the overlay: `contentClassName` and `overlayClassName`, respectively.
 
-These are helpful for applying padding or other styling so that the content and overlay render as you like.
+:::tip
+These props are helpful for applying styling so that the content and overlay are rendered as desired.
+:::
 
-For most of the examples in this document, these props have been used as shown below:
+For most of the examples in this document, these props have been used as shown below to apply padding to the content and overlay:
 
 ```tsx
 <GlassScroll
@@ -175,14 +177,14 @@ export const propsData = [
     type: 'ReactNode',
     required: true,
     description:
-      'Content rendered over the scrollable area with a glass-like effect (e.g. a NavBar or Button).',
+      'Content rendered over the scrollable area with a glass-like effect (e.g., a [NavBar](./navbar) or [Button](./button)).',
   },
   {
     name: 'overlayPosition',
     type: "'bottom' | 'top'",
     defaultValue: "'bottom'",
     description:
-      'Position of the overlay at the top or bottom of the scrollable area.',
+      'Position the overlay at the top or bottom of the scrollable area.',
   },
   {
     name: 'contentClassName',

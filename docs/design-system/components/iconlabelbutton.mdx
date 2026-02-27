@@ -29,6 +29,14 @@ title: IconLabelButton
 
 Use the `isActive` prop to apply active styling to the button.
 
+```tsx
+<IconLabelButton
+  icon={<HomeIcon size={24}>}
+  label="Home"
+  isActive
+/>
+```
+
 <StorybookDemo
   storyId="iconlabelbutton--active"
   header="Active State"
@@ -40,6 +48,14 @@ Use the `isActive` prop to apply active styling to the button.
 #### Disabled
 
 Use the `disabled` prop to render the button in the disabled state.
+
+```tsx
+<IconLabelButton
+  icon={<HomeIcon size={24}>}
+  label="Home"
+  disabled
+/>
+```
 
 <StorybookDemo
   storyId="iconlabelbutton--disabled"
@@ -57,6 +73,14 @@ The `indicator` prop can be used to add a notification dot to the button. This c
 The indicator will be rendered over the icon, so it should be small and concise. When using a Badge, use the `xs` size.
 :::
 
+```tsx
+<IconLabelButton
+  icon={<HomeIcon size={24}>}
+  label="Home"
+  indicator={<Badge color="error" variant="filled" size="xs">5</Badge>}
+/>
+```
+
 <StorybookDemo
   storyId="iconlabelbutton--indicator"
   header="Indicator"
@@ -67,9 +91,21 @@ The indicator will be rendered over the icon, so it should be small and concise.
 
 ### Link
 
-By default, the component will render as a button. However, the `href` prop can be used to render the button as a link instead. When using this prop, the `onClick` prop will be ignored (if using Typescript, a type error will be thrown if both are passed).
+By default, the component will render as a button and execute the `onClick` prop when clicked. However, the `href` prop can be used to render the button as a link instead.
+
+:::warning
+The `href` and `onClick` props are mutually exclusive. If using Typescript, a type error will be thrown if both are passed.
+:::
 
 This doesn't change the component's appearance, but it does accommodate cases where a link is more semantically correct.
+
+```tsx
+<IconLabelButton
+  icon={<HomeIcon size={24}>}
+  label="Home"
+  href="/home"
+/>
+```
 
 <StorybookDemo
   storyId="iconlabelbutton--link"
@@ -90,11 +126,13 @@ export const buttonPropsData = [
   {
     name: 'icon',
     type: 'ReactNode',
+    required: true,
     description: 'The icon element to display.',
   },
   {
     name: 'label',
     type: 'string',
+    required: true,
     description: 'The text label associated with the icon.',
   },
   {
@@ -112,12 +150,14 @@ export const buttonPropsData = [
   {
     name: 'onClick',
     type: '() => void',
-    description: 'Callback function triggered when the button is clicked.',
+    description:
+      'Callback function triggered when the button is clicked. Mutually exclusive with `href`.',
   },
   {
     name: 'href',
     type: 'string',
-    description: 'If provided, the component renders as a link element.',
+    description:
+      'If provided, the component renders as a link element. Mutually exclusive with `onClick`.',
   },
   getCommonProp('disabled'),
 ];

@@ -1,0 +1,221 @@
+---
+title: GlassScroll
+---
+
+<Summary>
+  A container that overlays content over a scrollable area with a glass-like
+  effect.
+</Summary>
+
+<ComponentMeta name="GlassScroll" library="ui-extended" hasStory hasSandbox />
+
+## Example
+
+<StorybookDemo
+  storyId="glassscroll--example"
+  header="GlassScroll"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+## Overview
+
+The `GlassCroll` component is a container that combines two blocks of content into one area:
+
+<NumberedList
+  items={[
+    'The scrollable area',
+    'The `overlay` that sits on top of the scrollable area',
+  ]}
+/>
+
+Content passed in as the `overlay` will be rendered over the scrollable area with a glass-like effect.
+
+## Bounding container
+
+GlassScroll must be placed inside a parent that has a defined height. This is necessary for the scrolling effect to work correctly.
+
+:::tip
+By default, the `GlassScroll` component is sized to the full height of its parent container.
+:::
+
+## Overlay
+
+### Position
+
+The overlay content can be positioned at the top or bottom of the scrollable area via the `overlayPosition` prop. By default, the overlay will be positioned at the bottom of the scrollable area.
+
+To position the overlay at the top of the scrollable area, set the `overlayPosition` prop to `top`.
+
+```tsx
+<GlassScroll overlayPosition="top" overlay={<NavBar />}>
+  {/* scrollablbe content */}
+</GlassScroll>
+```
+
+<StorybookDemo
+  storyId="glassscroll--position-top"
+  header="Position Top"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+### Content
+
+Although the content of the overlay is typically a [NavBar](./navbar) component, it can be any React node.
+
+```tsx
+import { Button } from '@ctct/ui-core';
+
+<GlassScroll overlay={<Button>Accept</Button>}>
+  {/* scrollablbe content */}
+</GlassScroll>;
+```
+
+<StorybookDemo
+  storyId="glassscroll--overlay-content"
+  header="Overlay Content"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+### Autohide
+
+Use the `shouldAutoHide` prop to automatically hide the overlay when a user scrolls downwards through the scrollable area. The overlay will re-appear when scrolling upwards.
+
+```tsx
+<GlassScroll shouldAutoHide overlay={<NavBar />} overlayPosition="top">
+  {/* scrollablbe content */}
+</GlassScroll>
+```
+
+<StorybookDemo
+  storyId="glassscroll--auto-hide"
+  header="Autohide"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+#### Threshold
+
+The `autoHideThreshold` prop controls the point at which the overlay will auto-hide. By default, the overlay will auto-hide when the user scrolls `16px` downwards through the scrollable area.
+
+:::important
+The threshold must be passed as a `number`, without units, that represents the number of pixels you wish to set for it.
+:::
+
+```tsx
+<GlassScroll
+  shouldAutoHide
+  autoHideThreshold={300}
+  overlay={<NavBar />}
+  overlayPosition="top"
+>
+  {/* scrollablbe content */}
+</GlassScroll>
+```
+
+<StorybookDemo
+  storyId="glassscroll--auto-hide-threshold"
+  header="Auto Hide Threshold"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+## Content inset
+
+A default amount of inset is applied (`5em`) to the scrollable content so that it isn't hidden behind the overlay. You can override this by passing in your desired inset via the `contentInset` prop. Any valid CSS length (e.g. `1rem`, `200px`) is accepted.
+
+:::note
+When the overlay is positioned at the bottom of the scrollable area and `shouldAutoHide` is enabled, the default padding is `0`.
+:::
+
+```tsx
+<GlassScroll contentInset="1rem" overlay={<NavBar />}>
+  {/* scrollablbe content */}
+</GlassScroll>
+```
+
+<StorybookDemo
+  storyId="glassscroll--content-inset"
+  header="Content Inset"
+  iframeHeight={240}
+  library="ui-extended"
+  sandbox="glassscroll"
+/>
+
+## Additional styles
+
+Two props are available to pass additional class names to the scrollable content and the overlay: `contentClassName` and `overlayClassName`, respectively.
+
+These are helpful for applying padding or other styling so that the content and overlay render as you like.
+
+For most of the examples in this document, these props have been used as shown below:
+
+```tsx
+<GlassScroll
+  contentClassName="r-p-4 r-text-sm"
+  overlayClassName="r-px-4 r-pb-4"
+  ...
+/>
+```
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'overlay',
+    type: 'ReactNode',
+    required: true,
+    description:
+      'Content rendered over the scrollable area with a glass-like effect (e.g. a NavBar or Button).',
+  },
+  {
+    name: 'overlayPosition',
+    type: "'bottom' | 'top'",
+    defaultValue: "'bottom'",
+    description:
+      'Position of the overlay at the top or bottom of the scrollable area.',
+  },
+  {
+    name: 'contentClassName',
+    type: 'string',
+    description:
+      'Additional class names applied to the scrollable content container. Useful for padding or text styling.',
+  },
+  {
+    name: 'overlayClassName',
+    type: 'string',
+    description:
+      'Additional class names applied to the overlay container. Useful for padding or alignment.',
+  },
+  {
+    name: 'shouldAutoHide',
+    type: 'boolean',
+    defaultValue: 'false',
+    description:
+      'When true, the overlay hides when the user scrolls down and reappears when scrolling up.',
+  },
+  {
+    name: 'autoHideThreshold',
+    type: 'number',
+    defaultValue: '16',
+    description:
+      'Number of pixels scrolled down before the overlay auto-hides. Applicable when `shouldAutoHide` is true.',
+  },
+  {
+    name: 'contentInset',
+    type: 'string',
+    description:
+      'Padding to be applied to content so that it is not hidden behind the overlay. Any valid CSS length is accepted.',
+  },
+];
+
+<PropsTable data={propsData} />

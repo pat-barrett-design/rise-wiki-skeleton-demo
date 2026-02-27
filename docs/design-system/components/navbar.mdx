@@ -3,7 +3,8 @@ title: NavBar
 ---
 
 <Summary>
-  The NavBar component provides a sticky, high-visibility navigation bar typically positioned at the bottom of the viewport that should only be visible up to desktop viewport size.
+  A collection of IconLabelButton components that are displayed in a horizontal
+  bar.
 </Summary>
 
 <ComponentMeta
@@ -20,23 +21,70 @@ title: NavBar
 <StorybookDemo
   storyId="navbar--example"
   header="Main Navigation"
-  iframeHeight={200}
+  iframeHeight={180}
   sandbox="navbar"
   library="ui-extended"
 />
 
+## Items
+
+The `items` prop is an array of [IconLabelButton](./iconlabelbutton) components. Each item should be an object in the shape of `IconLabelButtonProps` with the following properties:
+
+```tsx
+{
+  icon: ReactNode;
+  label: string;
+  isActive?: boolean;
+  indicator?: ReactNode;
+  disabled?: boolean;
+  // the following props are mutually exclusive
+  onClick?: () => void; // use for buttons
+  href?: string; // use for links
+}
+```
+
+:::tip
+See the [IconLabelButton](./iconlabelbutton) docs for more information on what each prop does.
+:::
+
+## Setting active state
+
+The active state of a navbar item is controlled by the `isActive` prop on each item. When this prop is true, the item will be rendered in the active state.
+
+You can use local state to control which item is active in the NavBar.
+
+```tsx
+const [activeItem, setActiveItem] = useState('Home');
+
+<NavBar
+  items={[
+    {
+      icon: <HomeIcon size={24} />,
+      label: 'Home',
+      isActive: activeItem === 'Home',
+      onClick: () => setActiveItem('Home'),
+    },
+    {
+      icon: <SettingsIcon size={24} />,
+      label: 'Settings',
+      isActive: activeItem === 'Settings',
+      onClick: () => setActiveItem('Settings'),
+    },
+  ]}
+/>;
+```
+
 ## Usage guidelines
 
 export const navDos = [
-  'There are 3–5 primary destinations.',
-  'Users need persistent access across screens.',
+  'Limit the number of items to 3-5.',
+  'Labels should be short and descriptive.',
   'Navigation is task-oriented, not hierarchical.',
 ];
 
 export const navDonts = [
-  'There are fewer than 3 destinations.',
-  'The flow is linear (onboarding, checkout).',
-  'The page is modal or full-screen immersive.',
+  "Don't use more than 5 items.",
+  "Don't use lengthy labels.",
 ];
 
 <Guidelines dos={navDos} donts={navDonts} />
@@ -48,6 +96,7 @@ export const navDonts = [
     'Uses the `<nav>` landmark for easy navigation by screen readers.',
     'Automatically applies `aria-current="page"` to the active item.',
     'Keyboard navigation follows standard tab order for links and buttons.',
+    'The `aria-label` prop should be used to provide a descriptive label for the navigation landmark.',
   ]}
 />
 
@@ -58,61 +107,17 @@ export const navDonts = [
 export const navPropsData = [
   {
     name: 'items',
-    type: 'NavBarItem[]',
-    description: 'An array of navigation items. Supports both links (href) and buttons (onClick).',
+    type: 'IconLabelButtonProps[]',
+    typeMore: 'See [IconLabelButton](./iconlabelbutton) props.',
+    description:
+      'An array of navigation items rendered using [IconLabelButton](./iconlabelbutton).',
   },
   {
-    name: 'ariaLabel',
+    name: 'aria-label',
     type: 'string',
     defaultValue: "'Main navigation'",
     description: 'Accessible label for the navigation landmark.',
   },
-  {
-    name: 'className',
-    type: 'string',
-    description: 'Additional classes for the inner nav container.',
-  },
 ];
 
 <PropsTable data={navPropsData} />
-
-### Subcomponent
-
-#### <Codename>NavBarItem</Codename>
-
-`NavBarItem` is a discriminated union. It ensures that an item has either an `href` (rendering as a Link) or an `onClick` (rendering as a Button), but never both.
-
-<PropsTable
-  data={[
-    {
-      name: 'icon',
-      type: 'React.ReactNode',
-      description: 'The icon for the nav item (prescribed 24x24).',
-    },
-    {
-      name: 'label',
-      type: 'string',
-      description: 'Text label for the nav item.',
-    },
-    {
-      name: 'isActive',
-      type: 'boolean',
-      description: 'Whether the item is the current active route. Applies distinct visual styling.',
-    },
-    {
-      name: 'indicator',
-      type: 'React.ReactNode',
-      description: 'Optional element, such as a Badge, rendered over the icon.',
-    },
-    {
-      name: 'href',
-      type: 'string',
-      description: 'The destination URL. Presence of this prop forces Link rendering.',
-    },
-    {
-      name: 'onClick',
-      type: '() => void',
-      description: 'Action to perform on click. Presence of this prop forces Button rendering.',
-    },
-  ]}
-/>

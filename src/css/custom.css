@@ -183,6 +183,11 @@ li > ol {
   @apply mt-1;
 }
 
+/* Paragraph immediately after List (ctct-list) gets top margin */
+.ctct-list + p {
+  @apply mt-4;
+}
+
 em {
   @apply tracking-wide;
   @apply text-zinc-500;

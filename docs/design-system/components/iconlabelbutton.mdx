@@ -3,13 +3,11 @@ title: IconLabelButton
 ---
 
 <Summary>
-  IconLabelButton is a specialized component used primarily in navigation contexts, combining a centered icon with a concise text label. It automatically switches between a button and a link based on the presence of an `href`.
+  A clickable button element that combines an icon with its corresponding label.
 </Summary>
 
 <ComponentMeta
   name="IconLabelButton"
-  importList={['IconLabelButton']}
-  figmaId="14419-5190"
   library="ui-extended"
   hasStory
   hasSandbox
@@ -19,54 +17,66 @@ title: IconLabelButton
 
 <StorybookDemo
   storyId="iconlabelbutton--example"
-  header="Icon Button"
-  iframeHeight={210}
+  header="IconLabelButton"
+  iframeHeight={80}
   sandbox="iconlabelbutton"
   library="ui-extended"
 />
 
-## Usage guidelines
+### States
 
-export const buttonDos = [
-  'Use for primary mobile or bottom-bar navigation items.',
-  'Keep the label to a single word whenever possible.',
-  'Use the `href` prop for standard navigation and `onClick` for state-based triggers.',
-];
+#### Active
 
-export const buttonDonts = [
-  'Do not use this for standard inline actions within a form; use the base Button component instead.',
-  'Avoid long labels that might wrap or cause overflow in tight flex containers.',
-];
+Use the `isActive` prop to apply active styling to the button.
 
-<Guidelines dos={buttonDos} donts={buttonDonts} />
-
-## Indicator
-
-<BulletedList
-  items={[
-    'Use **Badge** in XS size for notifications or counts.',
-  ]}
+<StorybookDemo
+  storyId="iconlabelbutton--active"
+  header="Active State"
+  iframeHeight={80}
+  sandbox="iconlabelbutton"
+  library="ui-extended"
 />
 
-## Thumb Zones
+#### Disabled
 
-<BulletedList
-  items={[
-    'Min touch target: 44×44 px.',
-    'Primary actions in Comfort Zone.',
-    'Avoid critical actions in Dead Zone.',
-  ]}
+Use the `disabled` prop to render the button in the disabled state.
+
+<StorybookDemo
+  storyId="iconlabelbutton--disabled"
+  header="Disabled State"
+  iframeHeight={80}
+  sandbox="iconlabelbutton"
+  library="ui-extended"
 />
 
-### Rules:
+### Indicator
 
-<BulletedList
-  items={[
-    'All primary nav items must fall within Comfort Zone.',
-    'No tap targets smaller than 44 px.',
-    'Labels must not reduce tap area.',
-    'Must remain fully visible and tappable regardless of browser chrome state.',
-  ]}
+The `indicator` prop can be used to add a notification dot to the button. This can be any React node, but is typically a [Badge](./badge) component.
+
+:::info
+The indicator will be rendered over the icon, so it should be small and concise. When using a Badge, use the `xs` size.
+:::
+
+<StorybookDemo
+  storyId="iconlabelbutton--indicator"
+  header="Indicator"
+  iframeHeight={80}
+  sandbox="iconlabelbutton"
+  library="ui-extended"
+/>
+
+### Link
+
+By default, the component will render as a button. However, the `href` prop can be used to render the button as a link instead. When using this prop, the `onClick` prop will be ignored (if using Typescript, a type error will be thrown if both are passed).
+
+This doesn't change the component's appearance, but it does accommodate cases where a link is more semantically correct.
+
+<StorybookDemo
+  storyId="iconlabelbutton--link"
+  header="Link"
+  iframeHeight={80}
+  sandbox="iconlabelbutton"
+  library="ui-extended"
 />
 
 ## API
@@ -79,42 +89,37 @@ import { getCommonProp } from '@utils/getCommonProp';
 export const buttonPropsData = [
   {
     name: 'icon',
-    type: 'React.ReactNode',
-    description: 'The icon element to display above the label.',
+    type: 'ReactNode',
+    description: 'The icon element to display.',
   },
   {
     name: 'label',
     type: 'string',
-    description: 'The text label displayed below the icon.',
+    description: 'The text label associated with the icon.',
   },
   {
     name: 'isActive',
     type: 'boolean',
     defaultValue: 'false',
-    description: 'Applies active styling and overrides default colors.',
+    description: 'Renders the button in the active state.',
   },
   {
     name: 'indicator',
-    type: 'React.ReactNode',
-    description: 'Optional element (like a notification dot) rendered over the icon.',
-  },
-  {
-    name: 'href',
-    type: 'string',
-    description: 'If provided, the component renders as a Link using `asChild`.',
+    type: 'ReactNode',
+    description:
+      'Optional element to render over the icon. Typically a [Badge](./badge) component.',
   },
   {
     name: 'onClick',
     type: '() => void',
     description: 'Callback function triggered when the button is clicked.',
   },
-  getCommonProp('disabled'),
   {
-    name: 'asChild',
-    type: 'boolean',
-    defaultValue: 'false',
-    description: 'Managed automatically when `href` is present, but can be used for custom compositions.',
+    name: 'href',
+    type: 'string',
+    description: 'If provided, the component renders as a link element.',
   },
+  getCommonProp('disabled'),
 ];
 
 <PropsTable data={buttonPropsData} />

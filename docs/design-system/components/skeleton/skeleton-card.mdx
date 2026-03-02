@@ -1,0 +1,125 @@
+---
+title: SkeletonCard
+---
+
+<Summary>
+  A pre-composed skeleton component for card layouts with header, content, and optional footer sections.
+</Summary>
+
+<ComponentMeta
+  name="SkeletonCard"
+  importList={['SkeletonCard']}
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="skeletoncard--default"
+  header="SkeletonCard"
+  iframeHeight={250}
+  sandbox="skeleton-card"
+/>
+
+## Variants
+
+### With Header
+
+Display a header section with title and subtitle placeholders.
+
+<StorybookDemo
+  storyId="skeletoncard--with-header"
+  header="With Header"
+  iframeHeight={250}
+/>
+
+### With Footer
+
+Include a footer section for action buttons or metadata.
+
+<StorybookDemo
+  storyId="skeletoncard--with-footer"
+  header="With Footer"
+  iframeHeight={280}
+/>
+
+### Shimmer Animation
+
+Use the shimmer animation for a modern, mobile-first aesthetic.
+
+<StorybookDemo
+  storyId="skeletoncard--shimmer-animation"
+  header="Shimmer Animation"
+  iframeHeight={250}
+/>
+
+### Custom Content Rows
+
+Adjust the number of content placeholder lines.
+
+<StorybookDemo
+  storyId="skeletoncard--custom-content-rows"
+  header="Custom Rows"
+  iframeHeight={300}
+/>
+
+## When to Use
+
+<BulletedList
+  items={[
+    'Loading card-based content (product cards, profile cards, info cards)',
+    'Displaying grid or list layouts of cards',
+    'Need a consistent card loading pattern across your app',
+    'Initial page load shows a known card structure',
+  ]}
+/>
+
+## Accessibility
+
+SkeletonCard includes proper ARIA attributes inherited from the base Skeleton component to inform screen readers that content is loading.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'animation',
+    type: "'pulse' | 'shimmer' | 'none'",
+    defaultValue: 'pulse',
+    description: 'The animation style for the skeleton placeholders.',
+  },
+  {
+    name: 'showHeader',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: 'Whether to show the header section with title and subtitle.',
+  },
+  {
+    name: 'showFooter',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Whether to show the footer section for actions.',
+  },
+  {
+    name: 'contentRows',
+    type: 'number',
+    defaultValue: '3',
+    description: 'Number of content placeholder rows to display.',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    defaultValue: undefined,
+    description: 'Additional CSS classes to apply to the card container.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+## Related Components
+
+- [Skeleton](./skeleton) - Base skeleton component
+- [SkeletonList](./skeleton-list) - For list layouts
+- [Card](/design-system/components/card) - The actual card component

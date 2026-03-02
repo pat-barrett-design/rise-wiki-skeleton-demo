@@ -1,0 +1,108 @@
+---
+title: SkeletonProfile
+---
+
+<Summary>
+  A pre-composed skeleton component for profile headers with avatar, name, and bio placeholders.
+</Summary>
+
+<ComponentMeta
+  name="SkeletonProfile"
+  importList={['SkeletonProfile']}
+  hasStory
+  hasSandbox
+/>
+
+:::warning Validation Needed
+This component structure is a placeholder pending validation against actual profile header UI patterns in the Rise application. The current implementation (centered avatar, name, bio) is a generic pattern and should be updated to match real profile headers once the actual design asset is located.
+:::
+
+## Example
+
+<StorybookDemo
+  storyId="skeletonprofile--default"
+  header="SkeletonProfile"
+  iframeHeight={250}
+  sandbox="skeleton-profile"
+/>
+
+## Variants
+
+### Avatar Sizes
+
+Three size options for different profile contexts.
+
+<StorybookDemo
+  storyId="skeletonprofile--medium-avatar"
+  header="Medium Avatar"
+  iframeHeight={200}
+/>
+
+<StorybookDemo
+  storyId="skeletonprofile--large-avatar"
+  header="Large Avatar (Default)"
+  iframeHeight={250}
+/>
+
+<StorybookDemo
+  storyId="skeletonprofile--extra-large-avatar"
+  header="Extra Large Avatar"
+  iframeHeight={300}
+/>
+
+### Shimmer Animation
+
+Use the shimmer animation for a modern loading experience.
+
+<StorybookDemo
+  storyId="skeletonprofile--shimmer-animation"
+  header="Shimmer Animation"
+  iframeHeight={250}
+/>
+
+## When to Use
+
+<BulletedList
+  items={[
+    'Loading user profile pages',
+    'Displaying profile headers in dashboards',
+    'Loading account or contact details',
+    'Need a consistent profile loading pattern across your app',
+  ]}
+/>
+
+## Accessibility
+
+SkeletonProfile includes proper ARIA attributes inherited from the base Skeleton component to inform screen readers that content is loading.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'animation',
+    type: "'pulse' | 'shimmer' | 'none'",
+    defaultValue: 'pulse',
+    description: 'The animation style for the skeleton placeholders.',
+  },
+  {
+    name: 'avatarSize',
+    type: "'md' | 'lg' | 'xl'",
+    defaultValue: 'lg',
+    description: 'Size of the avatar placeholder.',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    defaultValue: undefined,
+    description: 'Additional CSS classes to apply to the profile container.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+## Related Components
+
+- [Skeleton](./skeleton) - Base skeleton component
+- [SkeletonCard](./skeleton-card) - For card layouts

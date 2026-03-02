@@ -1,0 +1,168 @@
+---
+title: Skeleton
+---
+
+<Summary>
+  A loading placeholder component that displays an animated skeleton while content is being fetched.
+</Summary>
+
+<ComponentMeta
+  name="Skeleton"
+  importList={['Skeleton']}
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="skeleton--example"
+  header="Skeleton"
+  iframeHeight={300}
+  sandbox="skeleton"
+/>
+
+## Animation Variants
+
+The Skeleton component supports multiple animation styles to match different loading contexts.
+
+### Pulse Animation (Default)
+
+The traditional fade in/out animation, familiar to users and works well for static, content-focused layouts.
+
+<StorybookDemo
+  storyId="skeleton--pulse-vs-shimmer-comparison"
+  header="Pulse Animation"
+  iframeHeight={400}
+/>
+
+### Shimmer Animation
+
+A modern, mobile-first gradient animation that provides directional feedback (left-to-right).
+
+<StorybookDemo
+  storyId="skeleton--shimmer-animation"
+  header="Shimmer Animation"
+  iframeHeight={300}
+/>
+
+### Animation Speed Variants
+
+Control the speed of shimmer animations using Tailwind animation utilities.
+
+<StorybookDemo
+  storyId="skeleton--animation-speed-variants"
+  header="Animation Speeds"
+  iframeHeight={300}
+/>
+
+## When to Use
+
+<BulletedList
+  items={[
+    'Initial page load for all content types',
+    'List placeholders showing structure before data arrives',
+    'Card or profile placeholders during navigation',
+    'Any situation where layout is known but content is loading',
+  ]}
+/>
+
+## Shape Variants
+
+The Skeleton component provides three built-in shape variants that can be combined with custom sizing.
+
+<StorybookDemo
+  storyId="skeleton--rectangle"
+  header="Rectangle"
+  iframeHeight={100}
+/>
+
+<StorybookDemo
+  storyId="skeleton--circle"
+  header="Circle"
+  iframeHeight={100}
+/>
+
+<StorybookDemo
+  storyId="skeleton--square"
+  header="Square"
+  iframeHeight={100}
+/>
+
+## Composition
+
+Skeleton components can be composed together to create complex loading patterns.
+
+<StorybookDemo
+  storyId="skeleton--avatar-with-text"
+  header="Avatar with Text"
+  iframeHeight={120}
+/>
+
+<StorybookDemo
+  storyId="skeleton--card"
+  header="Card Layout"
+  iframeHeight={220}
+/>
+
+## Accessibility
+
+<BulletedList
+  items={[
+    'Includes proper ARIA attributes (`role="status"`, `aria-busy="true"`, `aria-label="Loading"`) to inform screen readers that content is loading',
+    'Supports reduced-motion preferences with `animation="none"` variant',
+    'Uses semantic HTML and maintains focus management during loading states',
+  ]}
+/>
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'shape',
+    type: "'rectangle' | 'square' | 'circle'",
+    defaultValue: 'rectangle',
+    description: 'The shape of the skeleton component.',
+  },
+  {
+    name: 'rounded',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: 'Whether the skeleton should have rounded corners.',
+  },
+  {
+    name: 'animation',
+    type: "'pulse' | 'shimmer' | 'none'",
+    defaultValue: 'pulse',
+    description: 'The animation style. Use "pulse" for traditional fade, "shimmer" for modern gradient, or "none" for reduced-motion.',
+  },
+  {
+    name: 'ariaBusy',
+    type: 'boolean',
+    defaultValue: 'true',
+    description: 'Sets the aria-busy attribute for screen readers.',
+  },
+  {
+    name: 'ariaLabel',
+    type: 'string',
+    defaultValue: 'Loading',
+    description: 'Descriptive label for screen readers.',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    defaultValue: undefined,
+    description: 'Additional CSS classes to apply for custom sizing and spacing.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+## Related Components
+
+- [SkeletonCard](./skeleton-card) - Pre-composed skeleton for card layouts
+- [SkeletonList](./skeleton-list) - Pre-composed skeleton for list items
+- [SkeletonProfile](./skeleton-profile) - Pre-composed skeleton for profile headers
+- [SkeletonTable](./skeleton-table) - Pre-composed skeleton for data tables

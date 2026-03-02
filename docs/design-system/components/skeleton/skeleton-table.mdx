@@ -1,0 +1,120 @@
+---
+title: SkeletonTable
+---
+
+<Summary>
+  A pre-composed skeleton component for data tables with header row and configurable data rows.
+</Summary>
+
+<ComponentMeta
+  name="SkeletonTable"
+  importList={['SkeletonTable']}
+  hasStory
+  hasSandbox
+/>
+
+## Example
+
+<StorybookDemo
+  storyId="skeletontable--default"
+  header="SkeletonTable"
+  iframeHeight={350}
+  sandbox="skeleton-table"
+/>
+
+## Variants
+
+### With Checkbox Column
+
+Include a checkbox column for selectable table rows.
+
+<StorybookDemo
+  storyId="skeletontable--with-checkbox"
+  header="With Checkbox"
+  iframeHeight={350}
+/>
+
+### Shimmer Animation
+
+Use the shimmer animation for a modern loading experience.
+
+<StorybookDemo
+  storyId="skeletontable--shimmer-animation"
+  header="Shimmer Animation"
+  iframeHeight={350}
+/>
+
+### Custom Dimensions
+
+Adjust the number of rows and columns to match your table structure.
+
+<StorybookDemo
+  storyId="skeletontable--small-table"
+  header="Small Table"
+  iframeHeight={250}
+/>
+
+<StorybookDemo
+  storyId="skeletontable--large-table"
+  header="Large Table"
+  iframeHeight={500}
+/>
+
+## When to Use
+
+<BulletedList
+  items={[
+    'Loading data tables or grids',
+    'Displaying tabular data with known structure',
+    'Need a consistent table loading pattern across your app',
+    'Initial page load shows a known table layout',
+  ]}
+/>
+
+## Accessibility
+
+SkeletonTable includes proper ARIA attributes inherited from the base Skeleton component to inform screen readers that content is loading.
+
+## API
+
+### Props
+
+export const propsData = [
+  {
+    name: 'animation',
+    type: "'pulse' | 'shimmer' | 'none'",
+    defaultValue: 'pulse',
+    description: 'The animation style for the skeleton placeholders.',
+  },
+  {
+    name: 'rows',
+    type: 'number',
+    defaultValue: '5',
+    description: 'Number of data rows to display.',
+  },
+  {
+    name: 'columns',
+    type: 'number',
+    defaultValue: '4',
+    description: 'Number of columns to display.',
+  },
+  {
+    name: 'showCheckbox',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: 'Whether to show a checkbox column for row selection.',
+  },
+  {
+    name: 'className',
+    type: 'string',
+    defaultValue: undefined,
+    description: 'Additional CSS classes to apply to the table container.',
+  },
+];
+
+<PropsTable data={propsData} />
+
+## Related Components
+
+- [Skeleton](./skeleton) - Base skeleton component
+- [DataTable](/design-system/components/data-table) - The actual data table component
